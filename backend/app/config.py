@@ -4,8 +4,22 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
-# Serverless environment detection (e.g. Vercel, AWS Lambda)
-IS_SERVERLESS = os.environ.get("VERCEL", "0") == "1" or os.environ.get("AWS_LAMBDA_FUNCTION_NAME") is not None
+def detect_serverless() -> bool:
+    if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME") or os.environ.get("LAMBDA_TASK_ROOT"):
+        return True
+    try:
+        test_dir = BASE_DIR / "data" / ".test_write"
+        test_dir.mkdir(parents=True, exist_ok=True)
+        test_file = test_dir / "test.tmp"
+        with open(test_file, "w") as f:
+            f.write("ok")
+        test_file.unlink(missing_ok=True)
+        test_dir.rmdir()
+        return False
+    except Exception:
+        return True
+
+IS_SERVERLESS = detect_serverless()
 
 if IS_SERVERLESS:
     TMP_DIR = Path("/tmp")
