@@ -43,6 +43,9 @@ const App = {
             localStorage.setItem('dataforge_api_url', urlBackend);
         }
 
+        // Check live connection
+        await this.checkBackendConnection();
+
         const urlDatasetId = urlParams.get('dataset_id');
         const loadDemo = urlParams.get('demo');
 
@@ -53,6 +56,31 @@ const App = {
             await this.loadDemoDataset();
         } else {
             await this.loadDemoDataset();
+        }
+    },
+
+    async checkBackendConnection() {
+        const badge = document.getElementById('backendStatusBadge');
+        try {
+            const res = await fetch(getApiUrl('/api/health'));
+            if (res.ok) {
+                const data = await res.json();
+                if (badge) {
+                    badge.className = 'badge badge-success';
+                    badge.innerHTML = `● Backend: Connected`;
+                    badge.title = `Connected to: ${getApiUrl('/api')} (${data.service})`;
+                }
+                return true;
+            } else {
+                throw new Error(`HTTP ${res.status}`);
+            }
+        } catch (err) {
+            if (badge) {
+                badge.className = 'badge badge-danger';
+                badge.innerHTML = `✕ Backend: Disconnected`;
+                badge.title = `Failed to reach backend at ${getApiUrl('/api')}. Click 'Configure Backend API' to set your Render URL.`;
+            }
+            return false;
         }
     },
 
