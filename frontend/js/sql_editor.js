@@ -25,7 +25,8 @@ const SQLEditor = {
         }
 
         try {
-            const res = await fetch(`/api/sql/${AppState.datasetId}/execute`, {
+            const url = typeof getApiUrl === 'function' ? getApiUrl(`/api/sql/${AppState.datasetId}/execute`) : `/api/sql/${AppState.datasetId}/execute`;
+            const res = await fetch(url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ query: queryText, dataset_type: datasetType, limit: 500 })

@@ -2,6 +2,16 @@
  * DataForge Analytics — Core Frontend State & Application Controller
  */
 
+function getApiUrl(endpoint) {
+    const customBase = localStorage.getItem('dataforge_api_url') || window.DATA_FORGE_API_URL || '';
+    let path = endpoint;
+    if (!path.startsWith('/')) path = '/' + path;
+    if (customBase) {
+        return (customBase.endsWith('/') ? customBase.slice(0, -1) : customBase) + path;
+    }
+    return path;
+}
+
 const AppState = {
     datasetId: null,
     metadata: null,
@@ -24,8 +34,13 @@ const App = {
         this.setupNavigation();
         this.setupEventListeners();
         
-        // Check URL parameters for dataset ID or auto-demo
+        // Check URL parameters for dataset ID, backend URL, or auto-demo
         const urlParams = new URLSearchParams(window.location.search);
+        const urlBackend = urlParams.get('backend');
+        if (urlBackend) {
+            localStorage.setItem('dataforge_api_url', urlBackend);
+        }
+
         const urlDatasetId = urlParams.get('dataset_id');
         const loadDemo = urlParams.get('demo');
 
@@ -35,7 +50,6 @@ const App = {
         } else if (loadDemo === 'true') {
             await this.loadDemoDataset();
         } else {
-            // Check if demo file is available or prompt upload
             await this.loadDemoDataset();
         }
     },
@@ -112,13 +126,23 @@ const App = {
         }
     },
 
+    setBackendUrl() {
+        const current = localStorage.getItem('dataforge_api_url') || '';
+        const input = prompt('Enter your Render Backend API URL (e.g. https://dataforge-backend.onrender.com):', current);
+        if (input !== null) {
+            localStorage.setItem('dataforge_api_url', input.trim());
+            this.showToast('Backend URL updated. Reloading...', 'success');
+            setTimeout(() => window.location.reload(), 800);
+        }
+    },
+
     async handleFileUpload(file) {
         const formData = new FormData();
         formData.append('file', file);
 
         this.showToast(`Uploading ${file.name}...`, 'info');
         try {
-            const res = await fetch('/api/upload', {
+            const res = await fetch(getApiUrl('/api/upload'), {
                 method: 'POST',
                 body: formData
             });
@@ -139,7 +163,7 @@ const App = {
     async loadDemoDataset() {
         this.showToast('Loading demo dataset...', 'info');
         try {
-            const res = await fetch('/api/upload/demo', { method: 'POST' });
+            const res = await fetch(getApiUrl('/api/upload/demo'), { method: 'POST' });
             if (!res.ok) throw new Error(await res.text());
             
             const meta = await res.json();
@@ -169,16 +193,16 @@ const App = {
 
         const quickReport = document.getElementById('quickReportLink');
         if (quickReport) {
-            quickReport.href = `/api/reports/download/${AppState.datasetId}/html`;
+            quickReport.href = getApiUrl(`/api/reports/download/${AppState.datasetId}/html`);
         }
 
         try {
             // Parallel fetch: Profiling, Quality, Schema, Cleaning (Auto clean first time)
             const [profRawRes, qualityRes, valRes, cleanRes] = await Promise.all([
-                fetch(`/api/profiling/${AppState.datasetId}?dataset_type=raw`),
-                fetch(`/api/quality/${AppState.datasetId}?dataset_type=raw`),
-                fetch(`/api/validation/${AppState.datasetId}?dataset_type=raw`),
-                fetch(`/api/cleaning/${AppState.datasetId}`, {
+                fetch(getApiUrl(`/api/profiling/${AppState.datasetId}?dataset_type=raw`)),
+                fetch(getApiUrl(`/api/quality/${AppState.datasetId}?dataset_type=raw`)),
+                fetch(getApiUrl(`/api/validation/${AppState.datasetId}?dataset_type=raw`)),
+                fetch(getApiUrl(`/api/cleaning/${AppState.datasetId}`), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({})
@@ -192,11 +216,11 @@ const App = {
 
             // Fetch processed-level analytics
             const [profCleanRes, edaRes, insRes, sqlExRes, outlierRes] = await Promise.all([
-                fetch(`/api/profiling/${AppState.datasetId}?dataset_type=cleaned`),
-                fetch(`/api/eda/${AppState.datasetId}?dataset_type=cleaned`),
-                fetch(`/api/insights/${AppState.datasetId}?dataset_type=cleaned`),
-                fetch(`/api/sql/${AppState.datasetId}/examples`),
-                fetch(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`, {
+                fetch(getApiUrl(`/api/profiling/${AppState.datasetId}?dataset_type=cleaned`)),
+                fetch(getApiUrl(`/api/eda/${AppState.datasetId}?dataset_type=cleaned`)),
+                fetch(getApiUrl(`/api/insights/${AppState.datasetId}?dataset_type=cleaned`)),
+                fetch(getApiUrl(`/api/sql/${AppState.datasetId}/examples`)),
+                fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ method: AppState.outlierMethod })
@@ -345,7 +369,7 @@ const App = {
 
     exportQualityIssues() {
         if (!AppState.datasetId) return;
-        window.location.href = `/api/reports/download/${AppState.datasetId}/quality_csv`;
+        window.location.href = getApiUrl(`/api/reports/download/${AppState.datasetId}/quality_csv`);
     },
 
     renderValidation() {
@@ -426,7 +450,7 @@ const App = {
 
         this.showToast('Executing custom data cleaning pipeline...', 'info');
         try {
-            const res = await fetch(`/api/cleaning/${AppState.datasetId}`, {
+            const res = await fetch(getApiUrl(`/api/cleaning/${AppState.datasetId}`), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(config)
@@ -482,7 +506,7 @@ const App = {
         AppState.outlierMethod = method;
         this.showToast(`Calculating outliers using ${method.toUpperCase()}...`, 'info');
         try {
-            const res = await fetch(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`, {
+            const res = await fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ method: method })
@@ -499,7 +523,7 @@ const App = {
 
         this.showToast(`Applying '${strategy}' on column '${columnName}'...`, 'info');
         try {
-            const res = await fetch(`/api/outlier/${AppState.datasetId}/remediate`, {
+            const res = await fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/remediate`), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -638,7 +662,7 @@ const App = {
         const search = document.getElementById('explorerSearchInput')?.value || '';
 
         try {
-            const res = await fetch(`/api/upload/preview/${AppState.datasetId}?dataset_type=${type}&page=${page}&page_size=${pageSize}&search=${encodeURIComponent(search)}`);
+            const res = await fetch(getApiUrl(`/api/upload/preview/${AppState.datasetId}?dataset_type=${type}&page=${page}&page_size=${pageSize}&search=${encodeURIComponent(search)}`));
             const preview = await res.json();
 
             const thead = document.getElementById('explorerTableHead');
@@ -680,16 +704,16 @@ const App = {
         if (container) {
             container.innerHTML = `
                 <div class="grid-2">
-                    <a href="/api/reports/download/${AppState.datasetId}/html" target="_blank" class="btn btn-primary">
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/html`)}" target="_blank" class="btn btn-primary">
                         📥 Download / View Executive HTML Report
                     </a>
-                    <a href="/api/reports/download/${AppState.datasetId}/cleaned" class="btn btn-secondary">
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/cleaned`)}" class="btn btn-secondary">
                         📊 Download Cleaned Dataset (.CSV)
                     </a>
-                    <a href="/api/reports/download/${AppState.datasetId}/quality_csv" class="btn btn-secondary">
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/quality_csv`)}" class="btn btn-secondary">
                         ⚠️ Download Data Quality Issues (.CSV)
                     </a>
-                    <a href="/api/reports/download/${AppState.datasetId}/raw" class="btn btn-secondary">
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/raw`)}" class="btn btn-secondary">
                         📦 Download Raw Upload Dataset (.CSV)
                     </a>
                 </div>
