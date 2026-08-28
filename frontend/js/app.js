@@ -26,7 +26,9 @@ const AppState = {
     activeDatasetView: 'cleaned',
     currentPage: 1,
     pageSize: 25,
-    outlierMethod: 'iqr'
+    outlierMethod: 'iqr',
+    selectedEDACategory: null,
+    selectedEDAHistogram: null
 };
 
 const App = {
@@ -96,6 +98,19 @@ const App = {
         if (titleEl) {
             titleEl.textContent = tabTitles[tabId] || 'DataForge Analytics';
         }
+
+        // Render tab contents once DOM is visible (Chart.js needs visible canvas)
+        setTimeout(() => {
+            if (tabId === 'dashboard') this.renderOverviewDashboard();
+            else if (tabId === 'profiler') this.renderProfiler();
+            else if (tabId === 'quality') this.renderQualityStudio();
+            else if (tabId === 'validation') this.renderValidation();
+            else if (tabId === 'cleaning') this.renderCleaningLab();
+            else if (tabId === 'eda') this.renderEDA();
+            else if (tabId === 'insights') this.renderBusinessInsights();
+            else if (tabId === 'explorer') this.renderDatasetExplorer();
+            else if (tabId === 'reports') this.renderReportsTab();
+        }, 50);
     },
 
     setupEventListeners() {
@@ -233,7 +248,7 @@ const App = {
             const sqlExamples = await sqlExRes.json();
             const outlierReport = await outlierRes.json();
 
-            // Render all UI Views
+            // Render current active UI View
             this.renderOverviewDashboard();
             this.renderProfiler();
             this.renderQualityStudio();
@@ -568,26 +583,67 @@ const App = {
         if (!eda) return;
 
         // 1. Time Series Chart
+        const tsCanvas = document.getElementById('edaTimeSeriesChart');
+        const tsEmpty = document.getElementById('edaTimeSeriesEmpty');
         if (eda.time_series_trends && eda.time_series_trends.length > 0) {
+            if (tsCanvas) tsCanvas.style.display = 'block';
+            if (tsEmpty) tsEmpty.style.display = 'none';
             ChartManager.renderTimeSeriesTrend('edaTimeSeriesChart', eda.time_series_trends[0]);
+        } else {
+            if (tsCanvas) tsCanvas.style.display = 'none';
+            if (tsEmpty) tsEmpty.style.display = 'block';
         }
 
-        // 2. Categorical Distribution
+        // 2. Categorical Distribution with Dropdown Selector
+        const catSelect = document.getElementById('edaCategorySelect');
+        const catCanvas = document.getElementById('edaCategoryChart');
+        const catEmpty = document.getElementById('edaCategoryEmpty');
+
         if (eda.categorical_distributions && eda.categorical_distributions.length > 0) {
-            ChartManager.renderCategoryBreakdown('edaCategoryChart', eda.categorical_distributions[0]);
+            if (catCanvas) catCanvas.style.display = 'block';
+            if (catEmpty) catEmpty.style.display = 'none';
+
+            if (catSelect) {
+                catSelect.innerHTML = eda.categorical_distributions.map((d, i) => `
+                    <option value="${d.column_name}" ${AppState.selectedEDACategory === d.column_name || i === 0 ? 'selected' : ''}>Feature: ${d.column_name}</option>
+                `).join('');
+            }
+            const activeCol = AppState.selectedEDACategory || eda.categorical_distributions[0].column_name;
+            const targetCat = eda.categorical_distributions.find(d => d.column_name === activeCol) || eda.categorical_distributions[0];
+            ChartManager.renderCategoryBreakdown('edaCategoryChart', targetCat);
+        } else {
+            if (catCanvas) catCanvas.style.display = 'none';
+            if (catEmpty) catEmpty.style.display = 'block';
         }
 
-        // 3. Numerical Histogram
+        // 3. Numerical Histogram with Dropdown Selector
+        const histSelect = document.getElementById('edaHistogramSelect');
+        const histCanvas = document.getElementById('edaHistogramChart');
+        const histEmpty = document.getElementById('edaHistogramEmpty');
+
         if (eda.numerical_distributions && eda.numerical_distributions.length > 0) {
-            ChartManager.renderHistogram('edaHistogramChart', eda.numerical_distributions[0]);
+            if (histCanvas) histCanvas.style.display = 'block';
+            if (histEmpty) histEmpty.style.display = 'none';
+
+            if (histSelect) {
+                histSelect.innerHTML = eda.numerical_distributions.map((d, i) => `
+                    <option value="${d.column_name}" ${AppState.selectedEDAHistogram === d.column_name || i === 0 ? 'selected' : ''}>Feature: ${d.column_name}</option>
+                `).join('');
+            }
+            const activeNum = AppState.selectedEDAHistogram || eda.numerical_distributions[0].column_name;
+            const targetNum = eda.numerical_distributions.find(d => d.column_name === activeNum) || eda.numerical_distributions[0];
+            ChartManager.renderHistogram('edaHistogramChart', targetNum);
+        } else {
+            if (histCanvas) histCanvas.style.display = 'none';
+            if (histEmpty) histEmpty.style.display = 'block';
         }
 
-        // 4. Correlation Matrix
-        if (eda.correlation_matrix) {
-            const cm = eda.correlation_matrix;
-            const container = document.getElementById('edaCorrelationGrid');
-            if (container) {
-                let tableHtml = `<table class="data-table" style="font-size:12px;"><thead><tr><th>Feature</th>${cm.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+        // 4. Pearson Correlation Matrix Heatmap
+        const container = document.getElementById('edaCorrelationGrid');
+        if (container) {
+            if (eda.correlation_matrix && eda.correlation_matrix.columns.length > 0) {
+                const cm = eda.correlation_matrix;
+                let tableHtml = `<table class="data-table" style="font-size:12px; width:100%;"><thead><tr><th>Feature</th>${cm.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>`;
                 
                 cm.matrix.forEach((row, i) => {
                     tableHtml += `<tr><td><strong>${cm.columns[i]}</strong></td>`;
@@ -602,7 +658,29 @@ const App = {
                 });
                 tableHtml += `</tbody></table>`;
                 container.innerHTML = tableHtml;
+            } else {
+                container.innerHTML = `<div style="text-align:center; padding:30px; color:#94a3b8; font-size:13px;">Insufficient numeric columns to compute Pearson correlation matrix.</div>`;
             }
+        }
+    },
+
+    onEDACategoryChange(colName) {
+        AppState.selectedEDACategory = colName;
+        const eda = AppState.edaSummary;
+        if (!eda || !eda.categorical_distributions) return;
+        const target = eda.categorical_distributions.find(d => d.column_name === colName);
+        if (target) {
+            ChartManager.renderCategoryBreakdown('edaCategoryChart', target);
+        }
+    },
+
+    onEDAHistogramChange(colName) {
+        AppState.selectedEDAHistogram = colName;
+        const eda = AppState.edaSummary;
+        if (!eda || !eda.numerical_distributions) return;
+        const target = eda.numerical_distributions.find(d => d.column_name === colName);
+        if (target) {
+            ChartManager.renderHistogram('edaHistogramChart', target);
         }
     },
 

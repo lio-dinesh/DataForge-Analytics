@@ -443,17 +443,25 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-title">📈 Temporal Trend (Time Series)</div>
+                                <div id="edaTsSelectorContainer"></div>
                             </div>
-                            <div style="height: 280px;">
+                            <div style="height: 280px; position: relative;">
                                 <canvas id="edaTimeSeriesChart"></canvas>
+                                <div id="edaTimeSeriesEmpty" style="display:none; text-align:center; padding:90px 20px; color:#94a3b8; font-size:13px;">
+                                    No datetime column detected in this dataset for time-series trend.
+                                </div>
                             </div>
                         </div>
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-title">📊 Categorical Distribution</div>
+                                <select class="form-select" id="edaCategorySelect" style="width: auto; max-width: 200px; padding: 4px 8px; font-size: 12px;" onchange="App.onEDACategoryChange(this.value)"></select>
                             </div>
-                            <div style="height: 280px;">
+                            <div style="height: 280px; position: relative;">
                                 <canvas id="edaCategoryChart"></canvas>
+                                <div id="edaCategoryEmpty" style="display:none; text-align:center; padding:90px 20px; color:#94a3b8; font-size:13px;">
+                                    No categorical features available.
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -462,9 +470,13 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-title">📉 Feature Distribution Histogram</div>
+                                <select class="form-select" id="edaHistogramSelect" style="width: auto; max-width: 200px; padding: 4px 8px; font-size: 12px;" onchange="App.onEDAHistogramChange(this.value)"></select>
                             </div>
-                            <div style="height: 280px;">
+                            <div style="height: 280px; position: relative;">
                                 <canvas id="edaHistogramChart"></canvas>
+                                <div id="edaHistogramEmpty" style="display:none; text-align:center; padding:90px 20px; color:#94a3b8; font-size:13px;">
+                                    No numerical features available.
+                                </div>
                             </div>
                         </div>
                         <div class="card">
