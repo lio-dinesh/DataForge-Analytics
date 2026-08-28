@@ -1,21 +1,3 @@
 {
-  "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/static/:path*",
-      "destination": "/frontend/:path*"
-    },
-    {
-      "source": "/app",
-      "destination": "/frontend/app.html"
-    },
-    {
-      "source": "/",
-      "destination": "/frontend/index.html"
-    },
-    {
-      "source": "/:path*",
-      "destination": "/frontend/:path*"
-    }
-  ]
+  "cleanUrls": true
 }

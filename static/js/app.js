@@ -1,0 +1,822 @@
+/**
+ * DataForge Analytics — Core Frontend State & Application Controller
+ */
+
+function getApiUrl(endpoint) {
+    const customBase = localStorage.getItem('dataforge_api_url') || window.DATA_FORGE_API_URL || '';
+    let path = endpoint;
+    if (!path.startsWith('/')) path = '/' + path;
+    if (customBase) {
+        return (customBase.endsWith('/') ? customBase.slice(0, -1) : customBase) + path;
+    }
+    return path;
+}
+
+const AppState = {
+    datasetId: null,
+    metadata: null,
+    profileRaw: null,
+    profileCleaned: null,
+    qualityReport: null,
+    validationReport: null,
+    cleaningResult: null,
+    edaSummary: null,
+    insights: null,
+    currentTab: 'dashboard',
+    activeDatasetView: 'cleaned',
+    currentPage: 1,
+    pageSize: 25,
+    outlierMethod: 'iqr',
+    selectedEDACategory: null,
+    selectedEDAHistogram: null
+};
+
+const App = {
+    async init() {
+        this.setupNavigation();
+        this.setupEventListeners();
+        
+        // Check URL parameters for dataset ID, backend URL, or auto-demo
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlBackend = urlParams.get('backend');
+        if (urlBackend) {
+            localStorage.setItem('dataforge_api_url', urlBackend);
+        }
+
+        const urlDatasetId = urlParams.get('dataset_id');
+        const loadDemo = urlParams.get('demo');
+
+        if (urlDatasetId) {
+            AppState.datasetId = urlDatasetId;
+            await this.loadAllDatasetData();
+        } else if (loadDemo === 'true') {
+            await this.loadDemoDataset();
+        } else {
+            await this.loadDemoDataset();
+        }
+    },
+
+    setupNavigation() {
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                const targetTab = item.getAttribute('data-tab');
+                if (targetTab) {
+                    this.switchTab(targetTab);
+                }
+            });
+        });
+    },
+
+    switchTab(tabId) {
+        AppState.currentTab = tabId;
+
+        // Update nav items
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.toggle('active', item.getAttribute('data-tab') === tabId);
+        });
+
+        // Update panels
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+            panel.classList.toggle('active', panel.id === `tab-${tabId}`);
+        });
+
+        // Set Top Header Title
+        const tabTitles = {
+            'dashboard': 'Executive Overview & KPIs',
+            'profiler': 'Comprehensive Data Profiler',
+            'quality': 'Data Quality Studio',
+            'validation': 'Schema Validation & Rules',
+            'cleaning': 'Automated Cleaning Lab',
+            'outliers': 'Statistical Outlier Studio',
+            'sql': 'DuckDB SQL Analytics Workbench',
+            'eda': 'Exploratory Data Analysis & Visualizations',
+            'insights': 'Business Analytics & Automated Insights',
+            'explorer': 'Live Dataset Viewer & Explorer',
+            'reports': 'Report Generation & Data Export'
+        };
+        const titleEl = document.getElementById('currentSectionTitle');
+        if (titleEl) {
+            titleEl.textContent = tabTitles[tabId] || 'DataForge Analytics';
+        }
+
+        // Render tab contents once DOM is visible (Chart.js needs visible canvas)
+        setTimeout(() => {
+            if (tabId === 'dashboard') this.renderOverviewDashboard();
+            else if (tabId === 'profiler') this.renderProfiler();
+            else if (tabId === 'quality') this.renderQualityStudio();
+            else if (tabId === 'validation') this.renderValidation();
+            else if (tabId === 'cleaning') this.renderCleaningLab();
+            else if (tabId === 'eda') this.renderEDA();
+            else if (tabId === 'insights') this.renderBusinessInsights();
+            else if (tabId === 'explorer') this.renderDatasetExplorer();
+            else if (tabId === 'reports') this.renderReportsTab();
+        }, 50);
+    },
+
+    setupEventListeners() {
+        // Drag and drop upload zone
+        const dropzone = document.getElementById('uploadDropzone');
+        const fileInput = document.getElementById('fileUploadInput');
+
+        if (dropzone && fileInput) {
+            dropzone.addEventListener('click', () => fileInput.click());
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
+            });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    this.handleFileUpload(e.dataTransfer.files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    this.handleFileUpload(e.target.files[0]);
+                }
+            });
+        }
+    },
+
+    setBackendUrl() {
+        const current = localStorage.getItem('dataforge_api_url') || '';
+        const input = prompt('Enter your Render Backend API URL (e.g. https://dataforge-backend.onrender.com):', current);
+        if (input !== null) {
+            localStorage.setItem('dataforge_api_url', input.trim());
+            this.showToast('Backend URL updated. Reloading...', 'success');
+            setTimeout(() => window.location.reload(), 800);
+        }
+    },
+
+    async handleFileUpload(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        this.showToast(`Uploading ${file.name}...`, 'info');
+        try {
+            const res = await fetch(getApiUrl('/api/upload'), {
+                method: 'POST',
+                body: formData
+            });
+            if (!res.ok) throw new Error(await res.text());
+            
+            const meta = await res.json();
+            AppState.datasetId = meta.dataset_id;
+            AppState.metadata = meta;
+            this.showToast('Upload successful! Profiling dataset...', 'success');
+            
+            await this.loadAllDatasetData();
+            this.switchTab('dashboard');
+        } catch (err) {
+            this.showToast(`Upload failed: ${err.message}`, 'danger');
+        }
+    },
+
+    async loadDemoDataset() {
+        this.showToast('Loading demo dataset...', 'info');
+        try {
+            const res = await fetch(getApiUrl('/api/upload/demo'), { method: 'POST' });
+            if (!res.ok) throw new Error(await res.text());
+            
+            const meta = await res.json();
+            AppState.datasetId = meta.dataset_id;
+            AppState.metadata = meta;
+            this.showToast('Demo dataset loaded! Running analytics...', 'success');
+            
+            await this.loadAllDatasetData();
+            this.switchTab('dashboard');
+        } catch (err) {
+            this.showToast(`Demo load failed: ${err.message}`, 'danger');
+        }
+    },
+
+    async loadAllDatasetData() {
+        if (!AppState.datasetId) return;
+
+        // Update sidebar dataset badge
+        const badgeEl = document.getElementById('sidebarDatasetInfo');
+        if (badgeEl && AppState.metadata) {
+            badgeEl.innerHTML = `
+                <div class="dataset-badge-name">${AppState.metadata.original_filename}</div>
+                <div class="dataset-badge-meta">${AppState.metadata.row_count.toLocaleString()} rows &bull; ${AppState.metadata.column_count} cols</div>
+            `;
+            badgeEl.style.display = 'block';
+        }
+
+        const quickReport = document.getElementById('quickReportLink');
+        if (quickReport) {
+            quickReport.href = getApiUrl(`/api/reports/download/${AppState.datasetId}/html`);
+        }
+
+        try {
+            // Parallel fetch: Profiling, Quality, Schema, Cleaning (Auto clean first time)
+            const [profRawRes, qualityRes, valRes, cleanRes] = await Promise.all([
+                fetch(getApiUrl(`/api/profiling/${AppState.datasetId}?dataset_type=raw`)),
+                fetch(getApiUrl(`/api/quality/${AppState.datasetId}?dataset_type=raw`)),
+                fetch(getApiUrl(`/api/validation/${AppState.datasetId}?dataset_type=raw`)),
+                fetch(getApiUrl(`/api/cleaning/${AppState.datasetId}`), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                })
+            ]);
+
+            AppState.profileRaw = await profRawRes.json();
+            AppState.qualityReport = await qualityRes.json();
+            AppState.validationReport = await valRes.json();
+            AppState.cleaningResult = await cleanRes.json();
+
+            // Fetch processed-level analytics
+            const [profCleanRes, edaRes, insRes, sqlExRes, outlierRes] = await Promise.all([
+                fetch(getApiUrl(`/api/profiling/${AppState.datasetId}?dataset_type=cleaned`)),
+                fetch(getApiUrl(`/api/eda/${AppState.datasetId}?dataset_type=cleaned`)),
+                fetch(getApiUrl(`/api/insights/${AppState.datasetId}?dataset_type=cleaned`)),
+                fetch(getApiUrl(`/api/sql/${AppState.datasetId}/examples`)),
+                fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ method: AppState.outlierMethod })
+                })
+            ]);
+
+            AppState.profileCleaned = await profCleanRes.json();
+            AppState.edaSummary = await edaRes.json();
+            AppState.insights = await insRes.json();
+            const sqlExamples = await sqlExRes.json();
+            const outlierReport = await outlierRes.json();
+
+            // Render current active UI View
+            this.renderOverviewDashboard();
+            this.renderProfiler();
+            this.renderQualityStudio();
+            this.renderValidation();
+            this.renderCleaningLab();
+            this.renderOutlierStudio(outlierReport);
+            this.renderSQLExamples(sqlExamples);
+            this.renderEDA();
+            this.renderBusinessInsights();
+            this.renderDatasetExplorer();
+            this.renderReportsTab();
+
+            this.showToast('Analytics platform ready!', 'success');
+        } catch (err) {
+            console.error(err);
+            this.showToast(`Error loading analytics: ${err.message}`, 'danger');
+        }
+    },
+
+    renderOverviewDashboard() {
+        const q = AppState.qualityReport;
+        const pRaw = AppState.profileRaw;
+        const pClean = AppState.profileCleaned;
+
+        if (!q || !pRaw) return;
+
+        // KPI values
+        document.getElementById('kpiRows').textContent = pClean ? pClean.total_rows.toLocaleString() : pRaw.total_rows.toLocaleString();
+        document.getElementById('kpiCols').textContent = pRaw.total_columns;
+        document.getElementById('kpiMissing').textContent = `${pRaw.total_missing_cells} (${pRaw.overall_missing_percentage}%)`;
+        document.getElementById('kpiDuplicates').textContent = `${pRaw.duplicate_rows_count} (${pRaw.duplicate_rows_percentage}%)`;
+        document.getElementById('kpiQualityScore').textContent = `${q.overall_score}/100`;
+        document.getElementById('kpiQualityGrade').textContent = q.grade;
+
+        // Quality Dimensions Bar Chart
+        ChartManager.renderQualityDimensions('overviewQualityChart', q.dimensions);
+
+        // Before/After Chart
+        if (AppState.cleaningResult) {
+            const cr = AppState.cleaningResult;
+            ChartManager.renderBeforeAfterChart(
+                'overviewCleaningChart',
+                cr.before_rows, cr.after_rows,
+                cr.before_missing_cells, cr.after_missing_cells,
+                cr.before_duplicates, cr.after_duplicates
+            );
+        }
+
+        // Summary Text
+        document.getElementById('overviewAssessmentText').innerHTML = `
+            <div style="font-size:14px; line-height:1.6; color:#cbd5e1;">
+                <strong>Health Assessment:</strong> ${q.summary}
+            </div>
+        `;
+    },
+
+    renderProfiler() {
+        const p = AppState.profileCleaned || AppState.profileRaw;
+        const tbody = document.getElementById('profilerTableBody');
+        if (!p || !tbody) return;
+
+        tbody.innerHTML = p.columns.map(c => {
+            const meanStr = c.mean !== null ? Number(c.mean).toLocaleString(undefined, {maximumFractionDigits: 2}) : '-';
+            const medianStr = c.median !== null ? Number(c.median).toLocaleString(undefined, {maximumFractionDigits: 2}) : '-';
+            const rangeStr = (c.min_val !== null && c.max_val !== null) ? `${c.min_val} &rarr; ${c.max_val}` : '-';
+
+            const topPills = (c.top_values || []).map(tv => `
+                <span class="badge badge-info" style="font-size:10px; margin-right:3px;">${tv.value} (${tv.percentage}%)</span>
+            `).join('');
+
+            return `
+                <tr>
+                    <td><strong>${c.name}</strong></td>
+                    <td><span class="badge badge-type">${c.inferred_type}</span></td>
+                    <td>
+                        <div style="font-weight:600; color:${c.missing_count > 0 ? '#fbbf24' : '#34d399'};">
+                            ${c.missing_count} (${c.missing_percentage}%)
+                        </div>
+                    </td>
+                    <td>${c.unique_count.toLocaleString()}</td>
+                    <td>${meanStr}</td>
+                    <td>${medianStr}</td>
+                    <td>${rangeStr}</td>
+                    <td>${topPills || '<span style="color:#64748b;">-</span>'}</td>
+                </tr>
+            `;
+        }).join('');
+    },
+
+    renderQualityStudio() {
+        const q = AppState.qualityReport;
+        if (!q) return;
+
+        // Dial score
+        document.getElementById('qualityStudioScore').textContent = `${q.overall_score}`;
+        document.getElementById('qualityStudioGrade').textContent = q.grade;
+
+        // Dimension table
+        const dimTbody = document.getElementById('qualityDimensionsTableBody');
+        if (dimTbody) {
+            dimTbody.innerHTML = q.dimensions.map(d => {
+                const badgeClass = d.score >= 90 ? 'badge-success' : (d.score >= 75 ? 'badge-warning' : 'badge-danger');
+                return `
+                    <tr>
+                        <td><strong>${d.name}</strong></td>
+                        <td><div style="font-weight:700; color:#fff;">${d.score.toFixed(1)}%</div></td>
+                        <td>${(d.weight * 100).toFixed(0)}%</td>
+                        <td>${d.impact_factor}</td>
+                        <td><span class="badge ${badgeClass}">${d.status.toUpperCase()}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Issues table
+        const issuesTbody = document.getElementById('qualityIssuesTableBody');
+        if (issuesTbody) {
+            issuesTbody.innerHTML = q.issues.map(iss => {
+                const sevBadge = iss.severity === 'critical' ? 'badge-danger' : (iss.severity === 'warning' ? 'badge-warning' : 'badge-info');
+                return `
+                    <tr>
+                        <td><code>${iss.id}</code></td>
+                        <td>${iss.dimension}</td>
+                        <td><code>${iss.column || 'Dataset'}</code></td>
+                        <td><span class="badge ${sevBadge}">${iss.severity.toUpperCase()}</span></td>
+                        <td>${iss.message}</td>
+                        <td style="font-size:12px; color:#94a3b8;">${iss.suggested_action}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    },
+
+    exportQualityIssues() {
+        if (!AppState.datasetId) return;
+        window.location.href = getApiUrl(`/api/reports/download/${AppState.datasetId}/quality_csv`);
+    },
+
+    renderValidation() {
+        const v = AppState.validationReport;
+        const tbody = document.getElementById('validationTableBody');
+        if (!v || !tbody) return;
+
+        document.getElementById('validationStatusHeader').innerHTML = v.is_valid ? `
+            <span class="badge badge-success" style="font-size:13px; padding:6px 12px;">✓ Schema Valid — All Constraints Satisfied</span>
+        ` : `
+            <span class="badge badge-danger" style="font-size:13px; padding:6px 12px;">✕ Schema Violations Detected</span>
+        `;
+
+        tbody.innerHTML = v.column_results.map(r => {
+            const badgeClass = r.status === 'valid' ? 'badge-success' : 'badge-danger';
+            return `
+                <tr>
+                    <td><strong>${r.column_name}</strong></td>
+                    <td><code>${r.expected_type}</code></td>
+                    <td><span class="badge badge-type">${r.actual_type || 'missing'}</span></td>
+                    <td><span class="badge ${badgeClass}">${r.status.toUpperCase()}</span></td>
+                    <td>${r.violation_count > 0 ? r.violation_count.toLocaleString() : '0'}</td>
+                    <td>${r.message}</td>
+                </tr>
+            `;
+        }).join('');
+    },
+
+    renderCleaningLab() {
+        const cr = AppState.cleaningResult;
+        if (!cr) return;
+
+        // Before After Cards
+        const grid = document.getElementById('cleaningMetricsGrid');
+        if (grid) {
+            grid.innerHTML = cr.metrics_comparison.map(m => `
+                <div class="kpi-card">
+                    <div class="kpi-label">${m.metric_name}</div>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+                        <div>
+                            <span style="color:#f87171; text-decoration:line-through; font-size:18px; margin-right:8px;">${m.before_value}</span>
+                            <span style="color:#34d399; font-size:24px; font-weight:800;">${m.after_value}</span>
+                        </div>
+                        <span class="badge badge-success">${m.change_type}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Audit Log Table
+        const logTbody = document.getElementById('cleaningAuditLogTableBody');
+        if (logTbody) {
+            logTbody.innerHTML = cr.audit_logs.map(log => `
+                <tr>
+                    <td><code>${log.timestamp}</code></td>
+                    <td><strong>${log.step_name}</strong></td>
+                    <td><code>${log.column || '-'}</code></td>
+                    <td><span class="badge badge-purple">${log.action_applied}</span></td>
+                    <td><strong>${log.records_affected.toLocaleString()}</strong></td>
+                    <td style="color:#cbd5e1;">${log.details}</td>
+                </tr>
+            `).join('');
+        }
+    },
+
+    async executeCustomCleaning() {
+        if (!AppState.datasetId) return;
+
+        const config = {
+            handle_missing_numeric: document.getElementById('cleanNumericSelect')?.value || 'median',
+            handle_missing_categorical: document.getElementById('cleanCatSelect')?.value || 'mode',
+            handle_duplicates: document.getElementById('cleanDupsSelect')?.value || 'remove',
+            standardize_text: document.getElementById('cleanStandardizeTextCheck')?.checked ?? true,
+            standardize_dates: document.getElementById('cleanStandardizeDatesCheck')?.checked ?? true,
+            clean_currency_percentage: document.getElementById('cleanCurrencyCheck')?.checked ?? true,
+            remediate_invalid_values: document.getElementById('cleanInvalidCheck')?.checked ?? true
+        };
+
+        this.showToast('Executing custom data cleaning pipeline...', 'info');
+        try {
+            const res = await fetch(getApiUrl(`/api/cleaning/${AppState.datasetId}`), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(config)
+            });
+            const data = await res.json();
+            AppState.cleaningResult = data;
+            this.showToast('Cleaning completed!', 'success');
+            
+            await this.loadAllDatasetData();
+        } catch (err) {
+            this.showToast(`Cleaning error: ${err.message}`, 'danger');
+        }
+    },
+
+    renderOutlierStudio(report) {
+        if (!report) return;
+
+        document.getElementById('outlierOverviewSummary').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="color:#cbd5e1; font-size:14px;">
+                    Detected <strong>${report.total_outliers_detected} outliers</strong> across <strong>${report.columns_with_outliers_count} numeric features</strong> using ${report.method_used} method.
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn btn-sm ${report.method_used === 'IQR' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('iqr')">IQR (1.5x)</button>
+                    <button class="btn btn-sm ${report.method_used === 'ZSCORE' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('zscore')">Z-Score (3.0)</button>
+                </div>
+            </div>
+        `;
+
+        const tbody = document.getElementById('outlierTableBody');
+        if (tbody) {
+            tbody.innerHTML = report.details.map(d => `
+                <tr>
+                    <td><strong>${d.column_name}</strong></td>
+                    <td>${d.total_count.toLocaleString()}</td>
+                    <td>
+                        <span class="badge ${d.outlier_count > 0 ? 'badge-warning' : 'badge-success'}">
+                            ${d.outlier_count} (${d.outlier_percentage}%)
+                        </span>
+                    </td>
+                    <td>[${d.lower_bound.toFixed(2)}, ${d.upper_bound.toFixed(2)}]</td>
+                    <td>${d.min_outlier !== null ? d.min_outlier : '-'} &rarr; ${d.max_outlier !== null ? d.max_outlier : '-'}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm" onclick="App.remediateOutlier('${d.column_name}', 'winsorize')">Winsorize / Cap</button>
+                        <button class="btn btn-secondary btn-sm" onclick="App.remediateOutlier('${d.column_name}', 'flag')">Flag</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    },
+
+    async setOutlierMethod(method) {
+        AppState.outlierMethod = method;
+        this.showToast(`Calculating outliers using ${method.toUpperCase()}...`, 'info');
+        try {
+            const res = await fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ method: method })
+            });
+            const data = await res.json();
+            this.renderOutlierStudio(data);
+        } catch (err) {
+            this.showToast(`Outlier error: ${err.message}`, 'danger');
+        }
+    },
+
+    async remediateOutlier(columnName, strategy) {
+        if (!AppState.datasetId) return;
+
+        this.showToast(`Applying '${strategy}' on column '${columnName}'...`, 'info');
+        try {
+            const res = await fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/remediate`), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    column_name: columnName,
+                    strategy: strategy,
+                    method: AppState.outlierMethod,
+                    threshold: AppState.outlierMethod === 'iqr' ? 1.5 : 3.0
+                })
+            });
+            const data = await res.json();
+            this.showToast(data.message, 'success');
+            await this.loadAllDatasetData();
+        } catch (err) {
+            this.showToast(`Outlier remediation error: ${err.message}`, 'danger');
+        }
+    },
+
+    renderSQLExamples(examples) {
+        const select = document.getElementById('sqlExampleSelect');
+        if (!select || !examples) return;
+
+        select.innerHTML = '<option value="">-- Choose an Example Analytical Query --</option>' +
+            examples.map((ex, idx) => `
+                <option value="${idx}">${ex.title} (${ex.category})</option>
+            `).join('');
+
+        select.onchange = (e) => {
+            const selectedIdx = e.target.value;
+            if (selectedIdx !== "") {
+                const ex = examples[selectedIdx];
+                SQLEditor.setQuery(ex.sql);
+            }
+        };
+
+        if (examples.length > 0 && !document.getElementById('sqlQueryInput').value) {
+            document.getElementById('sqlQueryInput').value = examples[0].sql;
+        }
+    },
+
+    renderEDA() {
+        const eda = AppState.edaSummary;
+        if (!eda) return;
+
+        // 1. Time Series Chart
+        const tsCanvas = document.getElementById('edaTimeSeriesChart');
+        const tsEmpty = document.getElementById('edaTimeSeriesEmpty');
+        if (eda.time_series_trends && eda.time_series_trends.length > 0) {
+            if (tsCanvas) tsCanvas.style.display = 'block';
+            if (tsEmpty) tsEmpty.style.display = 'none';
+            ChartManager.renderTimeSeriesTrend('edaTimeSeriesChart', eda.time_series_trends[0]);
+        } else {
+            if (tsCanvas) tsCanvas.style.display = 'none';
+            if (tsEmpty) tsEmpty.style.display = 'block';
+        }
+
+        // 2. Categorical Distribution with Dropdown Selector
+        const catSelect = document.getElementById('edaCategorySelect');
+        const catCanvas = document.getElementById('edaCategoryChart');
+        const catEmpty = document.getElementById('edaCategoryEmpty');
+
+        if (eda.categorical_distributions && eda.categorical_distributions.length > 0) {
+            if (catCanvas) catCanvas.style.display = 'block';
+            if (catEmpty) catEmpty.style.display = 'none';
+
+            if (catSelect) {
+                catSelect.innerHTML = eda.categorical_distributions.map((d, i) => `
+                    <option value="${d.column_name}" ${AppState.selectedEDACategory === d.column_name || i === 0 ? 'selected' : ''}>Feature: ${d.column_name}</option>
+                `).join('');
+            }
+            const activeCol = AppState.selectedEDACategory || eda.categorical_distributions[0].column_name;
+            const targetCat = eda.categorical_distributions.find(d => d.column_name === activeCol) || eda.categorical_distributions[0];
+            ChartManager.renderCategoryBreakdown('edaCategoryChart', targetCat);
+        } else {
+            if (catCanvas) catCanvas.style.display = 'none';
+            if (catEmpty) catEmpty.style.display = 'block';
+        }
+
+        // 3. Numerical Histogram with Dropdown Selector
+        const histSelect = document.getElementById('edaHistogramSelect');
+        const histCanvas = document.getElementById('edaHistogramChart');
+        const histEmpty = document.getElementById('edaHistogramEmpty');
+
+        if (eda.numerical_distributions && eda.numerical_distributions.length > 0) {
+            if (histCanvas) histCanvas.style.display = 'block';
+            if (histEmpty) histEmpty.style.display = 'none';
+
+            if (histSelect) {
+                histSelect.innerHTML = eda.numerical_distributions.map((d, i) => `
+                    <option value="${d.column_name}" ${AppState.selectedEDAHistogram === d.column_name || i === 0 ? 'selected' : ''}>Feature: ${d.column_name}</option>
+                `).join('');
+            }
+            const activeNum = AppState.selectedEDAHistogram || eda.numerical_distributions[0].column_name;
+            const targetNum = eda.numerical_distributions.find(d => d.column_name === activeNum) || eda.numerical_distributions[0];
+            ChartManager.renderHistogram('edaHistogramChart', targetNum);
+        } else {
+            if (histCanvas) histCanvas.style.display = 'none';
+            if (histEmpty) histEmpty.style.display = 'block';
+        }
+
+        // 4. Pearson Correlation Matrix Heatmap
+        const container = document.getElementById('edaCorrelationGrid');
+        if (container) {
+            if (eda.correlation_matrix && eda.correlation_matrix.columns.length > 0) {
+                const cm = eda.correlation_matrix;
+                let tableHtml = `<table class="data-table" style="font-size:12px; width:100%;"><thead><tr><th>Feature</th>${cm.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+                
+                cm.matrix.forEach((row, i) => {
+                    tableHtml += `<tr><td><strong>${cm.columns[i]}</strong></td>`;
+                    row.forEach(val => {
+                        let colorStyle = 'color:#94a3b8;';
+                        if (val > 0.6) colorStyle = 'background:rgba(16,185,129,0.25); color:#34d399; font-weight:700;';
+                        else if (val < -0.6) colorStyle = 'background:rgba(239,68,68,0.25); color:#f87171; font-weight:700;';
+                        else if (val > 0.3) colorStyle = 'background:rgba(59,130,246,0.15); color:#60a5fa;';
+                        tableHtml += `<td style="${colorStyle}">${val.toFixed(2)}</td>`;
+                    });
+                    tableHtml += `</tr>`;
+                });
+                tableHtml += `</tbody></table>`;
+                container.innerHTML = tableHtml;
+            } else {
+                container.innerHTML = `<div style="text-align:center; padding:30px; color:#94a3b8; font-size:13px;">Insufficient numeric columns to compute Pearson correlation matrix.</div>`;
+            }
+        }
+    },
+
+    onEDACategoryChange(colName) {
+        AppState.selectedEDACategory = colName;
+        const eda = AppState.edaSummary;
+        if (!eda || !eda.categorical_distributions) return;
+        const target = eda.categorical_distributions.find(d => d.column_name === colName);
+        if (target) {
+            ChartManager.renderCategoryBreakdown('edaCategoryChart', target);
+        }
+    },
+
+    onEDAHistogramChange(colName) {
+        AppState.selectedEDAHistogram = colName;
+        const eda = AppState.edaSummary;
+        if (!eda || !eda.numerical_distributions) return;
+        const target = eda.numerical_distributions.find(d => d.column_name === colName);
+        if (target) {
+            ChartManager.renderHistogram('edaHistogramChart', target);
+        }
+    },
+
+    renderBusinessInsights() {
+        const eda = AppState.edaSummary;
+        const ins = AppState.insights;
+        if (!eda || !ins) return;
+
+        // Render KPIs if available
+        if (eda.domain_analytics && eda.domain_analytics.kpis) {
+            const k = eda.domain_analytics.kpis;
+            const kpiContainer = document.getElementById('businessKpiCardsContainer');
+            if (kpiContainer) {
+                kpiContainer.innerHTML = `
+                    <div class="kpi-card">
+                        <div class="kpi-label">Gross Revenue</div>
+                        <div class="kpi-val" style="color:#34d399;">$${(k.total_revenue || 0).toLocaleString(undefined, {maximumFractionDigits: 2})}</div>
+                        <div class="kpi-meta">AOV: $${(k.average_order_value || 0).toFixed(2)}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Total Profit</div>
+                        <div class="kpi-val" style="color:#38bdf8;">$${(k.total_profit || 0).toLocaleString(undefined, {maximumFractionDigits: 2})}</div>
+                        <div class="kpi-meta">Net Margin: ${(k.profit_margin_pct || 0).toFixed(1)}%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Total Volume</div>
+                        <div class="kpi-val">${(k.total_orders || k.total_records || 0).toLocaleString()}</div>
+                        <div class="kpi-meta">Units Sold: ${(k.total_units_sold || 0).toLocaleString()}</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Render Insight Cards
+        const insContainer = document.getElementById('insightsListContainer');
+        if (insContainer) {
+            insContainer.innerHTML = ins.map(item => `
+                <div class="insight-box ${item.impact_level.toLowerCase()}">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="insight-cat">${item.category} &bull; Impact: ${item.impact_level}</span>
+                        <span class="badge badge-purple">${item.supporting_metric}</span>
+                    </div>
+                    <div class="insight-headline">${item.headline}</div>
+                    <div class="insight-detail">${item.detail}</div>
+                    <div class="insight-rec"><strong>Recommendation:</strong> ${item.recommendation || 'Maintain standard operational procedures.'}</div>
+                </div>
+            `).join('');
+        }
+    },
+
+    async renderDatasetExplorer() {
+        if (!AppState.datasetId) return;
+
+        const type = AppState.activeDatasetView;
+        const page = AppState.currentPage;
+        const pageSize = AppState.pageSize;
+        const search = document.getElementById('explorerSearchInput')?.value || '';
+
+        try {
+            const res = await fetch(getApiUrl(`/api/upload/preview/${AppState.datasetId}?dataset_type=${type}&page=${page}&page_size=${pageSize}&search=${encodeURIComponent(search)}`));
+            const preview = await res.json();
+
+            const thead = document.getElementById('explorerTableHead');
+            const tbody = document.getElementById('explorerTableBody');
+            if (!thead || !tbody) return;
+
+            thead.innerHTML = `<tr>${preview.columns.map(c => `<th>${c} <span class="badge badge-type">${preview.column_types[c] || 'text'}</span></th>`).join('')}</tr>`;
+
+            if (!preview.data || preview.data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${preview.columns.length}" style="text-align:center; color:#94a3b8; padding:30px;">No records match the current filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = preview.data.map(row => `
+                <tr>${preview.columns.map(c => `<td>${row[c] !== null && row[c] !== undefined ? row[c] : '<span style="color:#64748b; font-style:italic;">null</span>'}</td>`).join('')}</tr>
+            `).join('');
+
+            // Pagination text
+            const totalPages = Math.ceil(preview.total_rows / preview.page_size) || 1;
+            document.getElementById('explorerPaginationInfo').innerHTML = `
+                <span>Page <strong>${preview.page}</strong> of <strong>${totalPages}</strong> (${preview.total_rows.toLocaleString()} records)</span>
+                <button class="btn btn-secondary btn-sm" style="margin-left:12px;" onclick="App.changePage(-1)" ${preview.page <= 1 ? 'disabled' : ''}>&larr; Prev</button>
+                <button class="btn btn-secondary btn-sm" onclick="App.changePage(1)" ${preview.page >= totalPages ? 'disabled' : ''}>Next &rarr;</button>
+            `;
+        } catch (err) {
+            console.error('Explorer error:', err);
+        }
+    },
+
+    changePage(delta) {
+        AppState.currentPage = Math.max(1, AppState.currentPage + delta);
+        this.renderDatasetExplorer();
+    },
+
+    renderReportsTab() {
+        if (!AppState.datasetId) return;
+
+        const container = document.getElementById('reportsDownloadLinks');
+        if (container) {
+            container.innerHTML = `
+                <div class="grid-2">
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/html`)}" target="_blank" class="btn btn-primary">
+                        📥 Download / View Executive HTML Report
+                    </a>
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/cleaned`)}" class="btn btn-secondary">
+                        📊 Download Cleaned Dataset (.CSV)
+                    </a>
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/quality_csv`)}" class="btn btn-secondary">
+                        ⚠️ Download Data Quality Issues (.CSV)
+                    </a>
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/raw`)}" class="btn btn-secondary">
+                        📦 Download Raw Upload Dataset (.CSV)
+                    </a>
+                </div>
+            `;
+        }
+    },
+
+    showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.style.borderColor = type === 'success' ? '#10b981' : (type === 'danger' ? '#ef4444' : '#3b82f6');
+        toast.innerHTML = `
+            <span>${type === 'success' ? '✓' : (type === 'danger' ? '✕' : 'ℹ')}</span>
+            <span>${message}</span>
+        `;
+
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+};
+
+window.addEventListener('DOMContentLoaded', () => App.init());
