@@ -37,10 +37,18 @@ class IngestionService:
     @staticmethod
     def load_demo_dataset() -> DatasetMetadata:
         """Loads or creates the demo sales dataset."""
+        demo_bundled = Path(__file__).resolve().parent.parent.parent / "data" / "raw" / "demo_sales.csv"
         demo_path = RAW_DATA_DIR / "demo_sales.csv"
         if not demo_path.exists():
-            from backend.app.utils.generate_demo import generate_demo_dataset
-            generate_demo_dataset(demo_path)
+            if demo_bundled.exists():
+                try:
+                    import shutil
+                    shutil.copyfile(demo_bundled, demo_path)
+                except Exception:
+                    demo_path = demo_bundled
+            else:
+                from backend.app.utils.generate_demo import generate_demo_dataset
+                generate_demo_dataset(demo_path)
 
         with open(demo_path, "rb") as f:
             content = f.read()
