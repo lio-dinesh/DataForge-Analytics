@@ -13,9 +13,10 @@ const AppState = {
     edaSummary: null,
     insights: null,
     currentTab: 'dashboard',
-    activeDatasetView: 'raw',
+    activeDatasetView: 'cleaned',
     currentPage: 1,
-    pageSize: 25
+    pageSize: 25,
+    outlierMethod: 'iqr'
 };
 
 const App = {
@@ -32,6 +33,9 @@ const App = {
             AppState.datasetId = urlDatasetId;
             await this.loadAllDatasetData();
         } else if (loadDemo === 'true') {
+            await this.loadDemoDataset();
+        } else {
+            // Check if demo file is available or prompt upload
             await this.loadDemoDataset();
         }
     },
@@ -133,7 +137,7 @@ const App = {
     },
 
     async loadDemoDataset() {
-        this.showToast('Loading demo e-commerce dataset...', 'info');
+        this.showToast('Loading demo dataset...', 'info');
         try {
             const res = await fetch('/api/upload/demo', { method: 'POST' });
             if (!res.ok) throw new Error(await res.text());
@@ -163,8 +167,13 @@ const App = {
             badgeEl.style.display = 'block';
         }
 
+        const quickReport = document.getElementById('quickReportLink');
+        if (quickReport) {
+            quickReport.href = `/api/reports/download/${AppState.datasetId}/html`;
+        }
+
         try {
-            // Parallel fetch: Profiling, Quality, Schema, Cleaning (Auto clean first time), Outliers, EDA, Insights, SQL Examples
+            // Parallel fetch: Profiling, Quality, Schema, Cleaning (Auto clean first time)
             const [profRawRes, qualityRes, valRes, cleanRes] = await Promise.all([
                 fetch(`/api/profiling/${AppState.datasetId}?dataset_type=raw`),
                 fetch(`/api/quality/${AppState.datasetId}?dataset_type=raw`),
@@ -190,7 +199,7 @@ const App = {
                 fetch(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({})
+                    body: JSON.stringify({ method: AppState.outlierMethod })
                 })
             ]);
 
@@ -334,6 +343,11 @@ const App = {
         }
     },
 
+    exportQualityIssues() {
+        if (!AppState.datasetId) return;
+        window.location.href = `/api/reports/download/${AppState.datasetId}/quality_csv`;
+    },
+
     renderValidation() {
         const v = AppState.validationReport;
         const tbody = document.getElementById('validationTableBody');
@@ -431,8 +445,14 @@ const App = {
         if (!report) return;
 
         document.getElementById('outlierOverviewSummary').innerHTML = `
-            <div style="color:#cbd5e1; font-size:14px;">
-                Detected <strong>${report.total_outliers_detected} outliers</strong> across <strong>${report.columns_with_outliers_count} numeric features</strong> using ${report.method_used} method.
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="color:#cbd5e1; font-size:14px;">
+                    Detected <strong>${report.total_outliers_detected} outliers</strong> across <strong>${report.columns_with_outliers_count} numeric features</strong> using ${report.method_used} method.
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn btn-sm ${report.method_used === 'IQR' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('iqr')">IQR (1.5x)</button>
+                    <button class="btn btn-sm ${report.method_used === 'ZSCORE' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('zscore')">Z-Score (3.0)</button>
+                </div>
             </div>
         `;
 
@@ -451,10 +471,26 @@ const App = {
                     <td>${d.min_outlier !== null ? d.min_outlier : '-'} &rarr; ${d.max_outlier !== null ? d.max_outlier : '-'}</td>
                     <td>
                         <button class="btn btn-secondary btn-sm" onclick="App.remediateOutlier('${d.column_name}', 'winsorize')">Winsorize / Cap</button>
-                        <button class="btn btn-secondary btn-sm" onclick="App.remediateOutlier('${d.column_name}', 'flag')">Flag Flag</button>
+                        <button class="btn btn-secondary btn-sm" onclick="App.remediateOutlier('${d.column_name}', 'flag')">Flag</button>
                     </td>
                 </tr>
             `).join('');
+        }
+    },
+
+    async setOutlierMethod(method) {
+        AppState.outlierMethod = method;
+        this.showToast(`Calculating outliers using ${method.toUpperCase()}...`, 'info');
+        try {
+            const res = await fetch(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ method: method })
+            });
+            const data = await res.json();
+            this.renderOutlierStudio(data);
+        } catch (err) {
+            this.showToast(`Outlier error: ${err.message}`, 'danger');
         }
     },
 
@@ -469,8 +505,8 @@ const App = {
                 body: JSON.stringify({
                     column_name: columnName,
                     strategy: strategy,
-                    method: 'iqr',
-                    threshold: 1.5
+                    method: AppState.outlierMethod,
+                    threshold: AppState.outlierMethod === 'iqr' ? 1.5 : 3.0
                 })
             });
             const data = await res.json();
@@ -498,8 +534,7 @@ const App = {
             }
         };
 
-        // Set default query
-        if (examples.length > 0) {
+        if (examples.length > 0 && !document.getElementById('sqlQueryInput').value) {
             document.getElementById('sqlQueryInput').value = examples[0].sql;
         }
     },
@@ -622,10 +657,20 @@ const App = {
             `).join('');
 
             // Pagination text
-            document.getElementById('explorerPaginationInfo').textContent = `Showing Page ${preview.page} of ${Math.ceil(preview.total_rows / preview.page_size) || 1} (${preview.total_rows.toLocaleString()} records)`;
+            const totalPages = Math.ceil(preview.total_rows / preview.page_size) || 1;
+            document.getElementById('explorerPaginationInfo').innerHTML = `
+                <span>Page <strong>${preview.page}</strong> of <strong>${totalPages}</strong> (${preview.total_rows.toLocaleString()} records)</span>
+                <button class="btn btn-secondary btn-sm" style="margin-left:12px;" onclick="App.changePage(-1)" ${preview.page <= 1 ? 'disabled' : ''}>&larr; Prev</button>
+                <button class="btn btn-secondary btn-sm" onclick="App.changePage(1)" ${preview.page >= totalPages ? 'disabled' : ''}>Next &rarr;</button>
+            `;
         } catch (err) {
             console.error('Explorer error:', err);
         }
+    },
+
+    changePage(delta) {
+        AppState.currentPage = Math.max(1, AppState.currentPage + delta);
+        this.renderDatasetExplorer();
     },
 
     renderReportsTab() {
