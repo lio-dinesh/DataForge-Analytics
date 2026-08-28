@@ -51,17 +51,18 @@ class CleaningService:
         # ----------------------------------------------------
         if config.clean_currency_percentage:
             for col in df.columns:
-                if df[col].dtype == object:
+                inferred = infer_column_type(df[col])
+                if pd.api.types.is_string_dtype(df[col]) or df[col].dtype == object or inferred in ["numeric_integer", "numeric_float"]:
                     sample = df[col].dropna().astype(str)
                     has_curr_or_pct = sample.str.contains(r'[\$,€£¥%]', regex=True).any()
-                    if has_curr_or_pct:
+                    if has_curr_or_pct or inferred in ["numeric_integer", "numeric_float"]:
                         cleaned_num = clean_convertible_string_to_numeric(df[col])
                         if cleaned_num.notna().sum() > 0:
                             conv_count = int(cleaned_num.notna().sum())
                             df[col] = cleaned_num
                             log_step(
                                 "Type Standardization", str(col), "parse_currency_percentage", conv_count,
-                                f"Stripped currency/percentage symbols and converted column '{col}' to numeric float."
+                                f"Standardized column '{col}' to numeric representation."
                             )
 
         # ----------------------------------------------------
@@ -70,7 +71,7 @@ class CleaningService:
         if config.standardize_dates:
             for col in df.columns:
                 inferred = infer_column_type(df[col])
-                if inferred == "datetime" or any(k in col.lower() for k in ["date", "time", "timestamp"]):
+                if inferred == "datetime" or any(k in str(col).lower() for k in ["date", "time", "timestamp"]):
                     try:
                         converted_dates = pd.to_datetime(df[col], errors='coerce', format='mixed')
                         valid_c = int(converted_dates.notna().sum())
@@ -102,15 +103,15 @@ class CleaningService:
             }
 
             for col in df.columns:
-                if df[col].dtype == object:
+                if pd.api.types.is_string_dtype(df[col]) or df[col].dtype == object:
                     # Strip leading/trailing whitespaces
                     s = df[col].astype(str).str.strip()
                     # Keep nulls
                     s = s.replace({"nan": np.nan, "None": np.nan, "": np.nan})
                     
                     # Normalize common categorical columns
-                    if "gender" in col.lower():
-                        normalized_g = s.str.lower().map(gender_map).fillna(s)
+                    if "gender" in str(col).lower():
+                        normalized_g = s.str.lower().map(gender_map).fillna(s.str.title())
                         norm_count = int((s != normalized_g).sum())
                         df[col] = normalized_g
                         if norm_count > 0:
@@ -118,7 +119,7 @@ class CleaningService:
                                 "Categorical Standardization", str(col), "normalize_gender", norm_count,
                                 f"Mapped {norm_count} gender variant entries to standard categories."
                             )
-                    elif "category" in col.lower():
+                    elif "category" in str(col).lower():
                         normalized_cat = s.str.lower().map(category_synonyms).fillna(s.str.title())
                         norm_count = int((s != normalized_cat).sum())
                         df[col] = normalized_cat
@@ -135,7 +136,7 @@ class CleaningService:
         # ----------------------------------------------------
         if config.remediate_invalid_values:
             for col in df.columns:
-                col_l = col.lower()
+                col_l = str(col).lower()
                 if any(k in col_l for k in ["quantity", "qty", "price", "revenue", "sales", "rating"]):
                     if pd.api.types.is_numeric_dtype(df[col]):
                         neg_mask = df[col] < 0
@@ -151,7 +152,8 @@ class CleaningService:
                     bad_age_mask = (df[col] < 16) | (df[col] > 105)
                     bad_age_c = int(bad_age_mask.sum())
                     if bad_age_c > 0:
-                        median_age = df.loc[~bad_age_mask, col].median()
+                        valid_ages = df.loc[~bad_age_mask, col].dropna()
+                        median_age = valid_ages.median() if len(valid_ages) > 0 else 30
                         df.loc[bad_age_mask, col] = median_age
                         log_step(
                             "Invalid Value Remediation", str(col), "clamp_to_median", bad_age_c,
@@ -170,16 +172,18 @@ class CleaningService:
             
             # Numeric columns
             if inferred in ["numeric_integer", "numeric_float"] or pd.api.types.is_numeric_dtype(df[col]):
+                num_col_clean = clean_convertible_string_to_numeric(df[col])
+                df[col] = num_col_clean
                 strat = config.handle_missing_numeric
                 if strat == "median":
-                    med_val = df[col].median()
+                    med_val = float(df[col].median()) if len(df[col].dropna()) > 0 else 0.0
                     df[col] = df[col].fillna(med_val)
                     log_step(
                         "Imputation", str(col), f"fill_median ({med_val:.2f})", missing_c,
                         f"Imputed {missing_c} missing numeric values in '{col}' using column median."
                     )
                 elif strat == "mean":
-                    mean_val = df[col].mean()
+                    mean_val = float(df[col].mean()) if len(df[col].dropna()) > 0 else 0.0
                     df[col] = df[col].fillna(mean_val)
                     log_step(
                         "Imputation", str(col), f"fill_mean ({mean_val:.2f})", missing_c,
@@ -206,11 +210,11 @@ class CleaningService:
                     )
 
             # Categorical / Text columns
-            elif inferred in ["category", "text"] or df[col].dtype == object:
+            elif inferred in ["category", "text"] or pd.api.types.is_string_dtype(df[col]) or df[col].dtype == object:
                 strat = config.handle_missing_categorical
                 if strat == "mode":
-                    mode_series = df[col].mode()
-                    mode_val = mode_series[0] if len(mode_series) > 0 else "Unknown"
+                    mode_series = df[col].dropna().mode()
+                    mode_val = str(mode_series[0]) if len(mode_series) > 0 else "Unknown"
                     df[col] = df[col].fillna(mode_val)
                     log_step(
                         "Imputation", str(col), f"fill_mode ({mode_val})", missing_c,

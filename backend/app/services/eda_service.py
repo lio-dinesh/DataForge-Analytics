@@ -28,21 +28,22 @@ class EDAService:
             inferred = infer_column_type(df[col])
             if inferred in ["numeric_integer", "numeric_float"] or pd.api.types.is_numeric_dtype(df[col]):
                 numeric_cols.append(col)
-            elif inferred == "datetime" or any(k in col.lower() for k in ["date", "time", "timestamp"]):
+            elif inferred == "datetime" or any(k in str(col).lower() for k in ["date", "time", "timestamp"]):
                 date_cols.append(col)
-            elif inferred in ["category", "text", "boolean"]:
+            elif inferred in ["category", "text", "boolean"] or pd.api.types.is_string_dtype(df[col]) or df[col].dtype == object:
                 cat_cols.append(col)
 
         # ----------------------------------------------------
         # 1. NUMERICAL DISTRIBUTIONS & HISTOGRAMS
         # ----------------------------------------------------
-        for col in numeric_cols[:8]: # top 8 numeric cols
+        for col in numeric_cols[:12]:
             s = clean_convertible_string_to_numeric(df[col].dropna())
-            if len(s) < 5:
+            if len(s) < 2:
                 continue
 
             # Histogram bins
-            counts, bin_edges = np.histogram(s, bins=min(20, max(5, int(np.sqrt(len(s))))))
+            bin_count = min(20, max(3, int(np.sqrt(len(s)))))
+            counts, bin_edges = np.histogram(s, bins=bin_count)
             
             # Summary statistics
             mean_val = float(s.mean())
@@ -54,9 +55,9 @@ class EDAService:
             # Estimate KDE points
             kde_x, kde_y = None, None
             try:
-                if len(s) > 10 and std_val > 1e-5:
+                if len(s) > 5 and std_val > 1e-5:
                     kde = stats.gaussian_kde(s)
-                    x_grid = np.linspace(float(s.min()), float(s.max()), 50)
+                    x_grid = np.linspace(float(s.min()), float(s.max()), 40)
                     y_grid = kde(x_grid)
                     kde_x = [round(float(x), 2) for x in x_grid]
                     kde_y = [round(float(y), 5) for y in y_grid]
@@ -83,7 +84,7 @@ class EDAService:
         # ----------------------------------------------------
         # 2. CATEGORICAL FREQUENCY DISTRIBUTIONS
         # ----------------------------------------------------
-        for col in cat_cols[:8]:
+        for col in cat_cols[:12]:
             s = df[col].dropna().astype(str)
             if len(s) == 0:
                 continue
@@ -106,8 +107,7 @@ class EDAService:
         # ----------------------------------------------------
         if date_cols and numeric_cols:
             date_col = date_cols[0]
-            # Pick best metric col: revenue, sales, quantity, or first numeric
-            metric_col = next((c for c in numeric_cols if any(k in c.lower() for k in ["revenue", "sales", "amount", "profit", "qty", "quantity"])), numeric_cols[0])
+            metric_col = next((c for c in numeric_cols if any(k in str(c).lower() for k in ["revenue", "sales", "amount", "profit", "qty", "quantity"])), numeric_cols[0])
             
             try:
                 temp_df = pd.DataFrame({
@@ -115,15 +115,13 @@ class EDAService:
                     "val": clean_convertible_string_to_numeric(df[metric_col])
                 }).dropna().sort_values("date")
 
-                if len(temp_df) > 5:
-                    # Daily or Monthly aggregation
+                if len(temp_df) >= 2:
                     temp_df["period"] = temp_df["date"].dt.strftime("%Y-%m")
                     grouped = temp_df.groupby("period")["val"].sum()
                     
                     timestamps = list(grouped.index)
                     values = [round(float(v), 2) for v in grouped.values]
                     
-                    # 3-period moving average
                     ma = pd.Series(values).rolling(window=3, min_periods=1).mean().tolist()
                     ma_values = [round(float(v), 2) for v in ma]
 
@@ -146,7 +144,7 @@ class EDAService:
             num_df = pd.DataFrame()
             for col in numeric_cols[:10]:
                 s = clean_convertible_string_to_numeric(df[col])
-                if s.notna().sum() > 5 and s.std() > 0:
+                if s.notna().sum() >= 2 and s.std() > 0:
                     num_df[col] = s
 
             if len(num_df.columns) >= 2:

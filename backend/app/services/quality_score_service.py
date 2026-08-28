@@ -24,7 +24,6 @@ class QualityScoreService:
         # ----------------------------------------------------
         total_missing_cells = int(df.isna().sum().sum())
         missing_rate = total_missing_cells / total_cells
-        # Penalize missing values
         completeness_score = max(0.0, min(100.0, round(100.0 - (missing_rate * 100 * 2.0), 1)))
 
         for col in df.columns:
@@ -68,7 +67,7 @@ class QualityScoreService:
             issue_counter += 1
 
         # Check ID column uniqueness if any
-        id_cols = [c for c in df.columns if any(k in c.lower() for k in ["id", "code", "key"])]
+        id_cols = [c for c in df.columns if any(k in str(c).lower() for k in ["id", "code", "key"])]
         for c in id_cols:
             non_null = df[c].dropna()
             if len(non_null) > 0 and non_null.nunique() < len(non_null):
@@ -93,7 +92,7 @@ class QualityScoreService:
         invalid_cells_count = 0
         for col in df.columns:
             series = df[col].dropna()
-            col_lower = col.lower()
+            col_lower = str(col).lower()
             
             # Check negative numbers in quantity, price, revenue, age, rating
             if any(k in col_lower for k in ["quantity", "qty", "price", "revenue", "sales", "age", "rating", "count"]):
@@ -137,7 +136,7 @@ class QualityScoreService:
 
             # Check invalid date formats/impossible dates
             if any(k in col_lower for k in ["date", "time", "timestamp", "dob"]):
-                if df[col].dtype == object:
+                if pd.api.types.is_string_dtype(df[col]) or df[col].dtype == object:
                     sample = series.head(200).astype(str)
                     unparseable = 0
                     for val in sample:
@@ -169,40 +168,42 @@ class QualityScoreService:
         # ----------------------------------------------------
         inconsistent_cells = 0
         for col in df.columns:
-            if df[col].dtype == object:
+            if pd.api.types.is_string_dtype(df[col]) or df[col].dtype == object:
                 clean_s = df[col].dropna().astype(str)
                 if len(clean_s) > 0:
                     # Check casing discrepancies (e.g. "Male", "male", "MALE")
                     unique_raw = clean_s.unique()
                     unique_lower = set(s.lower().strip() for s in unique_raw)
-                    if len(unique_raw) > len(unique_lower) and len(unique_lower) <= 30:
+                    if len(unique_raw) > len(unique_lower) and len(unique_lower) <= 100:
                         diff = len(unique_raw) - len(unique_lower)
-                        inconsistent_cells += diff * 10
+                        affected_rows = max(diff, int(len(clean_s) - clean_s.str.lower().duplicated().sum()))
+                        inconsistent_cells += diff
                         issues.append(QualityIssue(
                             id=f"ISSUE-{issue_counter:03d}",
                             dimension="Consistency",
                             severity="warning",
                             column=str(col),
-                            affected_rows=diff * 10,
-                            affected_percentage=round(diff * 10 / total_rows * 100, 2),
+                            affected_rows=affected_rows,
+                            affected_percentage=round(affected_rows / total_rows * 100, 2),
                             issue_type="inconsistent_casing",
-                            message=f"Categorical column '{col}' has {diff} duplicate semantic categories due to mixed letter casing or whitespace.",
-                            suggested_action="Normalize strings by trimming whitespace and applying title/upper case standardization."
+                            message=f"Categorical column '{col}' has {diff} semantic category collisions due to mixed letter casing or whitespace.",
+                            suggested_action="Normalize strings by trimming whitespace and applying standard casing."
                         ))
                         issue_counter += 1
 
-                    # Check mixed currency/number formatting (e.g. "$100" and "100")
+                    # Check mixed currency/number formatting
                     has_currency = clean_s.str.contains(r'[\$,€£¥%]', regex=True).any()
                     has_plain_numeric = clean_s.str.match(r'^\d+(\.\d+)?$').any()
                     if has_currency and has_plain_numeric:
-                        inconsistent_cells += int(clean_s.str.contains(r'[\$,€£¥%]', regex=True).sum())
+                        curr_count = int(clean_s.str.contains(r'[\$,€£¥%]', regex=True).sum())
+                        inconsistent_cells += curr_count
                         issues.append(QualityIssue(
                             id=f"ISSUE-{issue_counter:03d}",
                             dimension="Consistency",
                             severity="info",
                             column=str(col),
-                            affected_rows=inconsistent_cells,
-                            affected_percentage=round(inconsistent_cells / total_rows * 100, 2),
+                            affected_rows=curr_count,
+                            affected_percentage=round(curr_count / total_rows * 100, 2),
                             issue_type="mixed_formatting",
                             message=f"Column '{col}' mixes currency/percentage symbols with plain numbers.",
                             suggested_action="Standardize column to a pure numerical float/integer representation."
@@ -215,7 +216,6 @@ class QualityScoreService:
         # ----------------------------------------------------
         # 5. SCHEMA CONFORMITY (Weight: 0.10)
         # ----------------------------------------------------
-        # Check column names for spaces, special symbols, unparsed data types
         bad_col_names = [c for c in df.columns if re.search(r'[^a-zA-Z0-9_]', str(c))]
         schema_conformity_score = 100.0
         if bad_col_names:
@@ -237,13 +237,11 @@ class QualityScoreService:
         # 6. OUTLIER HEALTH (Weight: 0.10)
         # ----------------------------------------------------
         total_outliers = 0
-        numeric_cols = []
         for col in df.columns:
             inferred = infer_column_type(df[col])
             if inferred in ["numeric_integer", "numeric_float"]:
                 num_series = clean_convertible_string_to_numeric(df[col].dropna())
-                if len(num_series) >= 10:
-                    numeric_cols.append(col)
+                if len(num_series) >= 5:
                     q25 = num_series.quantile(0.25)
                     q75 = num_series.quantile(0.75)
                     iqr = q75 - q25
@@ -254,7 +252,7 @@ class QualityScoreService:
                         if col_outliers > 0:
                             total_outliers += col_outliers
                             pct = round(col_outliers / total_rows * 100, 2)
-                            if pct > 1.0:
+                            if pct > 0.5:
                                 issues.append(QualityIssue(
                                     id=f"ISSUE-{issue_counter:03d}",
                                     dimension="Outlier Health",
@@ -372,5 +370,4 @@ class QualityScoreService:
             warning_issues_count=warning_c,
             info_issues_count=info_c
         )
-        logger.info(f"Assessed quality for dataset {dataset_id}: Score {overall_score}/100, Grade {grade}")
         return report
