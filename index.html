@@ -5,18 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DataForge Analytics — Automated Data Quality & Exploratory Analytics</title>
-    <meta name="description"
-        content="Production-grade automated data cleaning, profiling, DuckDB analytical SQL, and exploratory analytics platform for modern data science.">
+    <meta name="description" content="Production-grade automated data cleaning, profiling, DuckDB analytical SQL, and exploratory analytics platform for modern data science.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/styles.css">
     <style>
         .landing-hero {
-            padding: 100px 24px 60px;
-            max-width: 1100px;
+            padding: 90px 24px 50px;
+            max-width: 1080px;
             margin: 0 auto;
             text-align: center;
         }
@@ -25,33 +22,38 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 18px;
-            background: rgba(59, 130, 246, 0.12);
-            border: 1px solid rgba(59, 130, 246, 0.25);
+            padding: 7px 16px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.2);
             border-radius: 30px;
-            color: var(--accent-secondary);
-            font-size: 13px;
+            color: var(--accent-primary);
+            font-size: 12.5px;
             font-weight: 700;
-            margin-bottom: 24px;
-            letter-spacing: 0.05em;
+            margin-bottom: 22px;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
         }
 
         .hero-title {
-            font-size: 54px;
+            font-size: 52px;
             line-height: 1.15;
             font-weight: 800;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #60a5fa 100%);
+            margin-bottom: 18px;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+        }
+
+        .hero-title span {
+            background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero-subtitle {
-            font-size: 19px;
-            color: var(--text-muted);
-            max-width: 760px;
-            margin: 0 auto 36px;
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 740px;
+            margin: 0 auto 34px;
             line-height: 1.6;
         }
 
@@ -60,49 +62,55 @@
             align-items: center;
             justify-content: center;
             gap: 16px;
-            margin-bottom: 60px;
+            margin-bottom: 50px;
         }
 
         .pipeline-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 36px;
+            background: var(--bg-glass-card);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            padding: 32px 36px;
             margin-bottom: 60px;
             box-shadow: var(--shadow-card);
         }
 
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 24px;
-            max-width: 1100px;
+            max-width: 1080px;
             margin: 0 auto 80px;
             padding: 0 24px;
         }
 
         .feature-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
+            background: var(--bg-glass-card);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
             padding: 28px;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow-card);
         }
 
         .feature-box:hover {
-            border-color: var(--accent-primary);
+            border-color: rgba(37, 99, 235, 0.3);
             transform: translateY(-2px);
+            box-shadow: var(--shadow-card-hover);
         }
 
         .feature-icon {
             width: 44px;
             height: 44px;
-            background: rgba(59, 130, 246, 0.15);
-            border-radius: 10px;
+            background: var(--accent-gradient-subtle);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent-secondary);
+            color: var(--accent-primary);
             font-size: 20px;
             margin-bottom: 16px;
         }
@@ -110,63 +118,61 @@
         .flow-step {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: center;
+            gap: 8px;
             background: var(--bg-surface);
             border: 1px solid var(--border-medium);
-            padding: 12px 18px;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            font-size: 13px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 12.5px;
+            color: var(--text-primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         }
     </style>
 </head>
 
 <body>
     <!-- Top Navbar -->
-    <header
-        style="border-bottom: 1px solid var(--border-subtle); background: rgba(15, 21, 35, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;">
-        <div
-            style="max-width: 1150px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
+    <header style="border-bottom: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 100;">
+        <div style="max-width: 1150px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
             <div style="display: flex; align-items: center; gap: 12px;">
-                <div class="brand-logo-icon">⚡</div>
-                <span style="font-weight: 800; font-size: 18px; color: #fff;">DataForge Analytics</span>
+                <div class="brand-logo-icon" style="width:34px; height:34px; font-size:16px;">⚡</div>
+                <div style="font-weight: 800; font-size: 17px; color: var(--text-primary);">DataForge <span style="color:var(--accent-primary); font-size:12px; font-weight:700; text-transform:uppercase;">Studio</span></div>
             </div>
             <div style="display: flex; align-items: center; gap: 16px;">
-                <a href="/app?demo=true" class="btn btn-primary btn-sm">Launch Workspace &rarr;</a>
+                <a href="/app?demo=true" class="btn btn-primary btn-sm">Launch Studio &rarr;</a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section class="landing-hero">
-        <div class="hero-badge">⚡ Enterprise-Grade Data Science Engine</div>
-        <h1 class="hero-title">Turn Raw Data Into Reliable Insights</h1>
+        <div class="hero-badge">⚡ Enterprise Data Quality & Analytics Engine</div>
+        <h1 class="hero-title">Turn Raw Data Into <span>Reliable Insights</span></h1>
         <p class="hero-subtitle">
-            Automated data profiling, transparent quality scoring, intelligent cleaning, DuckDB analytical SQL,
-            exploratory analysis, and automated business insights in one unified platform.
+            Automated statistical profiling, 6-dimension quality scoring, intelligent cleaning, in-memory DuckDB SQL, exploratory analytics, and automated business insights in one unified platform.
         </p>
         <div class="hero-cta">
-            <a href="/app?demo=true" class="btn btn-primary" style="padding: 14px 28px; font-size: 15px;">
+            <a href="/app?demo=true" class="btn btn-primary" style="padding: 13px 28px; font-size: 14.5px;">
                 🚀 Explore Live Demo Dataset
             </a>
-            <a href="/app" class="btn btn-secondary" style="padding: 14px 28px; font-size: 15px;">
+            <a href="/app" class="btn btn-secondary" style="padding: 13px 28px; font-size: 14.5px;">
                 📁 Upload Custom CSV / Excel
             </a>
         </div>
 
         <!-- Pipeline Overview -->
         <div class="pipeline-card">
-            <h2 style="font-size: 18px; margin-bottom: 24px; color: #fff; text-align: left;">End-to-End Automated
-                Analytics Pipeline</h2>
-            <div
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; text-align: center;">
-                <div class="flow-step"><span>1. Ingestion</span></div>
-                <div class="flow-step"><span>2. Profiling</span></div>
-                <div class="flow-step"><span>3. Quality Score</span></div>
-                <div class="flow-step"><span>4. Auto-Clean</span></div>
+            <h2 style="font-size: 17px; font-weight: 800; margin-bottom: 20px; color: var(--text-primary); text-align: left;">End-to-End Automated Analytics Pipeline</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; text-align: center;">
+                <div class="flow-step"><span>1. Ingest</span></div>
+                <div class="flow-step"><span>2. Profile</span></div>
+                <div class="flow-step"><span>3. Quality</span></div>
+                <div class="flow-step"><span>4. Clean</span></div>
                 <div class="flow-step"><span>5. Outliers</span></div>
-                <div class="flow-step"><span>6. DuckDB SQL</span></div>
-                <div class="flow-step"><span>7. EDA & Insights</span></div>
+                <div class="flow-step"><span>6. DuckDB</span></div>
+                <div class="flow-step"><span>7. EDA</span></div>
                 <div class="flow-step"><span>8. Reports</span></div>
             </div>
         </div>
@@ -176,48 +182,38 @@
     <section class="feature-grid">
         <div class="feature-box">
             <div class="feature-icon">🔍</div>
-            <h3 style="font-size: 17px; margin-bottom: 8px;">Automated Data Profiling</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">Instant column-level statistical distributions,
-                cardinalities, missing rates, quantiles, and frequency pills across numerical, categorical, and temporal
-                fields.</p>
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Automated Data Profiling</h3>
+            <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6;">Instant column-level statistical distributions, cardinalities, missing rates, quantiles, and frequency pills across numerical, categorical, and temporal fields.</p>
         </div>
         <div class="feature-box">
             <div class="feature-icon">🎯</div>
-            <h3 style="font-size: 17px; margin-bottom: 8px;">Transparent Quality Score (0-100)</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">Objective weighted evaluation across 6 dimensions:
-                Completeness, Uniqueness, Validity, Consistency, Schema Conformity, and Outlier Health with letter
-                grades.</p>
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Transparent Quality Score (0-100)</h3>
+            <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6;">Objective weighted evaluation across 6 dimensions: Completeness, Uniqueness, Validity, Consistency, Schema Conformity, and Outlier Health with letter grades.</p>
         </div>
         <div class="feature-box">
             <div class="feature-icon">🧹</div>
-            <h3 style="font-size: 17px; margin-bottom: 8px;">Intelligent Cleaning & Audit Trail</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">Configurable missing value imputation, string
-                currency/percentage cleaning, date standardizations, and a timestamped audit log of every
-                transformation.</p>
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Intelligent Cleaning & Audit Trail</h3>
+            <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6;">Configurable missing value imputation, string currency/percentage cleaning, date standardizations, and a timestamped audit log of every transformation.</p>
         </div>
         <div class="feature-box">
             <div class="feature-icon">⚡</div>
-            <h3 style="font-size: 17px; margin-bottom: 8px;">In-Memory DuckDB SQL Engine</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">Execute high-speed analytical SQL queries with CTEs,
-                window functions, and instant dynamic chart generation tailored directly to your query results.</p>
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">In-Memory DuckDB SQL Engine</h3>
+            <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6;">Execute high-speed analytical SQL queries with CTEs, window functions, and instant dynamic chart generation tailored directly to your query results.</p>
         </div>
         <div class="feature-box">
             <div class="feature-icon">📊</div>
-            <h3 style="font-size: 17px; margin-bottom: 8px;">Statistical Outlier Studio</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">Dual IQR and Z-Score detection mechanisms with
-                flexible remediation strategies: flag, keep, remove rows, or winsorize/cap extreme values.</p>
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Statistical Outlier Studio</h3>
+            <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6;">Dual IQR and Z-Score detection mechanisms with flexible remediation strategies: flag, keep, remove rows, or winsorize/cap extreme values.</p>
         </div>
         <div class="feature-box">
             <div class="feature-icon">📑</div>
-            <h3 style="font-size: 17px; margin-bottom: 8px;">Automated Executive Reports</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">1-Click generation of comprehensive executive reports
-                in standalone HTML and PDF formats with domain KPIs and strategic recommendations.</p>
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Automated Executive Reports</h3>
+            <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6;">1-Click generation of comprehensive executive reports in standalone HTML and PDF formats with domain KPIs and strategic recommendations.</p>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer
-        style="border-top: 1px solid var(--border-subtle); padding: 32px 24px; text-align: center; color: var(--text-dim); font-size: 13px;">
+    <footer style="border-top: 1px solid var(--border-subtle); padding: 32px 24px; text-align: center; color: var(--text-dim); font-size: 13px;">
         DataForge Analytics Platform &bull; Built with FastAPI, Pandas, DuckDB, SciPy, and Modern Web Standards
     </footer>
 </body>

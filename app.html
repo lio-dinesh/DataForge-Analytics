@@ -3,20 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workspace — DataForge Analytics</title>
+    <title>DataForge Analytics — Modern SaaS Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/styles.css">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="app-container">
-        <!-- Sidebar Navigation -->
+        <!-- Glass Sidebar Navigation -->
         <aside class="sidebar">
             <div class="brand-header">
-                <div class="brand-logo-icon">⚡</div>
+                <div class="brand-logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
                 <div class="brand-text">
                     <h2>DataForge</h2>
                     <span>Analytics Studio</span>
@@ -26,7 +30,7 @@
             <nav class="nav-menu">
                 <div class="nav-section-title">Core Analytics</div>
                 <div class="nav-item active" data-tab="dashboard">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect></svg>
                     <span>Overview & KPIs</span>
                 </div>
                 <div class="nav-item" data-tab="profiler">
@@ -66,40 +70,55 @@
                     <span>Business Insights</span>
                 </div>
 
-                <div class="nav-section-title">Data & Reports</div>
+                <div class="nav-section-title">Reports</div>
                 <div class="nav-item" data-tab="explorer">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                     <span>Dataset Explorer</span>
                 </div>
                 <div class="nav-item" data-tab="reports">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    <span>Export & Reports</span>
+                    <span>Reports Center</span>
                 </div>
             </nav>
 
             <div class="sidebar-footer">
                 <div id="sidebarDatasetInfo" class="dataset-badge" style="display:none;"></div>
-                <button class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 8px;" onclick="App.loadDemoDataset()">
+                <button class="btn btn-secondary btn-sm" style="width: 100%; border-radius: var(--radius-sm);" onclick="App.loadDemoDataset()">
                     ⚡ Reload Demo Data
                 </button>
+                <div class="user-profile-card">
+                    <div class="user-avatar">DA</div>
+                    <div style="overflow:hidden;">
+                        <div style="font-size:12px; font-weight:700; color:var(--text-primary);">Data Analyst</div>
+                        <div style="font-size:10.5px; color:var(--text-muted);">Premium Studio</div>
+                    </div>
+                </div>
             </div>
         </aside>
 
         <!-- Main Content Area -->
         <main class="main-wrapper">
-            <!-- Top Navbar -->
+            <!-- Floating Top Navbar -->
             <header class="top-navbar">
                 <div class="page-title">
                     <h1 id="currentSectionTitle">Executive Overview & KPIs</h1>
+                    <p id="currentSectionSubtitle">Real-time summary of your dataset health and key metrics.</p>
                 </div>
                 <div class="top-actions">
                     <button class="btn btn-secondary btn-sm" onclick="document.getElementById('fileUploadInput').click()">
-                        📁 Upload New File
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Upload New File
                     </button>
                     <input type="file" id="fileUploadInput" style="display:none;" accept=".csv,.xlsx,.xls">
+                    
                     <a href="/api/reports/download/demo/html" id="quickReportLink" target="_blank" class="btn btn-primary btn-sm">
-                        📄 Executive Report
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download Report ▾
                     </a>
+
+                    <button class="btn btn-secondary btn-icon btn-sm" title="Notifications">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    </button>
                 </div>
             </header>
 
@@ -114,62 +133,170 @@
                             Drag and drop your CSV or Excel file here, or click to browse.
                         </p>
                         <button class="btn btn-primary" onclick="App.loadDemoDataset()">
-                            ⚡ Or Click to Load Demo E-Commerce Dataset
+                            ⚡ Click to Load Demo E-Commerce Dataset
                         </button>
                     </div>
                 </div>
 
                 <!-- TAB 1: EXECUTIVE OVERVIEW DASHBOARD -->
                 <div class="tab-panel active" id="tab-dashboard">
-                    <!-- Top KPI Cards Grid -->
+                    <!-- 4 Top KPI Cards Grid -->
                     <div class="grid-4" style="margin-bottom: 24px;">
+                        <!-- KPI 1: Total Records -->
                         <div class="kpi-card">
-                            <div class="kpi-label">Total Records</div>
+                            <div class="kpi-top">
+                                <span class="kpi-label">Total Records</span>
+                                <div class="kpi-icon-pill">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                                </div>
+                            </div>
                             <div class="kpi-val" id="kpiRows">-</div>
                             <div class="kpi-meta">Cleaned Dataset</div>
+                            <div class="kpi-sparkline-container">
+                                <canvas id="sparklineRecords"></canvas>
+                            </div>
                         </div>
+
+                        <!-- KPI 2: Total Columns -->
                         <div class="kpi-card">
-                            <div class="kpi-label">Features / Columns</div>
+                            <div class="kpi-top">
+                                <span class="kpi-label">Total Columns</span>
+                                <div class="kpi-icon-pill">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                                </div>
+                            </div>
                             <div class="kpi-val" id="kpiCols">-</div>
                             <div class="kpi-meta">Schema Profiled</div>
+                            <div class="kpi-sparkline-container">
+                                <canvas id="sparklineColumns"></canvas>
+                            </div>
                         </div>
+
+                        <!-- KPI 3: Missing Cells -->
                         <div class="kpi-card">
-                            <div class="kpi-label">Missing Cells</div>
-                            <div class="kpi-val" id="kpiMissing" style="color: #fbbf24;">-</div>
+                            <div class="kpi-top">
+                                <span class="kpi-label">Missing Cells</span>
+                                <div class="kpi-icon-pill" style="background: rgba(245, 158, 11, 0.12); color: #F59E0B;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-val" id="kpiMissing" style="color: #F59E0B;">-</div>
                             <div class="kpi-meta">Imputed & Standardized</div>
+                            <div class="kpi-sparkline-container">
+                                <canvas id="sparklineMissing"></canvas>
+                            </div>
                         </div>
+
+                        <!-- KPI 4: Data Quality Score -->
                         <div class="kpi-card">
-                            <div class="kpi-label">Data Quality Score</div>
-                            <div class="kpi-val" id="kpiQualityScore" style="color: #06b6d4;">-</div>
-                            <div class="kpi-meta">Grade: <strong id="kpiQualityGrade">-</strong></div>
+                            <div class="kpi-top">
+                                <span class="kpi-label">Data Quality Score</span>
+                                <div class="kpi-icon-pill" style="background: rgba(16, 185, 129, 0.12); color: #10B981;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                            </div>
+                            <div style="display:flex; align-items:baseline; gap:6px;">
+                                <div class="kpi-val" id="kpiQualityScore" style="color: #2563EB;">-</div>
+                                <span style="font-size:13px; font-weight:700; color:#10B981;" id="kpiQualityGrade">-</span>
+                            </div>
+                            <div class="kpi-meta">Grade Status</div>
+                            <div class="kpi-sparkline-container">
+                                <canvas id="sparklineQuality"></canvas>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Health Summary Card -->
-                    <div class="card" style="margin-bottom: 24px;">
-                        <div class="card-header">
-                            <div class="card-title">🔍 Data Quality Health Assessment</div>
-                            <span class="badge badge-success">Automated Diagnosis</span>
+                    <!-- Health Summary Banner -->
+                    <div class="health-banner">
+                        <div class="health-banner-left">
+                            <div class="health-banner-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </div>
+                            <div class="health-banner-text">
+                                <h3>Data Quality Health Assessment</h3>
+                                <p id="overviewHealthSummaryText">Overall dataset quality is Good. Active monitoring initialized across all dimensions.</p>
+                            </div>
                         </div>
-                        <div id="overviewAssessmentText"></div>
+                        <button class="btn btn-secondary btn-sm" onclick="App.switchTab('quality')">
+                            View Full Diagnosis →
+                        </button>
                     </div>
 
-                    <!-- Charts Grid -->
-                    <div class="grid-2">
+                    <!-- Main 6-Card Analytics Grid -->
+                    <div class="grid-3" style="margin-bottom: 24px;">
+                        <!-- Card 1: Radar Chart: Quality Dimension Scores -->
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-title">📊 Quality Dimension Scores (%)</div>
+                                <div class="card-title">Quality Dimension Scores (%)</div>
                             </div>
-                            <div style="height: 280px;">
+                            <div style="height: 260px; position: relative;">
                                 <canvas id="overviewQualityChart"></canvas>
                             </div>
                         </div>
+
+                        <!-- Card 2: Before vs After Cleaning Impact -->
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-title">🧹 Before vs After Cleaning Impact</div>
+                                <div class="card-title">Before vs After Cleaning Impact</div>
                             </div>
-                            <div style="height: 280px;">
-                                <canvas id="overviewCleaningChart"></canvas>
+                            <div style="display: flex; gap: 16px; align-items: center; height: 260px;">
+                                <div style="flex: 1; height: 200px; position: relative;">
+                                    <canvas id="overviewCleaningImpactRing"></canvas>
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">
+                                        <div style="font-size: 10px; font-weight: 700; color: var(--text-dim); text-transform: uppercase;">Total Records</div>
+                                        <div style="font-size: 18px; font-weight: 800; color: var(--text-primary);" id="overviewRingRecords">1,200</div>
+                                    </div>
+                                </div>
+                                <div style="flex: 1.1; display: flex; flex-direction: column; gap: 10px;" id="overviewCleaningMetricsList">
+                                    <!-- Dynamic comparison rows -->
+                                </div>
+                            </div>
+                            <div style="text-align: right; margin-top: 8px;">
+                                <button class="btn btn-secondary btn-sm" style="font-size: 11px; padding: 4px 10px;" onclick="App.switchTab('cleaning')">View Detailed Impact →</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Quick Insights Panel -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">✦ Quick Insights</div>
+                            </div>
+                            <div id="overviewQuickInsightsContainer" style="display: flex; flex-direction: column; gap: 10px; height: 260px; overflow-y: auto;">
+                                <!-- Dynamic insight cards -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Secondary 3-Card Row -->
+                    <div class="grid-3">
+                        <!-- Card 4: Missing Values Matrix -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Missing Values Heatmap</div>
+                            </div>
+                            <div id="overviewMissingHeatmapContainer" style="height: 220px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 8px 0; overflow-y: auto;">
+                                <!-- Dynamic heatmap blocks -->
+                            </div>
+                        </div>
+
+                        <!-- Card 5: 7-Day Quality Trend -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Data Quality Trend (7 Days)</div>
+                            </div>
+                            <div style="height: 220px; position: relative;">
+                                <canvas id="overviewQualityTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Top Issues Detected -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Top Issues Detected</div>
+                                <button class="btn btn-secondary btn-sm" style="font-size: 11px; padding: 3px 8px;" onclick="App.switchTab('quality')">View All</button>
+                            </div>
+                            <div id="overviewTopIssuesContainer" style="display: flex; flex-direction: column; gap: 10px; height: 220px; overflow-y: auto;">
+                                <!-- Dynamic defect rows -->
                             </div>
                         </div>
                     </div>
@@ -179,21 +306,21 @@
                 <div class="tab-panel" id="tab-profiler">
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-title">Column Statistical Profiles & Distribution Metadata</div>
-                            <button class="btn btn-secondary btn-sm" onclick="App.renderProfiler()">↻ Refresh</button>
+                            <div class="card-title">Dataset Summary & Attribute Profile</div>
+                            <span class="badge badge-info">Type Inference & Stats</span>
                         </div>
                         <div class="table-container">
                             <table class="data-table">
                                 <thead>
                                     <tr>
-                                        <th>Column Name</th>
+                                        <th>Column</th>
                                         <th>Inferred Type</th>
-                                        <th>Missing Count (%)</th>
-                                        <th>Unique Values</th>
+                                        <th>Missing (%)</th>
+                                        <th>Unique</th>
                                         <th>Mean</th>
                                         <th>Median</th>
-                                        <th>Min &rarr; Max</th>
-                                        <th>Top Value Frequencies</th>
+                                        <th>Range [Min &rarr; Max]</th>
+                                        <th>Top Value Frequency</th>
                                     </tr>
                                 </thead>
                                 <tbody id="profilerTableBody"></tbody>
@@ -202,21 +329,17 @@
                     </div>
                 </div>
 
-                <!-- TAB 3: DATA QUALITY STUDIO -->
+                <!-- TAB 3: QUALITY STUDIO -->
                 <div class="tab-panel" id="tab-quality">
                     <div class="grid-3" style="margin-bottom: 24px;">
-                        <div class="card" style="text-align: center;">
-                            <div class="card-header" style="justify-content: center;">
-                                <div class="card-title">Overall Quality Score</div>
-                            </div>
-                            <div class="score-circle-container">
-                                <div class="score-dial" id="qualityStudioScore">-</div>
-                                <div class="score-grade" id="qualityStudioGrade">-</div>
-                            </div>
+                        <div class="card" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                            <div style="font-size: 12px; font-weight: 700; color: var(--text-dim); text-transform: uppercase;">Overall Health Score</div>
+                            <div style="font-size: 56px; font-weight: 800; color: var(--accent-primary); line-height: 1.1; margin: 12px 0;" id="qualityStudioScore">-</div>
+                            <div>Grade: <span class="badge badge-success" id="qualityStudioGrade" style="font-size: 13px;">-</span></div>
                         </div>
                         <div class="card" style="grid-column: span 2;">
                             <div class="card-header">
-                                <div class="card-title">Quality Scoring by Dimension</div>
+                                <div class="card-title">Quality Dimensions Breakdown</div>
                             </div>
                             <div class="table-container">
                                 <table class="data-table">
@@ -225,7 +348,7 @@
                                             <th>Dimension</th>
                                             <th>Score</th>
                                             <th>Weight</th>
-                                            <th>Evidence / Impact</th>
+                                            <th>Impact Assessment</th>
                                             <th>Status</th>
                                         </tr>
                                     </thead>
@@ -235,22 +358,23 @@
                         </div>
                     </div>
 
-                    <!-- Issues Table -->
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-title">Identified Data Defects & Recommended Remediation</div>
-                            <a href="#" onclick="App.exportQualityIssues()" class="btn btn-secondary btn-sm">Export Issues CSV</a>
+                            <div class="card-title">Detected Data Defects & Anomalies</div>
+                            <button class="btn btn-secondary btn-sm" onclick="App.exportQualityIssues()">
+                                📥 Export Issues (.CSV)
+                            </button>
                         </div>
                         <div class="table-container">
                             <table class="data-table">
                                 <thead>
                                     <tr>
-                                        <th>ID</th>
+                                        <th>Rule ID</th>
                                         <th>Dimension</th>
-                                        <th>Column</th>
+                                        <th>Target Feature</th>
                                         <th>Severity</th>
-                                        <th>Issue Message</th>
-                                        <th>Suggested Action</th>
+                                        <th>Diagnosis Message</th>
+                                        <th>Recommended Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="qualityIssuesTableBody"></tbody>
@@ -263,18 +387,18 @@
                 <div class="tab-panel" id="tab-validation">
                     <div class="card" style="margin-bottom: 24px;">
                         <div class="card-header">
-                            <div class="card-title">Schema Conformity & Range Constraints</div>
+                            <div class="card-title">Schema Contract & Type Adherence</div>
                             <div id="validationStatusHeader"></div>
                         </div>
                         <div class="table-container">
                             <table class="data-table">
                                 <thead>
                                     <tr>
-                                        <th>Column Name</th>
+                                        <th>Feature</th>
                                         <th>Expected Type</th>
-                                        <th>Detected Type</th>
+                                        <th>Actual Type</th>
                                         <th>Status</th>
-                                        <th>Violations</th>
+                                        <th>Type Violations</th>
                                         <th>Validation Message</th>
                                     </tr>
                                 </thead>
@@ -286,75 +410,59 @@
 
                 <!-- TAB 5: CLEANING LAB -->
                 <div class="tab-panel" id="tab-cleaning">
-                    <!-- Configurator Card -->
                     <div class="card" style="margin-bottom: 24px;">
                         <div class="card-header">
-                            <div class="card-title">⚙️ Configurable Cleaning Pipeline</div>
-                            <button class="btn btn-primary" onclick="App.executeCustomCleaning()">
-                                🚀 Apply Cleaning Rules
+                            <div class="card-title">Automated Data Transformation Pipeline</div>
+                            <button class="btn btn-primary btn-sm" onclick="App.executeCustomCleaning()">
+                                ⚡ Run Transformation Pipeline
                             </button>
                         </div>
-                        <div class="grid-3">
+                        <div class="grid-3" style="gap: 16px;">
                             <div class="form-group">
-                                <label class="form-label">Numerical Imputation Strategy</label>
+                                <label class="form-label">Numerical Missing Values</label>
                                 <select class="form-select" id="cleanNumericSelect">
-                                    <option value="median" selected>Median Imputation (Robust)</option>
-                                    <option value="mean">Mean Imputation</option>
-                                    <option value="zero">Zero Imputation (0)</option>
-                                    <option value="drop_row">Drop Rows with Nulls</option>
+                                    <option value="median">Impute with Median (Robust)</option>
+                                    <option value="mean">Impute with Mean</option>
+                                    <option value="mode">Impute with Mode</option>
+                                    <option value="zero">Fill with Zero (0)</option>
+                                    <option value="drop_row">Drop Rows with Missing Values</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Categorical Imputation Strategy</label>
+                                <label class="form-label">Categorical Missing Values</label>
                                 <select class="form-select" id="cleanCatSelect">
-                                    <option value="mode" selected>Mode (Most Frequent Category)</option>
-                                    <option value="unknown">'Unknown' Placeholder</option>
-                                    <option value="drop_row">Drop Rows with Nulls</option>
+                                    <option value="mode">Impute with Most Frequent (Mode)</option>
+                                    <option value="missing_category">Fill with 'Unknown / Missing'</option>
+                                    <option value="drop_row">Drop Rows</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Duplicate Row Handling</label>
+                                <label class="form-label">Duplicate Record Handling</label>
                                 <select class="form-select" id="cleanDupsSelect">
-                                    <option value="remove" selected>Remove Exact Duplicates</option>
-                                    <option value="keep">Keep Duplicate Rows</option>
+                                    <option value="remove">Remove Exact Duplicate Rows</option>
+                                    <option value="keep_first">Keep First Occurrence</option>
+                                    <option value="keep_last">Keep Last Occurrence</option>
                                 </select>
                             </div>
-                        </div>
-                        <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle);">
-                            <label style="font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" id="cleanCurrencyCheck" checked> Clean Currency & Percentage Strings ($1,250, 25%)
-                            </label>
-                            <label style="font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" id="cleanStandardizeDatesCheck" checked> Standardize Mixed Dates to ISO (YYYY-MM-DD)
-                            </label>
-                            <label style="font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" id="cleanStandardizeTextCheck" checked> Standardize Categorical Casing & Whitespace
-                            </label>
-                            <label style="font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" id="cleanInvalidCheck" checked> Remediate Negative Values & Impossible Ages
-                            </label>
                         </div>
                     </div>
 
-                    <!-- Before After Metrics -->
-                    <div class="grid-4" id="cleaningMetricsGrid" style="margin-bottom: 24px;"></div>
+                    <div class="grid-3" id="cleaningMetricsGrid" style="margin-bottom: 24px;"></div>
 
-                    <!-- Audit Log -->
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-title">📋 Cleaning Audit Log (Transformation Trail)</div>
-                            <span class="badge badge-purple">100% Traceable</span>
+                            <div class="card-title">Cleaning Audit Trail & Transformation Log</div>
                         </div>
                         <div class="table-container">
                             <table class="data-table">
                                 <thead>
                                     <tr>
                                         <th>Timestamp</th>
-                                        <th>Operation</th>
+                                        <th>Step Name</th>
                                         <th>Target Column</th>
                                         <th>Action Applied</th>
-                                        <th>Records Affected</th>
-                                        <th>Transformation Details</th>
+                                        <th>Records Remediated</th>
+                                        <th>Transformation Detail</th>
                                     </tr>
                                 </thead>
                                 <tbody id="cleaningAuditLogTableBody"></tbody>
@@ -365,20 +473,20 @@
 
                 <!-- TAB 6: OUTLIER STUDIO -->
                 <div class="tab-panel" id="tab-outliers">
-                    <div class="card" style="margin-bottom: 24px;">
+                    <div class="card" style="margin-bottom: 24px;" id="outlierOverviewSummary"></div>
+                    <div class="card">
                         <div class="card-header">
-                            <div class="card-title">Statistical Outlier Detection & Winsorization</div>
-                            <div id="outlierOverviewSummary"></div>
+                            <div class="card-title">Feature Outlier Distribution & Thresholds</div>
                         </div>
                         <div class="table-container">
                             <table class="data-table">
                                 <thead>
                                     <tr>
-                                        <th>Column Name</th>
-                                        <th>Total Values</th>
-                                        <th>Outliers Found (%)</th>
-                                        <th>Valid Boundaries</th>
-                                        <th>Extreme Range</th>
+                                        <th>Feature</th>
+                                        <th>Total Records</th>
+                                        <th>Outliers Detected</th>
+                                        <th>Bounds [Lower, Upper]</th>
+                                        <th>Min &rarr; Max Outlier</th>
                                         <th>Remediation Actions</th>
                                     </tr>
                                 </thead>
@@ -388,102 +496,90 @@
                     </div>
                 </div>
 
-                <!-- TAB 7: SQL WORKBENCH (DuckDB) -->
+                <!-- TAB 7: SQL WORKBENCH -->
                 <div class="tab-panel" id="tab-sql">
-                    <div class="card" style="margin-bottom: 24px;">
-                        <div class="card-header">
-                            <div class="card-title">⚡ High-Performance Analytical SQL (Powered by DuckDB)</div>
-                            <div style="display: flex; gap: 12px; align-items: center;">
-                                <select class="form-select" id="sqlDatasetTypeSelect" style="width: 160px;">
-                                    <option value="cleaned" selected>Table: Cleaned</option>
-                                    <option value="raw">Table: Raw</option>
-                                </select>
-                                <select class="form-select" id="sqlExampleSelect" style="width: 280px;"></select>
-                            </div>
-                        </div>
-
-                        <!-- Editor -->
-                        <div class="sql-editor-container" style="margin-bottom: 16px;">
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="sql-editor-container">
                             <div class="sql-editor-toolbar">
-                                <span style="font-size: 12px; color: #94a3b8; font-family: var(--font-mono);">DuckDB SQL Dialect</span>
-                                <button class="btn btn-primary btn-sm" id="runSqlBtn" onclick="SQLEditor.runQuery()">
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <span style="font-weight:700; font-size:13px; color:var(--text-primary);">DuckDB SQL Workbench</span>
+                                    <select class="form-select" id="sqlExampleSelect" style="width: 280px; padding: 4px 8px; font-size: 12px;"></select>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="SQLEditor.executeQuery()">
                                     ▶ Run Query (Ctrl+Enter)
                                 </button>
                             </div>
-                            <textarea id="sqlQueryInput" class="sql-textarea" placeholder="SELECT category, sum(revenue) FROM dataset GROUP BY category;"></textarea>
+                            <textarea id="sqlQueryInput" class="sql-textarea" placeholder="SELECT * FROM dataset LIMIT 25;"></textarea>
                         </div>
+                    </div>
 
-                        <div id="sqlStatusBanner" style="margin-bottom: 16px;"></div>
-
-                        <!-- Dynamic Visualizer -->
-                        <div id="sqlChartSection" style="margin-bottom: 24px; display: none;">
-                            <div style="font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 12px;">📈 Automated Query Visualization</div>
-                            <div style="height: 260px;">
-                                <canvas id="sqlResultChart"></canvas>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title" id="sqlResultHeader">Query Results</div>
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn btn-secondary btn-sm" onclick="SQLEditor.setVisualView('table')">Table View</button>
+                                <button class="btn btn-secondary btn-sm" onclick="SQLEditor.setVisualView('bar')">Bar Chart</button>
+                                <button class="btn btn-secondary btn-sm" onclick="SQLEditor.setVisualView('line')">Line Chart</button>
                             </div>
                         </div>
-
-                        <!-- Results Table -->
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                            <div style="font-size: 14px; font-weight: 700; color: #fff;">Query Results</div>
-                            <button class="btn btn-secondary btn-sm" onclick="SQLEditor.exportResultsCSV()">Export Results CSV</button>
-                        </div>
-                        <div class="table-container">
-                            <table class="data-table">
-                                <thead id="sqlResultsTableHead"></thead>
-                                <tbody id="sqlResultsTableBody"></tbody>
+                        <div id="sqlTableViewContainer" class="table-container">
+                            <table class="data-table" id="sqlResultTable">
+                                <thead id="sqlTableHead"></thead>
+                                <tbody id="sqlTableBody"></tbody>
                             </table>
+                        </div>
+                        <div id="sqlChartViewContainer" style="display:none; height: 320px; padding: 16px;">
+                            <canvas id="sqlResultChartCanvas"></canvas>
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB 8: EDA & DISTRIBUTIONS -->
+                <!-- TAB 8: EDA & VISUALS -->
                 <div class="tab-panel" id="tab-eda">
                     <div class="grid-2" style="margin-bottom: 24px;">
+                        <!-- Time Series -->
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-title">📈 Temporal Trend (Time Series)</div>
-                                <div id="edaTsSelectorContainer"></div>
+                                <div class="card-title">📈 Longitudinal Time-Series Trends</div>
                             </div>
-                            <div style="height: 280px; position: relative;">
+                            <div style="height: 280px;">
                                 <canvas id="edaTimeSeriesChart"></canvas>
-                                <div id="edaTimeSeriesEmpty" style="display:none; text-align:center; padding:90px 20px; color:#94a3b8; font-size:13px;">
-                                    No datetime column detected in this dataset for time-series trend.
-                                </div>
+                                <div id="edaTimeSeriesEmpty" style="display:none; text-align:center; padding:50px; color:var(--text-muted);">No date features found.</div>
                             </div>
                         </div>
+
+                        <!-- Categorical Feature -->
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-title">📊 Categorical Distribution</div>
-                                <select class="form-select" id="edaCategorySelect" style="width: auto; max-width: 200px; padding: 4px 8px; font-size: 12px;" onchange="App.onEDACategoryChange(this.value)"></select>
+                                <div class="card-title">📊 Categorical Breakdown</div>
+                                <select id="edaCategorySelect" class="form-select" style="width: 180px; padding: 3px 8px; font-size: 12px;" onchange="App.onEDACategoryChange(this.value)"></select>
                             </div>
-                            <div style="height: 280px; position: relative;">
+                            <div style="height: 280px;">
                                 <canvas id="edaCategoryChart"></canvas>
-                                <div id="edaCategoryEmpty" style="display:none; text-align:center; padding:90px 20px; color:#94a3b8; font-size:13px;">
-                                    No categorical features available.
-                                </div>
+                                <div id="edaCategoryEmpty" style="display:none; text-align:center; padding:50px; color:var(--text-muted);">No categorical features.</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="grid-2">
+                        <!-- Histogram -->
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-title">📉 Feature Distribution Histogram</div>
-                                <select class="form-select" id="edaHistogramSelect" style="width: auto; max-width: 200px; padding: 4px 8px; font-size: 12px;" onchange="App.onEDAHistogramChange(this.value)"></select>
+                                <div class="card-title">📊 Numerical Distribution (Histogram)</div>
+                                <select id="edaHistogramSelect" class="form-select" style="width: 180px; padding: 3px 8px; font-size: 12px;" onchange="App.onEDAHistogramChange(this.value)"></select>
                             </div>
-                            <div style="height: 280px; position: relative;">
+                            <div style="height: 280px;">
                                 <canvas id="edaHistogramChart"></canvas>
-                                <div id="edaHistogramEmpty" style="display:none; text-align:center; padding:90px 20px; color:#94a3b8; font-size:13px;">
-                                    No numerical features available.
-                                </div>
+                                <div id="edaHistogramEmpty" style="display:none; text-align:center; padding:50px; color:var(--text-muted);">No numerical features.</div>
                             </div>
                         </div>
+
+                        <!-- Correlation Heatmap -->
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-title">🔥 Feature Pearson Correlation Matrix</div>
+                                <div class="card-title">🔥 Pearson Correlation Matrix</div>
                             </div>
-                            <div class="table-container" id="edaCorrelationGrid" style="max-height: 280px; overflow-y: auto;"></div>
+                            <div id="edaCorrelationGrid" style="height: 280px; overflow-y: auto;"></div>
                         </div>
                     </div>
                 </div>
@@ -493,9 +589,9 @@
                     <div class="grid-3" id="businessKpiCardsContainer" style="margin-bottom: 24px;"></div>
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-title">💡 Calculated Strategic Business Insights & Actions</div>
+                            <div class="card-title">💡 Automated Business Intelligence & Strategy Recommendations</div>
                         </div>
-                        <div id="insightsListContainer"></div>
+                        <div id="insightsListContainer" style="display: flex; flex-direction: column; gap: 14px;"></div>
                     </div>
                 </div>
 
@@ -503,14 +599,14 @@
                 <div class="tab-panel" id="tab-explorer">
                     <div class="card">
                         <div class="card-header">
-                            <div style="display: flex; gap: 12px; align-items: center;">
-                                <select class="form-select" id="explorerViewTypeSelect" style="width: 160px;" onchange="AppState.activeDatasetView=this.value; App.renderDatasetExplorer();">
-                                    <option value="raw">Raw Dataset</option>
-                                    <option value="cleaned" selected>Cleaned Dataset</option>
-                                </select>
-                                <input type="text" id="explorerSearchInput" class="form-control" placeholder="Search rows..." style="width: 250px;" oninput="App.renderDatasetExplorer();">
+                            <div style="display:flex; align-items:center; gap:16px;">
+                                <div class="card-title">Live Dataset Explorer</div>
+                                <div style="display:flex; gap:6px;">
+                                    <button class="btn btn-secondary btn-sm" id="btnViewCleaned" onclick="App.setDatasetView('cleaned')">Cleaned Data</button>
+                                    <button class="btn btn-secondary btn-sm" id="btnViewRaw" onclick="App.setDatasetView('raw')">Raw Data</button>
+                                </div>
                             </div>
-                            <div id="explorerPaginationInfo" style="font-size: 13px; color: var(--text-muted);"></div>
+                            <input type="text" id="explorerSearchInput" class="form-control" placeholder="Search rows across all features..." style="width: 260px; padding: 6px 12px; font-size: 12px;" oninput="App.renderDatasetExplorer()">
                         </div>
                         <div class="table-container">
                             <table class="data-table">
@@ -518,28 +614,38 @@
                                 <tbody id="explorerTableBody"></tbody>
                             </table>
                         </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:16px;" id="explorerPaginationInfo"></div>
                     </div>
                 </div>
 
-                <!-- TAB 11: EXPORT & REPORTS -->
+                <!-- TAB 11: REPORTS CENTER -->
                 <div class="tab-panel" id="tab-reports">
-                    <div class="card">
+                    <div class="card" style="margin-bottom: 24px;">
                         <div class="card-header">
-                            <div class="card-title">📑 Automated Reports & Export Downloads</div>
+                            <div class="card-title">Executive Analytics Report Generation</div>
+                            <span class="badge badge-success">Ready for Export</span>
                         </div>
-                        <div style="padding: 20px 0;" id="reportsDownloadLinks"></div>
+                        <p style="color:var(--text-muted); font-size:14px; margin-bottom: 20px;">
+                            Download production-ready analytical summaries, cleaned datasets, and compliance defect logs.
+                        </p>
+                        <div id="reportsDownloadLinks"></div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- Notification Container -->
-    <div id="toastContainer" class="toast-container"></div>
+    <!-- Notification Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
 
-    <!-- Scripts -->
+    <!-- Application Controllers -->
     <script src="/static/js/charts.js"></script>
     <script src="/static/js/sql_editor.js"></script>
     <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+        });
+    </script>
 </body>
 </html>
