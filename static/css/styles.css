@@ -132,64 +132,39 @@ a:hover {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.brand-logo-img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  border-radius: var(--radius-sm);
-  filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.25));
-}
-
 @keyframes logoBreathe {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.28), 0 0 0 0 rgba(59, 130, 246, 0.25);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.22), 0 0 0 0 rgba(59, 130, 246, 0.20);
   }
   50% {
     transform: scale(1.05);
-    box-shadow: 0 8px 26px rgba(37, 99, 235, 0.45), 0 0 22px 6px rgba(59, 130, 246, 0.38);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38), 0 0 20px 6px rgba(59, 130, 246, 0.32);
   }
 }
 
-@keyframes logoGleam {
-  0% { transform: translate(-100%, -100%) rotate(25deg); }
-  30%, 100% { transform: translate(100%, 100%) rotate(25deg); }
-}
-
-.brand-logo-icon {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 55%, #0EA5E9 100%);
+.brand-logo-container {
+  width: 44px;
+  height: 44px;
+  background: #FFFFFF;
   border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FFFFFF;
-  font-size: 19px;
-  font-weight: 800;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+  padding: 3px;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
   animation: logoBreathe 3.2s ease-in-out infinite;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
 }
 
-.brand-logo-icon::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    60deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.4) 50%,
-    transparent 65%
-  );
-  transform: rotate(25deg);
-  animation: logoGleam 4.5s infinite ease-in-out;
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(37, 99, 235, 0.25));
 }
 
 .brand-text h2 {
