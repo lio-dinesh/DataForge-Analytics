@@ -14,6 +14,7 @@ from backend.app.api.sql import router as sql_router
 from backend.app.api.eda import router as eda_router
 from backend.app.api.insights import router as insights_router
 from backend.app.api.reports import router as reports_router
+from backend.app.api.bundle import router as bundle_router
 from backend.app.utils.logger import logger
 
 app = FastAPI(
@@ -42,6 +43,7 @@ app.include_router(sql_router, prefix="/api")
 app.include_router(eda_router, prefix="/api")
 app.include_router(insights_router, prefix="/api")
 app.include_router(reports_router, prefix="/api")
+app.include_router(bundle_router, prefix="/api")
 
 # Static frontend paths
 FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend"

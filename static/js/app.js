@@ -55,8 +55,26 @@ const App = {
         } else if (loadDemo === 'true') {
             await this.loadDemoDataset();
         } else {
-            await this.loadDemoDataset();
+            // Do not auto-load demo dataset! Wait for user upload!
+            this.showEmptyState();
         }
+    },
+
+    showEmptyState() {
+        const emptyEl = document.getElementById('emptyUploadState');
+        if (emptyEl) emptyEl.style.display = 'block';
+        const kpiRows = document.getElementById('kpiRows');
+        if (kpiRows) kpiRows.textContent = '—';
+        const kpiCols = document.getElementById('kpiCols');
+        if (kpiCols) kpiCols.textContent = '—';
+        const kpiMissing = document.getElementById('kpiMissing');
+        if (kpiMissing) kpiMissing.textContent = '—';
+        const kpiQualityScore = document.getElementById('kpiQualityScore');
+        if (kpiQualityScore) kpiQualityScore.textContent = '—';
+        const kpiQualityGrade = document.getElementById('kpiQualityGrade');
+        if (kpiQualityGrade) kpiQualityGrade.textContent = 'Awaiting Upload';
+        const healthText = document.getElementById('overviewHealthSummaryText');
+        if (healthText) healthText.textContent = 'Upload a CSV or Excel dataset to begin automated quality analysis and exploratory visualizations.';
     },
 
     async checkBackendConnection() {
@@ -78,7 +96,7 @@ const App = {
             if (badge) {
                 badge.className = 'badge badge-danger';
                 badge.innerHTML = `✕ Backend: Disconnected`;
-                badge.title = `Failed to reach backend at ${getApiUrl('/api')}. Click 'Configure Backend API' to set your Render URL.`;
+                badge.title = `Failed to reach backend at ${getApiUrl('/api')}.`;
             }
             return false;
         }
@@ -108,23 +126,25 @@ const App = {
             panel.classList.toggle('active', panel.id === `tab-${tabId}`);
         });
 
-        // Set Top Header Title
+        // Set Top Header Title & Subtitle
         const tabTitles = {
-            'dashboard': 'Executive Overview & KPIs',
-            'profiler': 'Comprehensive Data Profiler',
-            'quality': 'Data Quality Studio',
-            'validation': 'Schema Validation & Rules',
-            'cleaning': 'Automated Cleaning Lab',
-            'outliers': 'Statistical Outlier Studio',
-            'sql': 'DuckDB SQL Analytics Workbench',
-            'eda': 'Exploratory Data Analysis & Visualizations',
-            'insights': 'Business Analytics & Automated Insights',
-            'explorer': 'Live Dataset Viewer & Explorer',
-            'reports': 'Report Generation & Data Export'
+            'dashboard': ['Executive Overview & KPIs', 'Real-time summary of your dataset health and key metrics.'],
+            'profiler': ['Comprehensive Data Profiler', 'Deep statistical distributions, quantiles, and attribute analysis.'],
+            'quality': ['Data Quality Studio', '6-dimension objective health evaluation and anomaly diagnosis.'],
+            'validation': ['Schema Validation & Rules', 'Type integrity verification and constraint conformance.'],
+            'cleaning': ['Automated Cleaning Lab', 'Configurable transformations, imputation, and audit logging.'],
+            'outliers': ['Statistical Outlier Studio', 'IQR and Z-score anomaly detection and intelligent remediation.'],
+            'sql': ['DuckDB SQL Analytics Workbench', 'High-performance in-memory analytical SQL and instant charting.'],
+            'eda': ['Exploratory Data Analysis & Visualizations', 'Distributions, time-series trends, and Pearson correlations.'],
+            'insights': ['Business Analytics & Automated Insights', 'Automated revenue, customer, and category intelligence.'],
+            'explorer': ['Live Dataset Viewer & Explorer', 'Fast search, sorting, and tabular inspection.'],
+            'reports': ['Report Generation & Data Export', '1-Click production-ready executive HTML and PDF reports.']
         };
         const titleEl = document.getElementById('currentSectionTitle');
-        if (titleEl) {
-            titleEl.textContent = tabTitles[tabId] || 'DataForge Analytics';
+        const subtitleEl = document.getElementById('currentSectionSubtitle');
+        if (titleEl && tabTitles[tabId]) {
+            titleEl.textContent = tabTitles[tabId][0];
+            if (subtitleEl) subtitleEl.textContent = tabTitles[tabId][1];
         }
 
         // Render tab contents once DOM is visible (Chart.js needs visible canvas)
@@ -171,7 +191,7 @@ const App = {
 
     setBackendUrl() {
         const current = localStorage.getItem('dataforge_api_url') || '';
-        const input = prompt('Enter your Render Backend API URL (e.g. https://dataforge-backend.onrender.com):', current);
+        const input = prompt('Enter your Backend API URL (optional):', current);
         if (input !== null) {
             localStorage.setItem('dataforge_api_url', input.trim());
             this.showToast('Backend URL updated. Reloading...', 'success');
@@ -194,7 +214,7 @@ const App = {
             const meta = await res.json();
             AppState.datasetId = meta.dataset_id;
             AppState.metadata = meta;
-            this.showToast('Upload successful! Profiling dataset...', 'success');
+            this.showToast('Upload successful! Running high-speed analytics...', 'success');
             
             await this.loadAllDatasetData();
             this.switchTab('dashboard');
@@ -224,14 +244,21 @@ const App = {
     async loadAllDatasetData() {
         if (!AppState.datasetId) return;
 
+        // Hide empty state
+        const emptyEl = document.getElementById('emptyUploadState');
+        if (emptyEl) emptyEl.style.display = 'none';
+
         // Update sidebar dataset badge
         const badgeEl = document.getElementById('sidebarDatasetInfo');
         if (badgeEl && AppState.metadata) {
             badgeEl.innerHTML = `
-                <div class="dataset-badge-name">${AppState.metadata.original_filename}</div>
-                <div class="dataset-badge-meta">${AppState.metadata.row_count.toLocaleString()} rows &bull; ${AppState.metadata.column_count} cols</div>
+                <div class="dataset-badge-info">
+                    <div class="dataset-badge-name">${AppState.metadata.original_filename}</div>
+                    <div class="dataset-badge-meta">${AppState.metadata.row_count.toLocaleString()} rows &bull; ${AppState.metadata.column_count} cols</div>
+                </div>
+                <span class="badge badge-info" style="font-size:10px;">CSV</span>
             `;
-            badgeEl.style.display = 'block';
+            badgeEl.style.display = 'flex';
         }
 
         const quickReport = document.getElementById('quickReportLink');
@@ -240,43 +267,22 @@ const App = {
         }
 
         try {
-            // Parallel fetch: Profiling, Quality, Schema, Cleaning (Auto clean first time)
-            const [profRawRes, qualityRes, valRes, cleanRes] = await Promise.all([
-                fetch(getApiUrl(`/api/profiling/${AppState.datasetId}?dataset_type=raw`)),
-                fetch(getApiUrl(`/api/quality/${AppState.datasetId}?dataset_type=raw`)),
-                fetch(getApiUrl(`/api/validation/${AppState.datasetId}?dataset_type=raw`)),
-                fetch(getApiUrl(`/api/cleaning/${AppState.datasetId}`), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({})
-                })
-            ]);
+            // Single-pass ultra fast analytics bundle request (<300ms)
+            const res = await fetch(getApiUrl(`/api/analytics/bundle/${AppState.datasetId}?outlier_method=${AppState.outlierMethod}`));
+            if (!res.ok) throw new Error(await res.text());
 
-            AppState.profileRaw = await profRawRes.json();
-            AppState.qualityReport = await qualityRes.json();
-            AppState.validationReport = await valRes.json();
-            AppState.cleaningResult = await cleanRes.json();
+            const bundle = await res.json();
+            AppState.profileRaw = bundle.profile_raw;
+            AppState.profileCleaned = bundle.profile_cleaned;
+            AppState.qualityReport = bundle.quality_report;
+            AppState.validationReport = bundle.validation_report;
+            AppState.cleaningResult = bundle.cleaning_result;
+            AppState.edaSummary = bundle.eda_summary;
+            AppState.insights = bundle.insights;
+            const outlierReport = bundle.outliers;
+            const sqlExamples = bundle.sql_examples;
 
-            // Fetch processed-level analytics
-            const [profCleanRes, edaRes, insRes, sqlExRes, outlierRes] = await Promise.all([
-                fetch(getApiUrl(`/api/profiling/${AppState.datasetId}?dataset_type=cleaned`)),
-                fetch(getApiUrl(`/api/eda/${AppState.datasetId}?dataset_type=cleaned`)),
-                fetch(getApiUrl(`/api/insights/${AppState.datasetId}?dataset_type=cleaned`)),
-                fetch(getApiUrl(`/api/sql/${AppState.datasetId}/examples`)),
-                fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/detect?dataset_type=cleaned`), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ method: AppState.outlierMethod })
-                })
-            ]);
-
-            AppState.profileCleaned = await profCleanRes.json();
-            AppState.edaSummary = await edaRes.json();
-            AppState.insights = await insRes.json();
-            const sqlExamples = await sqlExRes.json();
-            const outlierReport = await outlierRes.json();
-
-            // Render current active UI View
+            // Render all UI views instantly
             this.renderOverviewDashboard();
             this.renderProfiler();
             this.renderQualityStudio();
@@ -291,7 +297,7 @@ const App = {
 
             this.showToast('Analytics platform ready!', 'success');
         } catch (err) {
-            console.error(err);
+            console.error('Bundle analytics error:', err);
             this.showToast(`Error loading analytics: ${err.message}`, 'danger');
         }
     },
