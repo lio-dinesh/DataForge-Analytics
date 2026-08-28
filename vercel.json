@@ -1,23 +1,21 @@
 {
-  "version": 2,
-  "public": false,
   "cleanUrls": true,
-  "routes": [
+  "rewrites": [
     {
-      "src": "/static/(.*)",
-      "dest": "/frontend/$1"
+      "source": "/static/:path*",
+      "destination": "/frontend/:path*"
     },
     {
-      "src": "/app",
-      "dest": "/frontend/app.html"
+      "source": "/app",
+      "destination": "/frontend/app.html"
     },
     {
-      "src": "/",
-      "dest": "/frontend/index.html"
+      "source": "/",
+      "destination": "/frontend/index.html"
     },
     {
-      "src": "/(.*)",
-      "dest": "/frontend/$1"
+      "source": "/:path*",
+      "destination": "/frontend/:path*"
     }
   ]
 }
