@@ -1,0 +1,22 @@
+pipeline:
+  profiling: true
+  validation: true
+  cleaning: true
+  outlier_detection: true
+  sql_analysis: true
+  eda: true
+  insights: true
+  report_generation: true
+
+cleaning:
+  missing_numeric: "median"  # options: mean, median, zero, constant, drop
+  missing_categorical: "mode" # options: mode, unknown, drop
+  missing_date: "ffill"      # options: ffill, bfill, drop
+  duplicates: "remove"       # options: remove, keep
+  standardize_text: true     # trim whitespace, normalize case for categorical
+  clean_currency_percentage: true # strip $, %, commas
+
+outliers:
+  method: "iqr"              # options: iqr, zscore
+  threshold: 1.5             # IQR factor or Z-score threshold (e.g. 3.0)
+  strategy: "flag"           # options: flag, keep, remove, winsorize

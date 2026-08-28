@@ -1,0 +1,1236 @@
+order_id,order_date,customer_id,customer_age,gender,category,product_name,quantity,unit_price,discount,revenue,profit,payment_method,region,acquisition_channel,customer_rating
+ORD-2025-10754,2025-02-05,CUST-0446,38.0,MALE,Books,The Pragmatic Programmer,1,48.0,0.0,48.0,15.66,Cash on Delivery,Asia-Pacific,Social Ad,4.0
+ORD-2025-10583,2025-09-09,CUST-0178,32.0,F,books,Python for Data Science,1,45.0,10%,40.5,15.83,Debit Card,Latin America,Social Ad,4.0
+ORD-2025-10549,2025-01-06,CUST-0441,38.0,Other,Fashion,Running Sneakers,1,$89.00,0.0,89.0,29.25,Cash on Delivery,Latin America,Email Campaign,3.0
+ORD-2025-10114,2025-10-23,CUST-0237,51.0,female,Beauty,Hydrating Face Serum,3,42.0,20%,100.8,35.38,Bank Transfer,North America,Email Campaign,3.0
+ORD-2025-10175,2025-10-11,CUST-0311,41.0,MALE,Home & Kitchen,Air Purifier HEPA,2,179.00,0.25,268.5,70.37,PayPal,Middle East,Mobile App,4.0
+ORD-2025-10421,10-10-2025,CUST-0412,65.0,Male,Beauty,Organic Argan Hair Oil,2,34.0,0.2,54.4,21.93,Credit Card,North America,Organic Search,4.0
+ORD-2025-10310,2025-06-23,CUST-0406,20.0,Other,BEAUTY,Hydrating Face Serum,1,42.0,,35.7,11.73,PayPal,Middle East,Email Campaign,4.0
+ORD-2025-10999,2025/11/08,CUST-0302,37.0,MALE,home & kitchen,Non-stick Cookware Set,5,129.0,0.25,483.75,149.51,UPI,Asia-Pacific,Email Campaign,2.0
+ORD-2025-10414,2025/03/17,CUST-0401,,male,books,Machine Learning in Action,2,50.0,0.0,100.0,37.52,Bank Transfer,Middle East,Direct Web,5.0
+ORD-2025-11055,2025/05/25,CUST-0185,66.0,M,HOME & KITCHEN,Air Purifier HEPA,8,179.0,0.0,1432.0,465.93,UPI,Europe,Organic Search,4.0
+ORD-2025-11172,2025-03-02,CUST-0170,35.0,Male,beauty,Organic Argan Hair Oil,8,34.0,0.1,244.8,85.83,Debit Card,Europe,Mobile App,4.0
+ORD-2025-10276,2025-03-07,CUST-0339,36.0,female,Fashion,Waterproof Winter Jacket,1,140.0,10%,126.0,24.02,PayPal,Latin America,Social Ad,5.0
+ORD-2025-10772,2025-05-19,CUST-0378,34.0,Non-Binary,Books,Python for Data Science,3,$45.00,25%,101.25,37.9,PayPal,North America,Email Campaign,3.0
+ORD-2025-11136,2025-04-23,CUST-0255,31.0,male,beauty,Moisturizing Cream,1,38.0,0.05,36.1,14.89,Credit Card,Middle East,Direct Web,2.0
+ORD-2025-10416,2025-06-15,CUST-0341,56.0,F,SPORTS,Adjustable Dumbbells Set,1,180.0,0.25,135.0,28.49,Credit Card,North America,Direct Web,3.0
+ORD-2025-10479,2025-07-06,CUST-0355,25.0,female,BOOKS,Python for Data Science,5,45.0,0.2,180.0,64.43,Credit Card,Middle East,Social Ad,2.0
+ORD-2025-10610,2025-12-13,CUST-0178,56.0,female,Books,Atomic Habits,2,22.0,0.1,39.6,13.91,Debit Card,Latin America,Email Campaign,4.0
+ORD-2025-10169,2025-09-04,CUST-0100,0.0,male,BEAUTY,Moisturizing Cream,1,38.0,0.0,38.0,10.75,Debit Card,Latin America,Social Ad,5.0
+ORD-2025-10333,2025/04/08,CUST-0292,51.0,female,SPORTS,Resistance Bands Set,1,$19.00,0.05,18.05,4.1,Bank Transfer,Latin America,Organic Search,4.0
+ORD-2025-10934,2026-02-05,CUST-0380,62.0,Female,Home & Kitchen,Non-stick Cookware Set,1,129.0,0.0,129.0,53.52,Bank Transfer,Middle East,Organic Search,
+ORD-2025-10491,2025-06-12,CUST-0364,24.0,Non-Binary,electronics,Smart Watch,1,$250.00,,212.5,56.53,Bank Transfer,Asia-Pacific,Social Ad,2.0
+ORD-2025-10907,2025/12/25,CUST-0433,62.0,Other,Electronics,4K Ultra Monitor,3,450.0,10%,1215.0,223.45,Cash on Delivery,Latin America,Mobile App,3.0
+ORD-2025-11074,2025/07/21,CUST-0348,46.0,Other,ELECTRONICS,4K Ultra Monitor,1,450.0,0.0,450.0,144.26,Cash on Delivery,Asia-Pacific,Organic Search,3.0
+ORD-2025-10129,2025-04-05,CUST-0342,30.0,Other,ELECTRONICS,USB-C Docking Hub,1,75.0,10%,67.5,20.96,PayPal,North America,Organic Search,5.0
+ORD-2025-10108,2025-03-09,CUST-0335,36.0,male,Electronics,Smart Watch,2,250.00,15%,425.0,146.74,PayPal,Asia-Pacific,Direct Web,5.0
+ORD-2025-11137,2025-05-21,CUST-0101,43.0,Other,Home &amp; Kitchen,Stainless Steel Blender,3,$85.00,0.1,229.5,72.84,PayPal,North America,Email Campaign,5.0
+ORD-2025-10044,2025/01/27,CUST-0438,45.0,Non-Binary,electronics,Wireless Headphones,4,120.0,0.2,384.0,85.18,Cash on Delivery,North America,Direct Web,5.0
+ORD-2025-11169,2026-01-11,CUST-0275,60.0,Non-Binary,home & kitchen,Air Purifier HEPA,1,179.0,20%,143.2,39.21,UPI,Europe,Email Campaign,5.0
+ORD-2025-10328,2025-05-23,CUST-0265,23.0,MALE,Fashion,Classic Leather Belt,2,35.00,0.05,66.5,13.02,PayPal,Latin America,Email Campaign,5.0
+ORD-2025-10611,2025/12/22,CUST-0110,22.0,MALE, Fashion,Waterproof Winter Jacket,1,140.0,0.0,140.0,29.08,Credit Card,Middle East,Email Campaign,5.0
+ORD-2025-10597,2025-05-16,CUST-0194,26.0,M,Beauty,Daily Mineral Sunscreen,2,28.0,0.0,56.0,11.36,Debit Card,Middle East,Email Campaign,2.0
+ORD-2025-10632,2026/01/20,CUST-0346,72.0,MALE,Books,Designing Data Systems,3,58.0,0.1,156.6,65.04,Bank Transfer,Asia-Pacific,Email Campaign,3.0
+ORD-2025-10335,2025-11-26,CUST-0175,64.0,male,home & kitchen,Ceramic Dinner Set,1,60.0,5%,57.0,20.81,Debit Card,Middle East,Organic Search,3.0
+ORD-2025-10535,2025-04-22,CUST-0264,66.0,MALE,fashion,Classic Leather Belt,2,35.0,0.2,56.0,18.69,Credit Card,Middle East,Social Ad,5.0
+ORD-2025-10598,2025-02-17,CUST-0379,22.0,M,Home &amp; Kitchen,Espresso Coffee Maker,1,199.0,0.0,199.0,77.75,Credit Card,North America,Email Campaign,1.0
+ORD-2025-10221,09-10-2025,CUST-0276,54.0,female,Electronics,Mechanical Keyboard,2,110.0,0.05,209.0,40.75,PayPal,North America,Direct Web,4.0
+ORD-2025-10912,2026-02-02,CUST-0251,49.0,Male,electronics,Smart Watch,1,250.0,0.2,200.0,36.82,Bank Transfer,North America,Direct Web,4.0
+ORD-2025-10199,2025-05-26,CUST-0172,36.0,Male,BEAUTY,Hydrating Face Serum,3,42.0,20%,100.8,22.26,Cash on Delivery,Latin America,Direct Web,2.0
+ORD-2025-10744,2025-10-31,CUST-0275,47.0,Non-Binary,HOME & KITCHEN,Air Purifier HEPA,1,$179.00,,134.25,47.39,PayPal,Latin America,Mobile App,1.0
+ORD-2025-10986,2025-11-23,CUST-0336,22.0,M, Fashion,Classic Leather Belt,1,35.0,25%,26.25,6.72,Debit Card,Asia-Pacific,Email Campaign,
+ORD-2025-10232,2025-07-03,CUST-0135,22.0,male,Sports,Yoga Mat Extra Thick,1,32.0,15%,27.2,8.39,UPI,Asia-Pacific,Social Ad,2.0
+ORD-2025-10866,2025-10-21,CUST-0320,71.0,M,home & kitchen,Ceramic Dinner Set,2,60.0,0.0,120.0,43.24,Cash on Delivery,Middle East,Email Campaign,5.0
+ORD-2025-11089,2026-02-03,CUST-0376,,Female,electronics,USB-C Docking Hub,8,75.0,0.2,480.0,97.89,Cash on Delivery,Latin America,Mobile App,3.0
+ORD-2025-10716,2025/02/06,CUST-0379,45.0,Other,Home &amp; Kitchen,Non-stick Cookware Set,4,129.0,10%,464.4,123.87,UPI,Middle East,Direct Web,1.0
+ORD-2025-10307,2025/11/29,CUST-0447,39.0,F,SPORTS,Hydration Water Bottle,1,24.0,0.0,24.0,8.01,PayPal,Latin America,Direct Web,5.0
+ORD-2025-10102,2025/06/06,CUST-0334,42.0,M,Sports,Hydration Water Bottle,2,24.0,25%,36.0,7.5,Bank Transfer,Middle East,Organic Search,3.0
+ORD-2025-10439,12-04-2025,CUST-0400,52.0,MALE,Books,Designing Data Systems,2,58.0,0.05,110.2,27.31,Bank Transfer,North America,Direct Web,5.0
+ORD-2025-10079,2025/04/06,CUST-0358,40.0,Female,books,Designing Data Systems,1,58.0,0.25,43.5,10.52,Cash on Delivery,Middle East,Mobile App,3.0
+ORD-2025-10852,2025-10-07,CUST-0338,59.0,female,Sports,Hydration Water Bottle,2,24.0,5%,45.6,9.23,Credit Card,Middle East,Email Campaign,3.0
+ORD-2025-10050,2025/03/31,CUST-0204,53.0,MALE,home & kitchen,Non-stick Cookware Set,1,129.0,0.0,129.0,46.35,UPI,Middle East,Social Ad,2.0
+ORD-2025-10937,2025-01-28,CUST-0123,72.0,Male,SPORTS,Resistance Bands Set,1,19.0,10%,17.1,6.2,Bank Transfer,Europe,Email Campaign,4.0
+ORD-2025-10737,2025-03-26,CUST-0393,31.0,F,Beauty,Daily Mineral Sunscreen,1,28.0,0.25,21.0,6.27,PayPal,Middle East,Social Ad,
+ORD-2025-10244,2025-07-10,CUST-0207,52.0,male,Beauty,Organic Argan Hair Oil,1,34.0,0.25,25.5,4.92,Cash on Delivery,Latin America,Email Campaign,5.0
+ORD-2025-10869,04-11-2025,CUST-0115,41.0,F,fashion,Cotton Crewneck T-Shirt,3,28.0,0.1,75.6,31.56,Credit Card,Latin America,Organic Search,3.0
+ORD-2025-11097,12-08-2025,CUST-0297,36.0,MALE,sports,Yoga Mat Extra Thick,1,32.0,0.15,27.2,10.55,PayPal,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10938,17-06-2025,CUST-0127,37.0,male, Fashion,Waterproof Winter Jacket,4,140.0,0.1,504.0,93.0,PayPal,North America,Mobile App,1.0
+ORD-2025-10382,2025-02-07,CUST-0225,61.0,male,BEAUTY,Hydrating Face Serum,2,42.0,15%,71.4,19.69,Bank Transfer,Asia-Pacific,Organic Search,5.0
+ORD-2025-10768,2025-06-01,CUST-0132,26.0,female,Beauty,Daily Mineral Sunscreen,3,28.00,0.05,79.8,21.49,Debit Card,Middle East,Organic Search,
+ORD-2025-10064,2025-07-06,CUST-0280,29.0,Male,sports,Hydration Water Bottle,1,24.0,0.0,24.0,7.99,UPI,Europe,Organic Search,1.0
+ORD-2025-10324,2025-03-22,CUST-0334,37.0,male,BOOKS,Designing Data Systems,1,58.00,0.25,43.5,10.33,Bank Transfer,Europe,Organic Search,2.0
+ORD-2025-10045,2025-02-25,CUST-0254,23.0,male,BOOKS,Python for Data Science,1,$45.00,0.15,38.25,10.8,UPI,Asia-Pacific,Mobile App,2.0
+ORD-2025-10944,2025-04-19,CUST-0428,54.0,female,BOOKS,Atomic Habits,3,22.0,0.2,52.8,13.61,Cash on Delivery,Middle East,Organic Search,4.0
+ORD-2025-11099,2025-07-04,CUST-0274,38.0,Other,home & kitchen,Stainless Steel Blender,2,$85.00,0.2,136.0,43.53,Credit Card,Latin America,Direct Web,2.0
+ORD-2025-10483,2025-03-29,CUST-0152,29.0,female,beauty,Daily Mineral Sunscreen,1,28.0,5%,26.6,7.32,Bank Transfer,Middle East,Email Campaign,4.0
+ORD-2025-10576,2025-07-31,CUST-0357,20.0,female,Books,Python for Data Science,4,45.0,0.1,162.0,33.65,Debit Card,Latin America,Direct Web,4.0
+ORD-2025-10255,2025-04-27,CUST-0275,24.0,F,FASHION,Cotton Crewneck T-Shirt,1,28.0,0.05,26.6,5.7,Credit Card,North America,Direct Web,5.0
+ORD-2025-10530,13-12-2025,CUST-0443,69.0,MALE,sports,Hydration Water Bottle,3,24.0,0.0,72.0,23.74,,Asia-Pacific,Direct Web,5.0
+ORD-2025-10287,2025-08-30,CUST-0250,58.0,MALE,BEAUTY,Moisturizing Cream,1,38.0,0.25,28.5,7.59,Cash on Delivery,Asia-Pacific,Direct Web,5.0
+ORD-2025-10993,2025-01-09,CUST-0445,54.0,female,Beauty,Hydrating Face Serum,1,42.0,0.0,42.0,15.08,Debit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10124,2026/02/01,CUST-0274,52.0,female,Beauty,Organic Argan Hair Oil,1,$34.00,0.05,32.3,12.92,PayPal,North America,Organic Search,2.0
+ORD-2025-10077,2025-02-21,CUST-0415,25.0,M,BEAUTY,Daily Mineral Sunscreen,2,28.0,20%,44.8,10.57,UPI,North America,Mobile App,4.0
+ORD-2025-10219,2025-12-22,CUST-0296,23.0,Other,ELECTRONICS,Smart Watch,2,250.0,0.15,425.0,111.4,UPI,North America,Email Campaign,5.0
+ORD-2025-11111,2025-10-31,CUST-0389,59.0,female,Books,Machine Learning in Action,3,50.0,0.15,127.5,38.42,Credit Card,Asia-Pacific,Direct Web,4.0
+ORD-2025-10546,21-01-2025,CUST-0109,33.0,Other,sports,Resistance Bands Set,-1,$19.00,0.25,14.25,4.45,PayPal,North America,Direct Web,5.0
+ORD-2025-10293,04-10-2025,CUST-0254,,Female,Electronics,Mechanical Keyboard,3,110.0,0.25,247.5,75.47,PayPal,Middle East,Mobile App,1.0
+ORD-2025-10702,21-12-2025,CUST-0115,24.0,M,HOME & KITCHEN,Non-stick Cookware Set,127,129.0,0.2,16383.0,5734.05,Cash on Delivery,Latin America,Social Ad,5.0
+ORD-2025-11101,2025-11-16,CUST-0432,47.0,Other,beauty,Hydrating Face Serum,1,42.0,0.15,35.7,10.51,UPI,Latin America,Social Ad,5.0
+ORD-2025-10845,2025-09-08,CUST-0430,56.0,female,home & kitchen,Stainless Steel Blender,1,85.0,,76.5,17.54,Bank Transfer,North America,Direct Web,4.0
+ORD-2025-10364,2025-09-05,CUST-0381,51.0,Male,beauty,Organic Argan Hair Oil,1,34.0,25%,25.5,7.26,UPI,Europe,Social Ad,3.0
+ORD-2025-10812,2025-05-23,CUST-0370,-8.0,Other, Fashion,Running Sneakers,3,89.0,0.05,253.65,105.29,UPI,North America,Mobile App,2.0
+ORD-2025-10755,2025-04-04,CUST-0180,25.0,Male,BEAUTY,Daily Mineral Sunscreen,1,$28.00,5%,26.6,7.71,Debit Card,Asia-Pacific,Organic Search,4.0
+ORD-2025-10267,2025-12-04,CUST-0386,21.0,Other,books,Python for Data Science,2,45.0,0.0,90.0,33.56,Credit Card,North America,Direct Web,5.0
+ORD-2025-10905,2025-11-01,CUST-0439,25.0,Non-Binary,HOME & KITCHEN,Air Purifier HEPA,1,179.0,0.1,161.1,39.33,UPI,Europe,Email Campaign,5.0
+ORD-2025-10959,2025-12-07,CUST-0429,21.0,Other,SPORTS,Adjustable Dumbbells Set,1,180.00,,153.0,51.02,Debit Card,Middle East,Direct Web,3.0
+ORD-2025-10591,2025-06-06,CUST-0240,50.0,MALE,SPORTS,Resistance Bands Set,1,$19.00,0.25,14.25,4.75,Cash on Delivery,Middle East,Email Campaign,5.0
+ORD-2025-10213,2025-07-12,CUST-0395,55.0,F,beauty,Organic Argan Hair Oil,2,$34.00,0.05,64.6,12.11,UPI,Europe,Direct Web,5.0
+ORD-2025-10234,2025/02/06,CUST-0208,28.0,Other,BEAUTY,Moisturizing Cream,1,38.0,20%,30.4,9.7,,North America,Email Campaign,1.0
+ORD-2025-10071,21-04-2025,CUST-0363,37.0,Other,books,Machine Learning in Action,2,50.00,0.15,85.0,35.02,Cash on Delivery,Middle East,Organic Search,5.0
+ORD-2025-10567,2025-10-26,CUST-0381,45.0,MALE,Books,Python for Data Science,1,45.0,0.15,38.25,15.98,Credit Card,Asia-Pacific,Organic Search,5.0
+ORD-2025-10024,2025-01-22,CUST-0421,42.0,male,Fashion,Waterproof Winter Jacket,1,140.0,0.0,140.0,44.22,Cash on Delivery,Middle East,Social Ad,1.0
+ORD-2025-10156,21-01-2026,CUST-0278,61.0,female,fashion,Waterproof Winter Jacket,1,140.0,0.2,112.0,46.95,Debit Card,Latin America,Email Campaign,4.0
+ORD-2025-10708,2025-10-18,CUST-0434,54.0,MALE,ELECTRONICS,Mechanical Keyboard,3,110.0,0.05,313.5,67.03,PayPal,Latin America,Mobile App,5.0
+ORD-2025-10059,2025-03-13,CUST-0263,58.0,Male,ELECTRONICS,Smart Watch,1,$250.00,0.1,225.0,66.01,Credit Card,North America,Social Ad,4.0
+ORD-2025-10429,2025-01-22,CUST-0435,64.0,Female,electronics,Wireless Headphones,1,120.0,0.2,96.0,30.64,Credit Card,Asia-Pacific,Social Ad,1.0
+ORD-2025-11009,2025-05-21,CUST-0269,41.0,M,Fashion,Cotton Crewneck T-Shirt,1,$28.00,0.05,26.6,8.47,PayPal,Latin America,Mobile App,4.0
+ORD-2025-11058,2025-01-22,CUST-0149,53.0,male,Sports,Hydration Water Bottle,1,24.0,0.0,24.0,8.45,Bank Transfer,Asia-Pacific,Mobile App,5.0
+ORD-2025-10343,14-12-2025,CUST-0100,61.0,MALE,Home & Kitchen,Ceramic Dinner Set,1,60.0,0.15,51.0,13.65,Bank Transfer,North America,Direct Web,5.0
+ORD-2025-10630,02-08-2025,CUST-0128,47.0,M,BOOKS,Python for Data Science,1,45.0,0.15,38.25,11.08,PayPal,Europe,Email Campaign,4.0
+ORD-2025-10082,2025-01-29,CUST-0184,48.0,Male,HOME & KITCHEN,Espresso Coffee Maker,2,199.0,15%,338.3,102.33,Bank Transfer,Middle East,Social Ad,1.0
+ORD-2025-11128,2025-12-09,CUST-0135,44.0,MALE,sports,Resistance Bands Set,1,19.00,0.1,17.1,3.26,Debit Card,Asia-Pacific,Direct Web,1.0
+ORD-2025-11116,2025-04-25,CUST-0268,52.0,Female,BOOKS,Python for Data Science,2,45.0,0.2,72.0,28.83,PayPal,Latin America,Mobile App,3.0
+ORD-2025-10668,2025-01-23,CUST-0226,70.0,Non-Binary,HOME & KITCHEN,Espresso Coffee Maker,1,$199.00,0.1,179.1,32.36,Credit Card,North America,Mobile App,1.0
+ORD-2025-11053,2025-03-10,CUST-0398,57.0,female,books,Atomic Habits,4,22.0,20%,70.4,18.97,UPI,North America,Email Campaign,2.0
+ORD-2025-10552,2025-11-03,CUST-0322,53.0,M,SPORTS,Resistance Bands Set,3,19.0,25%,42.75,11.43,Cash on Delivery,Asia-Pacific,Social Ad,3.0
+ORD-2025-10773,2025-09-14,CUST-0183,69.0,MALE,books,Designing Data Systems,1,58.0,0.2,46.4,10.66,Bank Transfer,Europe,Organic Search,2.0
+ORD-2025-10197,2025/02/15,CUST-0387,45.0,F,SPORTS,Trail Running Shoes,2,115.00,0.15,195.5,78.55,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-11184,2025/12/25,CUST-0245,37.0,F,fashion,Classic Leather Belt,-4,35.0,0.25,105.0,28.46,Cash on Delivery,North America,Direct Web,5.0
+ORD-2025-10309,2025-07-13,CUST-0407,23.0,M,sports,Yoga Mat Extra Thick,2,32.0,0.0,64.0,25.6,Bank Transfer,North America,Direct Web,5.0
+ORD-2025-10171,2025/03/24,CUST-0395,51.0,F,HOME & KITCHEN,Non-stick Cookware Set,2,129.0,25%,193.5,71.2,,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10241,2026-01-29,CUST-0213,44.0,Other,Sports,Trail Running Shoes,4,115.0,0.0,460.0,134.76,Bank Transfer,North America,Organic Search,4.0
+ORD-2025-10052,25-01-2026,CUST-0278,68.0,Other,home & kitchen,Non-stick Cookware Set,2,$129.00,10%,232.2,75.37,UPI,Latin America,Email Campaign,5.0
+ORD-2025-10970,2025-12-04,CUST-0153,45.0,male,Electronics ,USB-C Docking Hub,1,75.0,0.15,63.75,16.75,Credit Card,Europe,Email Campaign,3.0
+ORD-2025-10714,2026-01-27,CUST-0232,27.0,Other,BOOKS,The Pragmatic Programmer,1,48.0,0.0,48.0,14.31,UPI,Middle East,Direct Web,
+ORD-2025-10945,2025-02-31,CUST-0379,,MALE,Beauty,Moisturizing Cream,1,$38.00,0.05,36.1,10.83,Credit Card,Latin America,Direct Web,4.0
+ORD-2025-10739,2025-02-16,CUST-0281,48.0,Male,fashion,Slim Fit Denim Jeans,1,65.00,0.1,58.5,17.12,Debit Card,Middle East,Organic Search,5.0
+ORD-2025-11151,2025-11-06,CUST-0373,29.0,M, Fashion,Classic Leather Belt,2,35.0,20%,56.0,17.92,Debit Card,Asia-Pacific,Email Campaign,4.0
+ORD-2025-11197,2025-07-19,CUST-0138,52.0,Female, Fashion,Classic Leather Belt,5,35.0,0.1,157.5,51.54,UPI,Europe,Email Campaign,3.0
+ORD-2025-10673,30-10-2025,CUST-0406,45.0,F,books,The Pragmatic Programmer,1,48.0,0.05,45.6,10.38,UPI,Middle East,Social Ad,2.0
+ORD-2025-11144,2025-09-27,CUST-0179,61.0,MALE,HOME & KITCHEN,Non-stick Cookware Set,2,129.0,0.25,193.5,73.04,Debit Card,Middle East,Organic Search,4.0
+ORD-2025-10840,2025-05-04,CUST-0337,28.0,M,BOOKS,Machine Learning in Action,2,50.0,0.0,100.0,38.7,Debit Card,Latin America,Organic Search,3.0
+ORD-2025-10055,2025-10-26,CUST-0447,38.0,F,books,Machine Learning in Action,2,50.0,0.2,80.0,20.8,UPI,Europe,Direct Web,5.0
+ORD-2025-10678,2025-02-15,CUST-0344,41.0,F,BEAUTY,Hydrating Face Serum,1,42.0,0.05,39.9,9.66,Bank Transfer,North America,Email Campaign,4.0
+ORD-2025-10731,2025-05-18,CUST-0388,59.0,female,beauty,Moisturizing Cream,1,38.0,0.2,30.4,10.73,PayPal,Europe,Mobile App,4.0
+ORD-2025-10631,2025-10-17,CUST-0108,54.0,M,Home & Kitchen,Air Purifier HEPA,2,179.0,0.0,358.0,141.96,UPI,Latin America,Social Ad,3.0
+ORD-2025-10057,2025-08-18,CUST-0324,70.0,Other,Electronics ,4K Ultra Monitor,1,450.0,0.15,382.5,137.92,PayPal,Europe,Email Campaign,5.0
+ORD-2025-10087,2026-01-06,CUST-0197,32.0,female,ELECTRONICS,USB-C Docking Hub,2,75.0,0.0,150.0,54.42,Credit Card,Asia-Pacific,Mobile App,4.0
+ORD-2025-10650,2025/10/15,CUST-0281,65.0,M, Fashion,Classic Leather Belt,1,35.0,0.0,35.0,10.7,Credit Card,Latin America,Social Ad,5.0
+ORD-2025-10278,2025-08-02,CUST-0239,50.0,male,SPORTS,Trail Running Shoes,2,115.0,0.0,230.0,72.91,Credit Card,Asia-Pacific,Social Ad,2.0
+ORD-2025-10110,2025-07-30,CUST-0173,32.0,male,Electronics,Mechanical Keyboard,1,110.0,25%,82.5,29.67,Debit Card,North America,Direct Web,4.0
+ORD-2025-10614,2025/05/14,CUST-0409,53.0,M,electronics,4K Ultra Monitor,1,450.0,0.2,360.0,129.82,Cash on Delivery,Middle East,Email Campaign,5.0
+ORD-2025-10856,2025-10-25,CUST-0327,23.0,Other,electronics,USB-C Docking Hub,1,75.0,0.1,67.5,13.0,Cash on Delivery,Asia-Pacific,Direct Web,1.0
+ORD-2025-10954,2025-10-08,CUST-0271,29.0,female,FASHION,Cotton Crewneck T-Shirt,4,28.0,,84.0,16.46,Cash on Delivery,Europe,Organic Search,5.0
+ORD-2025-10863,2025-11-30,CUST-0367,45.0,Female,Home &amp; Kitchen,Non-stick Cookware Set,1,129.0,15%,109.65,39.54,Bank Transfer,Latin America,Mobile App,4.0
+ORD-2025-10990,2025-05-05,CUST-0138,0.0,Other,home & kitchen,Ceramic Dinner Set,3,60.0,0.1,162.0,47.75,Credit Card,Middle East,Direct Web,5.0
+ORD-2025-10573,2026-02-05,CUST-0195,66.0,M, Fashion,Waterproof Winter Jacket,1,140.00,0.0,140.0,44.44,UPI,Asia-Pacific,Organic Search,4.0
+ORD-2025-10248,2025-10-21,CUST-0179,65.0,Other,ELECTRONICS,Smartphone Pro,5,999.0,0.1,4495.5,1622.87,Cash on Delivery,Asia-Pacific,Direct Web,5.0
+ORD-2025-11091,22-09-2025,CUST-0133,38.0,male,beauty,Daily Mineral Sunscreen,4,28.0,0.0,112.0,34.23,Bank Transfer,Middle East,Email Campaign,4.0
+ORD-2025-10574,2025-03-29,CUST-0163,20.0,Non-Binary,BOOKS,Machine Learning in Action,2,50.0,5%,95.0,17.3,Credit Card,Middle East,Organic Search,3.0
+ORD-2025-10266,2026-01-27,CUST-0322,39.0,male,SPORTS,Yoga Mat Extra Thick,2,32.0,5%,60.8,21.84,Bank Transfer,Europe,Social Ad,5.0
+ORD-2025-10661,2025-10-21,CUST-0131,,M,electronics,Wireless Headphones,1,120.0,0.15,102.0,38.3,Cash on Delivery,Europe,Email Campaign,2.0
+ORD-2025-10142,2025-01-25,CUST-0163,20.0,Male,Home & Kitchen,Stainless Steel Blender,1,85.0,0.2,68.0,21.93,Bank Transfer,North America,Organic Search,4.0
+ORD-2025-10430,2025-07-28,CUST-0312,37.0,Male,Electronics ,4K Ultra Monitor,1,$450.00,0.1,405.0,107.92,PayPal,Europe,Direct Web,5.0
+ORD-2025-10486,2025-10-07,CUST-0311,52.0,Female,fashion,Running Sneakers,4,89.0,0.0,356.0,92.09,Debit Card,North America,Direct Web,5.0
+ORD-2025-10515,2025-04-09,CUST-0161,40.0,Other,Home &amp; Kitchen,Espresso Coffee Maker,1,199.0,20%,159.2,32.47,Bank Transfer,Middle East,Organic Search,2.0
+ORD-2025-10428,2025-09-03,CUST-0235,45.0,Male, Fashion,Classic Leather Belt,3,$35.00,0.0,105.0,43.24,Credit Card,Middle East,Social Ad,5.0
+ORD-2025-10712,17-09-2025,CUST-0258,62.0,Male,Beauty,Hydrating Face Serum,2,42.00,0.0,84.0,24.45,PayPal,Europe,Social Ad,5.0
+ORD-2025-10839,2025-11-06,CUST-0271,55.0,F,home & kitchen,Air Purifier HEPA,2,$179.00,0.0,358.0,145.51,,North America,Email Campaign,5.0
+ORD-2025-10298,2025-12-07,CUST-0335,44.0,female,BOOKS,Atomic Habits,1,$22.00,0.25,16.5,6.14,Credit Card,Middle East,Organic Search,5.0
+ORD-2025-11157,2025-03-24,CUST-0111,67.0,MALE,sports,Adjustable Dumbbells Set,1,180.0,25%,135.0,46.39,PayPal,Latin America,Direct Web,3.0
+ORD-2025-10778,2025-10-20,CUST-0383,51.0,MALE,sports,Hydration Water Bottle,2,24.0,0.2,38.4,12.61,UPI,Middle East,Social Ad,2.0
+ORD-2025-10737,2025-03-26,CUST-0393,31.0,F,Beauty,Daily Mineral Sunscreen,1,28.0,0.25,21.0,6.27,PayPal,Middle East,Social Ad,
+ORD-2025-10760,2025-06-14,CUST-0232,58.0,M,BEAUTY,Moisturizing Cream,2,38.0,0.15,64.6,22.34,Credit Card,Asia-Pacific,Organic Search,5.0
+ORD-2025-10618,28-09-2025,CUST-0252,68.0,Female,Fashion,Slim Fit Denim Jeans,1,65.0,0.05,61.75,21.86,Bank Transfer,North America,Direct Web,4.0
+ORD-2025-10334,2025-11-22,CUST-0389,60.0,F,fashion,Classic Leather Belt,1,35.0,0.25,26.25,9.19,Cash on Delivery,Latin America,Mobile App,4.0
+ORD-2025-10383,2025/08/29,CUST-0409,32.0,female,Books,Atomic Habits,2,$22.00,15%,37.4,8.13,Credit Card,Middle East,Email Campaign,4.0
+ORD-2025-10291,2025-03-16,CUST-0319,52.0,male,books,Atomic Habits,1,22.0,0.25,16.5,3.09,PayPal,North America,Social Ad,4.0
+ORD-2025-11031,08-10-2025,CUST-0270,49.0,Female,Sports,Hydration Water Bottle,1,24.0,0.05,22.8,9.12,UPI,Europe,Mobile App,3.0
+ORD-2025-11146,17-06-2025,CUST-0206,33.0,MALE,SPORTS,Trail Running Shoes,3,115.0,0.1,310.5,102.72,Cash on Delivery,Asia-Pacific,Mobile App,5.0
+ORD-2025-10919,2026-01-01,CUST-0341,22.0,Non-Binary,BEAUTY,Hydrating Face Serum,2,$42.00,0.15,71.4,17.53,Bank Transfer,Asia-Pacific,Organic Search,5.0
+ORD-2025-10941,2025-01-28,CUST-0326,41.0,MALE,Books,Designing Data Systems,1,58.0,15%,49.3,10.93,Bank Transfer,Latin America,Organic Search,4.0
+ORD-2025-10809,2025-01-12,CUST-0440,60.0,female,Beauty,Organic Argan Hair Oil,1,34.0,0.15,28.9,7.81,Credit Card,Asia-Pacific,Mobile App,3.0
+ORD-2025-10222,2025/11/28,CUST-0384,65.0,Other,books,Atomic Habits,2,22.0,25%,33.0,6.03,Debit Card,Latin America,Direct Web,3.0
+ORD-2025-10193,2026-01-28,CUST-0290,42.0,Other,BOOKS,Atomic Habits,4,22.0,0.05,83.6,19.34,Bank Transfer,Latin America,Direct Web,1.0
+ORD-2025-10368,2025-11-28,CUST-0353,30.0,F, Fashion,Slim Fit Denim Jeans,4,65.0,0.2,208.0,73.86,Debit Card,Middle East,Direct Web,3.0
+ORD-2025-10372,2025-08-17,CUST-0235,49.0,male,Beauty,Hydrating Face Serum,1,42.0,25%,31.5,6.79,UPI,North America,Organic Search,5.0
+ORD-2025-10011,2025-05-14,CUST-0396,34.0,Female,Sports,Trail Running Shoes,1,$115.00,0.25,86.25,26.35,Debit Card,Latin America,Social Ad,5.0
+ORD-2025-10148,2025-03-02,CUST-0306,20.0,male,Fashion,Classic Leather Belt,1,35.0,0.0,35.0,10.06,Bank Transfer,Latin America,Direct Web,1.0
+ORD-2025-10542,2025-05-08,CUST-0405,71.0,Male,Sports,Hydration Water Bottle,2,24.0,0.05,45.6,13.73,PayPal,Asia-Pacific,Mobile App,3.0
+ORD-2025-10975,2025-08-03,CUST-0161,40.0,male,ELECTRONICS,USB-C Docking Hub,1,75.0,0.15,63.75,26.33,Cash on Delivery,Europe,Direct Web,4.0
+ORD-2025-10717,2025-05-28,CUST-0223,42.0,MALE,BOOKS,Machine Learning in Action,-3,50.0,0.05,142.5,45.15,Credit Card,North America,Organic Search,5.0
+ORD-2025-10863,2025-11-30,CUST-0367,45.0,Female,Home &amp; Kitchen,Non-stick Cookware Set,1,129.0,15%,109.65,39.54,Bank Transfer,Latin America,Mobile App,4.0
+ORD-2025-10378,2025-07-23,CUST-0388,44.0,female,Books,Python for Data Science,1,45.0,0.0,45.0,16.22,Cash on Delivery,Europe,Direct Web,5.0
+ORD-2025-10210,2025-10-20,CUST-0168,24.0,Other,ELECTRONICS,4K Ultra Monitor,1,450.0,25%,337.5,65.46,Cash on Delivery,Middle East,Social Ad,4.0
+ORD-2025-10784,2025-07-10,CUST-0115,39.0,M,HOME & KITCHEN,Air Purifier HEPA,1,179.0,0.2,143.2,52.77,Debit Card,North America,Email Campaign,4.0
+ORD-2025-10846,2026-02-02,CUST-0152,71.0,MALE,Sports,Trail Running Shoes,1,$115.00,0.05,109.25,43.37,Credit Card,Middle East,Social Ad,5.0
+ORD-2025-11180,2025-10-09,CUST-0235,,Non-Binary,Books,Machine Learning in Action,1,50.0,0.05,47.5,11.03,PayPal,Middle East,Direct Web,5.0
+ORD-2025-11165,2025-07-02,CUST-0326,21.0,male,Home &amp; Kitchen,Espresso Coffee Maker,1,$199.00,15%,169.15,53.59,Cash on Delivery,Asia-Pacific,Mobile App,3.0
+ORD-2025-10299,2025/01/10,CUST-0198,53.0,M,SPORTS,Trail Running Shoes,2,115.0,20%,184.0,54.13,PayPal,North America,Mobile App,4.0
+ORD-2025-10813,2025/04/22,CUST-0351,0.0,Male,BEAUTY,Daily Mineral Sunscreen,1,28.0,10%,25.2,5.79,UPI,Middle East,Organic Search,4.0
+ORD-2025-10351,06-08-2025,CUST-0381,32.0,male,Home &amp; Kitchen,Stainless Steel Blender,1,85.0,15%,72.25,17.41,Cash on Delivery,Asia-Pacific,Mobile App,5.0
+ORD-2025-10616,2025-07-30,CUST-0187,48.0,female,sports,Yoga Mat Extra Thick,4,32.00,15%,108.8,25.01,UPI,North America,Email Campaign,3.0
+ORD-2025-10391,2025-05-06,CUST-0166,43.0,Female,BOOKS,Machine Learning in Action,8,50.0,0.05,380.0,117.23,PayPal,North America,Direct Web,3.0
+ORD-2025-10433,04-08-2025,CUST-0308,50.0,MALE,BEAUTY,Daily Mineral Sunscreen,2,28.0,0.1,50.4,10.06,Bank Transfer,Europe,Direct Web,3.0
+ORD-2025-10136,2025-09-19,CUST-0278,72.0,female,books,Designing Data Systems,1,58.0,0.2,46.4,9.49,Cash on Delivery,Middle East,Email Campaign,5.0
+ORD-2025-10209,2025-12-11,CUST-0116,63.0,Non-Binary,BEAUTY,Organic Argan Hair Oil,1,34.00,0.0,34.0,7.57,Bank Transfer,Europe,Email Campaign,5.0
+ORD-2025-10667,2025-01-09,CUST-0181,44.0,Other,BEAUTY,Hydrating Face Serum,1,42.0,10%,37.8,7.34,Cash on Delivery,Middle East,Organic Search,5.0
+ORD-2025-11095,2025-02-11,CUST-0229,67.0,male,BOOKS,Designing Data Systems,1,58.0,0.0,58.0,12.71,UPI,Europe,Mobile App,4.0
+ORD-2025-11008,2025-01-12,CUST-0279,25.0,Female,ELECTRONICS,Wireless Headphones,3,120.0,25%,270.0,112.91,PayPal,Europe,Mobile App,2.0
+ORD-2025-11148,2025-06-05,CUST-0218,55.0,Male,Electronics,Smartphone Pro,2,999.0,0.25,1498.5,460.65,Bank Transfer,Middle East,Organic Search,3.0
+ORD-2025-10290,2026/01/29,CUST-0431,72.0,Other,Home &amp; Kitchen,Non-stick Cookware Set,2,$129.00,0.05,245.1,68.57,PayPal,Asia-Pacific,Email Campaign,3.0
+ORD-2025-10159,2025-07-15,CUST-0137,49.0,M,Home & Kitchen,Air Purifier HEPA,1,179.0,0.0,179.0,72.03,Debit Card,Middle East,Mobile App,4.0
+ORD-2025-10141,2026-01-08,CUST-0152,46.0,M,BOOKS,The Pragmatic Programmer,5,48.00,0.0,240.0,59.95,Bank Transfer,Asia-Pacific,Social Ad,
+ORD-2025-11032,2025-12-27,CUST-0134,44.0,Male,BEAUTY,Organic Argan Hair Oil,2,34.0,0.05,64.6,13.28,Cash on Delivery,North America,Email Campaign,4.0
+ORD-2025-10297,2025/09/08,CUST-0173,54.0,female, Fashion,Cotton Crewneck T-Shirt,2,28.0,10%,50.4,18.98,Credit Card,North America,Organic Search,5.0
+ORD-2025-10852,2025-10-07,CUST-0338,59.0,female,Sports,Hydration Water Bottle,2,24.0,5%,45.6,9.23,Credit Card,Middle East,Email Campaign,3.0
+ORD-2025-10662,2025-02-12,CUST-0344,24.0,male,home & kitchen,Espresso Coffee Maker,8,199.0,0.0,1592.0,665.65,Bank Transfer,Europe,Direct Web,3.0
+ORD-2025-11134,2025-10-02,CUST-0382,65.0,male,Home &amp; Kitchen,Air Purifier HEPA,1,179.0,0.1,161.1,34.77,Bank Transfer,Europe,Mobile App,5.0
+ORD-2025-10765,2025/04/18,CUST-0260,57.0,female, Fashion,Classic Leather Belt,1,35.0,0.05,33.25,11.05,Debit Card,Latin America,Social Ad,3.0
+ORD-2025-11142,2025-08-18,CUST-0147,61.0,Non-Binary,Home &amp; Kitchen,Air Purifier HEPA,1,$179.00,0.1,161.1,51.88,Cash on Delivery,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10507,2026-01-02,CUST-0138,27.0,F,Fashion,Cotton Crewneck T-Shirt,4,28.0,0.25,84.0,20.43,Cash on Delivery,North America,Social Ad,2.0
+ORD-2025-10359,2026-02-04,CUST-0236,66.0,F,Electronics ,USB-C Docking Hub,4,75.0,25%,225.0,81.06,,Europe,Direct Web,1.0
+ORD-2025-10732,2025-10-21,CUST-0206,58.0,Female,home & kitchen,Espresso Coffee Maker,3,199.0,0.0,597.0,237.6,Credit Card,Middle East,Social Ad,3.0
+ORD-2025-10295,2025-03-08,CUST-0284,42.0,Non-Binary,Books,Designing Data Systems,1,58.0,0.0,58.0,16.35,UPI,Latin America,Email Campaign,4.0
+ORD-2025-10454,2025-01-20,CUST-0115,64.0,M,beauty,Moisturizing Cream,4,38.0,0.25,114.0,42.61,Debit Card,Europe,Direct Web,4.0
+ORD-2025-10211,2026-01-13,CUST-0352,,F,fashion,Waterproof Winter Jacket,1,140.00,0.0,140.0,51.97,PayPal,North America,Social Ad,4.0
+ORD-2025-10377,2025/06/21,CUST-0184,37.0,M,ELECTRONICS,Smartphone Pro,3,999.0,0.0,2997.0,973.32,Credit Card,Middle East,Direct Web,4.0
+ORD-2025-10185,22-02-2025,CUST-0418,47.0,Male,Books,Machine Learning in Action,1,$50.00,0.0,50.0,9.27,Credit Card,Europe,Mobile App,1.0
+ORD-2025-10271,2025-03-24,CUST-0351,41.0,F,BOOKS,Atomic Habits,3,22.0,0.15,56.1,21.14,Cash on Delivery,Middle East,Email Campaign,5.0
+ORD-2025-10260,2025-01-14,CUST-0218,62.0,female,Beauty,Hydrating Face Serum,1,$42.00,0.0,42.0,12.58,PayPal,Europe,Email Campaign,2.0
+ORD-2025-10164,04-12-2025,CUST-0222,65.0,Other,SPORTS,Adjustable Dumbbells Set,1,180.0,5%,171.0,69.72,Credit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10440,2025-07-02,CUST-0436,33.0,male,FASHION,Slim Fit Denim Jeans,1,65.0,0.15,55.25,15.15,Bank Transfer,Asia-Pacific,Organic Search,5.0
+ORD-2025-10992,2025-09-11,CUST-0424,45.0,F,books,Designing Data Systems,84,58.00,5%,4872.0,1705.2,Debit Card,Asia-Pacific,Email Campaign,3.0
+ORD-2025-10157,2025/02/19,CUST-0291,68.0,Non-Binary,SPORTS,Resistance Bands Set,2,19.0,25%,28.5,8.65,Credit Card,Middle East,Direct Web,4.0
+ORD-2025-11125,2025-07-20,CUST-0362,34.0,Non-Binary,SPORTS,Trail Running Shoes,2,$115.00,20%,184.0,45.53,Credit Card,Middle East,Organic Search,5.0
+ORD-2025-10991,2025-04-15,CUST-0386,51.0,MALE,SPORTS,Adjustable Dumbbells Set,2,180.0,0.1,324.0,125.47,Bank Transfer,Asia-Pacific,Direct Web,3.0
+ORD-2025-10366,2025-06-27,CUST-0242,39.0,male,FASHION,Cotton Crewneck T-Shirt,-1,28.0,0.05,26.6,4.8,PayPal,Middle East,Mobile App,4.0
+ORD-2025-10817,2025-05-17,CUST-0239,70.0,M,books,Atomic Habits,2,$22.00,0.0,44.0,13.73,Credit Card,Middle East,Email Campaign,3.0
+ORD-2025-10200,2025-09-14,CUST-0294,64.0,Male,SPORTS,Yoga Mat Extra Thick,2,32.0,0.2,51.2,11.51,Debit Card,North America,Email Campaign,5.0
+ORD-2025-10554,2025-12-07,CUST-0141,62.0,female,Books,The Pragmatic Programmer,2,48.0,20%,76.8,31.05,Credit Card,Latin America,Social Ad,5.0
+ORD-2025-11007,2025-12-23,CUST-0104,66.0,Other,Electronics ,Smart Watch,-2,250.0,0.2,400.0,126.45,UPI,Europe,Social Ad,5.0
+ORD-2025-10426,2026/01/23,CUST-0377,65.0,F,Home & Kitchen,Ceramic Dinner Set,1,60.0,0.1,54.0,17.38,Cash on Delivery,Latin America,Direct Web,2.0
+ORD-2025-10498,2025-02-12,CUST-0216,30.0,F,Books,Python for Data Science,1,45.0,0.1,40.5,11.53,Debit Card,Middle East,Mobile App,4.0
+ORD-2025-10425,2025-05-19,CUST-0172,71.0,male,electronics,Smartphone Pro,1,999.0,0.0,999.0,380.34,PayPal,North America,Email Campaign,4.0
+ORD-2025-10332,2025-08-14,CUST-0329,46.0,M,Beauty,Organic Argan Hair Oil,2,34.0,0.1,61.2,13.48,Credit Card,Latin America,Organic Search,4.0
+ORD-2025-10908,2025/09/27,CUST-0274,27.0,MALE,BOOKS,Atomic Habits,1,22.0,0.0,22.0,8.05,UPI,Latin America,Email Campaign,5.0
+ORD-2025-10561,2025-03-10,CUST-0234,42.0,Male,Books,Designing Data Systems,2,58.0,,116.0,24.98,Credit Card,Middle East,Direct Web,5.0
+ORD-2025-10345,2025/07/20,CUST-0437,65.0,Female,Fashion,Running Sneakers,1,89.0,0.15,75.65,27.37,Cash on Delivery,Asia-Pacific,Mobile App,4.0
+ORD-2025-10245,2025-03-19,CUST-0300,59.0,Male,FASHION,Cotton Crewneck T-Shirt,1,$28.00,10%,25.2,5.43,Bank Transfer,Asia-Pacific,Email Campaign,
+ORD-2025-10466,2025/11/22,CUST-0445,26.0,female,Home & Kitchen,Ceramic Dinner Set,1,60.0,15%,51.0,13.15,UPI,North America,Organic Search,4.0
+ORD-2025-11181,01-02-2025,CUST-0414,69.0,M,SPORTS,Trail Running Shoes,5,115.0,0.2,460.0,126.84,,Latin America,Direct Web,4.0
+ORD-2025-11113,2025-06-05,CUST-0336,50.0,M,Books,Machine Learning in Action,1,50.0,0.05,47.5,12.46,Bank Transfer,Middle East,Social Ad,5.0
+ORD-2025-10462,2025/07/18,CUST-0301,67.0,M,Beauty,Moisturizing Cream,2,38.0,25%,57.0,22.8,PayPal,Latin America,Social Ad,4.0
+ORD-2025-10722,2025-01-26,CUST-0401,34.0,Other,HOME & KITCHEN,Stainless Steel Blender,1,85.0,0.15,72.25,13.78,Cash on Delivery,Middle East,Email Campaign,4.0
+ORD-2025-11019,2025-01-25,CUST-0358,34.0,MALE,Electronics,Wireless Headphones,4,120.0,25%,360.0,79.71,,Asia-Pacific,Direct Web,2.0
+ORD-2025-10875,25-01-2026,CUST-0236,67.0,Female,sports,Resistance Bands Set,1,19.0,0.0,19.0,5.14,Bank Transfer,Europe,Social Ad,3.0
+ORD-2025-10592,2025-03-28,CUST-0268,45.0,M,Beauty,Moisturizing Cream,2,$38.00,0.05,72.2,25.66,Debit Card,Latin America,Mobile App,5.0
+ORD-2025-10550,2025-12-16,CUST-0117,49.0,M,ELECTRONICS,Smart Watch,2,250.0,5%,475.0,158.08,Credit Card,North America,Direct Web,4.0
+ORD-2025-10539,2025-06-24,CUST-0423,27.0,female,FASHION,Waterproof Winter Jacket,1,140.0,0.0,140.0,43.0,Bank Transfer,Middle East,Direct Web,1.0
+ORD-2025-10097,2025-10-31,CUST-0394,68.0,Non-Binary,FASHION,Classic Leather Belt,1,35.0,10%,31.5,9.93,Cash on Delivery,North America,Organic Search,4.0
+ORD-2025-10487,25-01-2025,CUST-0232,51.0,female,Home & Kitchen,Non-stick Cookware Set,1,$129.00,0.15,109.65,40.95,UPI,North America,Organic Search,1.0
+ORD-2025-10923,2026-02-05,CUST-0123,31.0,female,FASHION,Cotton Crewneck T-Shirt,3,28.0,0.2,67.2,26.0,Cash on Delivery,Asia-Pacific,Organic Search,1.0
+ORD-2025-10179,01-09-2025,CUST-0387,66.0,female,Sports,Resistance Bands Set,4,$19.00,5%,72.2,27.1,PayPal,Asia-Pacific,Social Ad,5.0
+ORD-2025-10032,2026-01-25,CUST-0264,39.0,Female,Beauty,Daily Mineral Sunscreen,1,28.0,0.1,25.2,6.96,Credit Card,Asia-Pacific,Organic Search,1.0
+ORD-2025-10779,2025-07-21,CUST-0294,29.0,male,Home & Kitchen,Air Purifier HEPA,2,179.00,20%,286.4,95.54,Debit Card,North America,Organic Search,3.0
+ORD-2025-10911,2025-08-01,CUST-0188,37.0,Male,HOME & KITCHEN,Stainless Steel Blender,2,85.00,0.15,144.5,37.72,Credit Card,Asia-Pacific,Organic Search,4.0
+ORD-2025-10362,2025-05-27,CUST-0226,25.0,F,Home & Kitchen,Non-stick Cookware Set,2,$129.00,0.0,258.0,66.36,PayPal,Europe,Organic Search,5.0
+ORD-2025-10524,2025-09-09,CUST-0110,59.0,Other,beauty,Moisturizing Cream,3,38.0,0.15,96.9,22.97,Debit Card,Latin America,Organic Search,5.0
+ORD-2025-10870,2025-12-22,CUST-0387,48.0,Non-Binary,SPORTS,Hydration Water Bottle,4,24.0,0.0,96.0,35.32,Bank Transfer,North America,Organic Search,1.0
+ORD-2025-10729,2025-01-21,CUST-0275,57.0,male,BEAUTY,Organic Argan Hair Oil,1,34.0,0.25,25.5,7.73,Bank Transfer,Middle East,Mobile App,4.0
+ORD-2025-10804,2025-01-31,CUST-0151,,male,Sports,Adjustable Dumbbells Set,2,180.0,0.05,342.0,114.36,Debit Card,Europe,Social Ad,5.0
+ORD-2025-10645,2025-05-24,CUST-0299,66.0,female,BOOKS,The Pragmatic Programmer,1,48.0,0.0,48.0,10.08,PayPal,Asia-Pacific,Social Ad,3.0
+ORD-2025-10814,2025-07-16,CUST-0146,28.0,MALE,ELECTRONICS,Wireless Headphones,4,120.00,0.2,384.0,147.49,Cash on Delivery,Europe,Organic Search,4.0
+ORD-2025-10089,2025-09-08,CUST-0217,50.0,Other,BOOKS,Designing Data Systems,3,58.0,0.25,130.5,47.4,Cash on Delivery,Europe,Social Ad,3.0
+ORD-2025-10637,2025-01-26,CUST-0292,56.0,female,electronics,Smart Watch,1,250.0,0.2,200.0,48.7,Debit Card,North America,Organic Search,5.0
+ORD-2025-10680,2026-02-03,CUST-0396,53.0,Non-Binary, Fashion,Waterproof Winter Jacket,3,140.0,0.2,336.0,137.91,UPI,Europe,Direct Web,4.0
+ORD-2025-10381,2025-07-25,CUST-0231,62.0,M,BOOKS,Designing Data Systems,1,58.0,15%,49.3,19.04,PayPal,Latin America,Email Campaign,5.0
+ORD-2025-10756,2025/12/01,CUST-0433,61.0,Other,home & kitchen,Ceramic Dinner Set,2,60.0,0.2,96.0,20.8,PayPal,Latin America,Direct Web,5.0
+ORD-2025-10431,2025/11/29,CUST-0276,23.0,MALE, Fashion,Running Sneakers,1,$89.00,25%,66.75,24.23,UPI,Middle East,Email Campaign,4.0
+ORD-2025-11150,2025-04-07,CUST-0179,,male, Fashion,Waterproof Winter Jacket,3,140.0,0.15,357.0,100.55,Bank Transfer,Latin America,Organic Search,5.0
+ORD-2025-10603,2025-08-19,CUST-0318,72.0,Other,Electronics ,Mechanical Keyboard,1,$110.00,0.15,93.5,31.29,,Latin America,Mobile App,5.0
+ORD-2025-10313,2025/07/05,CUST-0209,41.0,Male, Fashion,Waterproof Winter Jacket,1,140.0,15%,119.0,49.69,Credit Card,Middle East,Mobile App,5.0
+ORD-2025-10060,2025-05-04,CUST-0418,19.0,female,Books,Python for Data Science,1,45.0,20%,36.0,10.93,UPI,Europe,Organic Search,3.0
+ORD-2025-10329,2025/09/04,CUST-0298,20.0,Other,BEAUTY,Daily Mineral Sunscreen,1,28.0,0.25,21.0,8.07,UPI,Latin America,Mobile App,1.0
+ORD-2025-10740,2025-09-10,CUST-0151,46.0,Female,home & kitchen,Ceramic Dinner Set,1,60.0,0.05,57.0,23.44,PayPal,Middle East,Organic Search,5.0
+ORD-2025-10694,2025-05-11,CUST-0302,42.0,Female,books,The Pragmatic Programmer,1,48.0,0.15,40.8,9.03,Bank Transfer,Asia-Pacific,Direct Web,4.0
+ORD-2025-10322,2025-03-08,CUST-0135,23.0,F,Books,Machine Learning in Action,2,50.0,0.15,85.0,35.49,Debit Card,Europe,Mobile App,5.0
+ORD-2025-10987,2025-09-01,CUST-0341,67.0,male,Fashion,Classic Leather Belt,2,35.0,0.25,-52.5,21.42,UPI,North America,Social Ad,3.0
+ORD-2025-10865,2025-07-27,CUST-0317,26.0,Non-Binary,SPORTS,Adjustable Dumbbells Set,1,180.0,0.25,135.0,31.14,Debit Card,Europe,Mobile App,4.0
+ORD-2025-10891,2025-07-19,CUST-0129,55.0,female,SPORTS,Adjustable Dumbbells Set,2,180.0,0.0,360.0,70.29,UPI,Europe,Social Ad,4.0
+ORD-2025-10304,2025-11-27,CUST-0239,19.0,Male,FASHION,Waterproof Winter Jacket,2,140.0,10%,252.0,87.2,Bank Transfer,Europe,Email Campaign,5.0
+ORD-2025-10495,08-03-2025,CUST-0442,61.0,male,Beauty,Moisturizing Cream,1,38.0,20%,30.4,7.07,Cash on Delivery,North America,Organic Search,5.0
+ORD-2025-10693,2025-04-28,CUST-0226,72.0,M,ELECTRONICS,4K Ultra Monitor,1,450.0,0.15,382.5,141.63,,Asia-Pacific,Mobile App,5.0
+ORD-2025-10465,2025/02/10,CUST-0271,40.0,Female,sports,Yoga Mat Extra Thick,5,32.0,0.2,128.0,49.78,UPI,Europe,Email Campaign,5.0
+ORD-2025-10084,2025/05/22,CUST-0252,65.0,male,BOOKS,The Pragmatic Programmer,1,48.0,5%,45.6,12.0,Cash on Delivery,North America,Organic Search,1.0
+ORD-2025-10130,2025-10-21,CUST-0401,24.0,F,Fashion,Classic Leather Belt,1,35.0,0.2,28.0,11.33,UPI,North America,Email Campaign,3.0
+ORD-2025-10655,2025/09/30,CUST-0104,49.0,F,electronics,USB-C Docking Hub,1,75.0,0.25,56.25,14.78,Cash on Delivery,Middle East,Direct Web,5.0
+ORD-2025-10882,2025-11-18,CUST-0117,45.0,F,beauty,Moisturizing Cream,2,38.0,0.0,76.0,20.33,UPI,North America,Organic Search,5.0
+ORD-2025-10939,2025-01-17,CUST-0317,56.0,M,fashion,Running Sneakers,1,$89.00,0.05,84.55,20.86,Cash on Delivery,Europe,Mobile App,1.0
+ORD-2025-10775,2025/10/25,CUST-0110,59.0,Non-Binary,books,Atomic Habits,2,22.0,0.15,37.4,13.22,Credit Card,Middle East,Social Ad,4.0
+ORD-2025-10261,12-07-2025,CUST-0376,30.0,Non-Binary,Sports,Yoga Mat Extra Thick,2,32.0,0.0,64.0,16.35,Cash on Delivery,Asia-Pacific,Mobile App,5.0
+ORD-2025-10562,2025/12/08,CUST-0345,51.0,M,Fashion,Slim Fit Denim Jeans,1,65.0,0.2,52.0,10.25,Bank Transfer,North America,Email Campaign,2.0
+ORD-2025-10874,2025/01/04,CUST-0211,19.0,Female,HOME & KITCHEN,Non-stick Cookware Set,1,129.0,0.2,103.2,40.25,PayPal,Europe,Mobile App,5.0
+ORD-2025-10933,2026-01-20,CUST-0126,43.0,female,Electronics ,Smart Watch,8,250.0,5%,1900.0,608.56,UPI,Asia-Pacific,Mobile App,3.0
+ORD-2025-11027,2025/11/30,CUST-0365,71.0,Other,Fashion,Cotton Crewneck T-Shirt,3,28.0,0.2,67.2,27.35,Cash on Delivery,Asia-Pacific,Organic Search,5.0
+ORD-2025-10139,2025-07-15,CUST-0424,28.0,M,SPORTS,Trail Running Shoes,1,$115.00,0.05,109.25,42.41,PayPal,Europe,Organic Search,5.0
+ORD-2025-11154,2025-08-22,CUST-0103,31.0,female,FASHION,Waterproof Winter Jacket,2,140.0,0.15,238.0,55.83,UPI,Latin America,Social Ad,5.0
+ORD-2025-10142,2025-01-25,CUST-0163,20.0,Male,Home & Kitchen,Stainless Steel Blender,1,85.0,0.2,68.0,21.93,Bank Transfer,North America,Organic Search,4.0
+ORD-2025-11064,2025-05-28,CUST-0122,72.0,M,Home & Kitchen,Non-stick Cookware Set,1,129.0,15%,109.65,29.74,Credit Card,Asia-Pacific,Organic Search,5.0
+ORD-2025-10424,2025-06-13,CUST-0327,22.0,female,beauty,Organic Argan Hair Oil,1,34.0,25%,25.5,10.06,Cash on Delivery,Latin America,Email Campaign,5.0
+ORD-2025-10410,2026-02-05,CUST-0313,27.0,Non-Binary,Sports,Hydration Water Bottle,1,24.0,0.25,18.0,4.03,Cash on Delivery,Latin America,Social Ad,5.0
+ORD-2025-10140,2025-07-26,CUST-0207,19.0,Male,fashion,Classic Leather Belt,-5,35.0,0.05,166.25,55.2,Debit Card,Middle East,Social Ad,
+ORD-2025-10395,2025-11-27,CUST-0423,44.0,Male,Electronics ,Smart Watch,1,250.0,0.1,225.0,56.35,Debit Card,North America,Social Ad,4.0
+ORD-2025-10948,2025/02/26,CUST-0417,43.0,male,books,Python for Data Science,4,45.0,5%,171.0,39.84,PayPal,Europe,Email Campaign,1.0
+ORD-2025-10225,2025-02-01,CUST-0250,55.0,Male,home & kitchen,Espresso Coffee Maker,1,199.0,0.1,179.1,56.47,Cash on Delivery,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10353,2025-06-12,CUST-0148,41.0,Non-Binary,sports,Trail Running Shoes,2,115.0,20%,184.0,35.24,UPI,Middle East,Organic Search,5.0
+ORD-2025-10275,2025-01-27,CUST-0303,41.0,Male,Beauty,Moisturizing Cream,1,38.0,10%,34.2,10.73,PayPal,North America,Email Campaign,4.0
+ORD-2025-10594,23-01-2026,CUST-0132,43.0,F,fashion,Waterproof Winter Jacket,1,140.0,20%,112.0,46.8,UPI,North America,Organic Search,4.0
+ORD-2025-10423,2025-06-10,CUST-0107,34.0,Female,Beauty,Hydrating Face Serum,1,$42.00,0.05,39.9,9.89,UPI,Europe,Organic Search,5.0
+ORD-2025-10606,2025-10-17,CUST-0282,21.0,MALE,Books,The Pragmatic Programmer,1,48.0,20%,38.4,7.61,Bank Transfer,Latin America,Email Campaign,2.0
+ORD-2025-10399,2025-06-18,CUST-0102,43.0,Female,Beauty,Organic Argan Hair Oil,2,34.00,0.0,68.0,13.46,Debit Card,Europe,Email Campaign,5.0
+ORD-2025-10736,2025-07-08,CUST-0131,21.0,Male,Beauty,Organic Argan Hair Oil,3,34.0,20%,81.6,32.85,Debit Card,North America,Organic Search,3.0
+ORD-2025-10651,2025-08-15,CUST-0319,27.0,Other,Books,Machine Learning in Action,1,50.0,0.15,42.5,12.24,UPI,Asia-Pacific,Social Ad,5.0
+ORD-2025-10705,2025-11-20,CUST-0172,40.0,F,FASHION,Classic Leather Belt,1,35.0,0.0,35.0,6.72,Credit Card,Asia-Pacific,Organic Search,3.0
+ORD-2025-11098,2025/06/24,CUST-0315,19.0,Female,BEAUTY,Moisturizing Cream,1,38.0,0.15,32.3,7.86,PayPal,Middle East,Email Campaign,1.0
+ORD-2025-10520,2025/09/08,CUST-0302,53.0,female,Electronics ,Smart Watch,1,250.0,25%,187.5,40.9,Cash on Delivery,Europe,Social Ad,4.0
+ORD-2025-10971,2025-09-02,CUST-0225,34.0,M,Electronics,USB-C Docking Hub,2,75.0,15%,127.5,42.2,Debit Card,Europe,Organic Search,2.0
+ORD-2025-10924,2025-11-13,CUST-0423,33.0,Non-Binary,ELECTRONICS,USB-C Docking Hub,2,75.00,0.05,142.5,43.6,Cash on Delivery,Asia-Pacific,Social Ad,5.0
+ORD-2025-10719,2025-07-16,CUST-0102,27.0,Male,BEAUTY,Moisturizing Cream,1,38.0,0.05,36.1,7.51,Cash on Delivery,Asia-Pacific,Social Ad,5.0
+ORD-2025-11042,2025-02-24,CUST-0364,60.0,Male,books,Atomic Habits,2,22.0,0.1,39.6,11.01,UPI,Latin America,Direct Web,2.0
+ORD-2025-10794,2025-02-23,CUST-0272,42.0,female,Sports,Yoga Mat Extra Thick,2,32.0,0.25,48.0,18.39,UPI,Europe,Organic Search,4.0
+ORD-2025-10671,2025-03-12,CUST-0325,21.0,Male,HOME & KITCHEN,Stainless Steel Blender,1,85.0,0.1,76.5,23.4,Bank Transfer,Asia-Pacific,Organic Search,
+ORD-2025-10894,01-10-2025,CUST-0405,48.0,female,home & kitchen,Espresso Coffee Maker,1,199.0,15%,169.15,55.75,PayPal,Latin America,Social Ad,5.0
+ORD-2025-11109,2025-05-02,CUST-0274,53.0,Male,home & kitchen,Non-stick Cookware Set,2,$129.00,0.1,232.2,69.29,Credit Card,Latin America,Direct Web,5.0
+ORD-2025-10040,2025-06-23,CUST-0287,23.0,M,SPORTS,Hydration Water Bottle,1,24.0,0.15,20.4,5.12,Cash on Delivery,Europe,Organic Search,5.0
+ORD-2025-10031,22-10-2025,CUST-0324,67.0,Female,Electronics,USB-C Docking Hub,2,75.0,0.0,150.0,61.63,Credit Card,Middle East,Mobile App,5.0
+ORD-2025-10243,2025-07-16,CUST-0450,42.0,female,ELECTRONICS,Smartphone Pro,4,999.0,0.25,2997.0,576.55,Cash on Delivery,Europe,Email Campaign,2.0
+ORD-2025-11041,2025/08/23,CUST-0267,54.0,Non-Binary,FASHION,Running Sneakers,1,$89.00,0.15,75.65,14.43,Credit Card,Europe,Direct Web,5.0
+ORD-2025-10137,2025-03-13,CUST-0252,37.0,Female,fashion,Running Sneakers,1,89.0,0.2,71.2,18.28,Bank Transfer,Latin America,Organic Search,1.0
+ORD-2025-10311,2025-08-12,CUST-0346,41.0,Female,BEAUTY,Moisturizing Cream,1,38.0,0.0,38.0,9.68,UPI,Middle East,Mobile App,3.0
+ORD-2025-11030,2025/05/04,CUST-0278,58.0,Non-Binary,fashion,Cotton Crewneck T-Shirt,3,28.0,25%,63.0,25.26,PayPal,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10452,2025-11-21,CUST-0342,72.0,F,Home &amp; Kitchen,Ceramic Dinner Set,2,60.00,0.2,96.0,39.29,Bank Transfer,Middle East,Organic Search,5.0
+ORD-2025-11090,2025-07-22,CUST-0186,260.0,Male,Sports,Resistance Bands Set,1,$19.00,0.0,19.0,7.43,Credit Card,Middle East,Organic Search,5.0
+ORD-2025-10004,2025-12-02,CUST-0116,60.0,Other,HOME & KITCHEN,Air Purifier HEPA,2,$179.00,0.2,286.4,73.18,PayPal,Europe,Mobile App,4.0
+ORD-2025-11023,2026-02-02,CUST-0317,20.0,female,FASHION,Classic Leather Belt,4,$35.00,0.25,105.0,39.8,Bank Transfer,Asia-Pacific,Mobile App,5.0
+ORD-2025-10844,2025-03-22,CUST-0180,53.0,male,Home &amp; Kitchen,Espresso Coffee Maker,5,199.0,20%,796.0,231.54,UPI,Europe,Direct Web,4.0
+ORD-2025-11066,2025-02-15,CUST-0137,31.0,Non-Binary, Fashion,Cotton Crewneck T-Shirt,2,28.0,0.05,53.2,9.87,Credit Card,Latin America,Social Ad,5.0
+ORD-2025-10808,2025-05-12,CUST-0308,28.0,MALE,Electronics ,Wireless Headphones,4,120.0,0.0,480.0,87.12,PayPal,Asia-Pacific,Mobile App,3.0
+ORD-2025-11120,2025/04/02,CUST-0227,67.0,Other,BEAUTY,Daily Mineral Sunscreen,1,$28.00,0.05,26.6,5.44,Credit Card,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10786,2025-03-01,CUST-0399,42.0,male,beauty,Daily Mineral Sunscreen,4,28.0,0.25,84.0,17.16,Credit Card,Latin America,Direct Web,5.0
+ORD-2025-11178,2025-08-16,CUST-0313,68.0,Male,Electronics,Mechanical Keyboard,1,$110.00,0.05,104.5,35.17,PayPal,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10315,2025-05-06,CUST-0173,56.0,MALE,fashion,Slim Fit Denim Jeans,3,65.0,0.1,175.5,72.74,PayPal,Middle East,Mobile App,5.0
+ORD-2025-11081,2025/11/24,CUST-0150,31.0,F,beauty,Moisturizing Cream,2,$38.00,0.2,60.8,14.77,Debit Card,Europe,Mobile App,5.0
+ORD-2025-10320,2025-07-01,CUST-0385,62.0,F,ELECTRONICS,Smart Watch,1,250.0,25%,187.5,70.22,PayPal,Middle East,Social Ad,1.0
+ORD-2025-10412,2025-04-25,CUST-0162,28.0,Female,BEAUTY,Hydrating Face Serum,5,42.0,0.2,168.0,50.21,Cash on Delivery,Asia-Pacific,Direct Web,5.0
+ORD-2025-10997,2025-03-13,CUST-0329,49.0,F,SPORTS,Hydration Water Bottle,4,24.00,0.2,76.8,27.59,Cash on Delivery,Asia-Pacific,Direct Web,2.0
+ORD-2025-10006,2025/09/08,CUST-0420,42.0,Female,home & kitchen,Non-stick Cookware Set,1,129.0,0.2,103.2,33.41,Credit Card,Europe,Mobile App,2.0
+ORD-2025-10101,2025-02-02,CUST-0414,53.0,M, Fashion,Running Sneakers,1,89.00,5%,84.55,30.49,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-10674,26-10-2025,CUST-0189,58.0,Other,HOME & KITCHEN,Non-stick Cookware Set,1,129.0,0.2,103.2,33.32,Credit Card,North America,Social Ad,3.0
+ORD-2025-10537,2025-08-03,CUST-0336,69.0,female,HOME & KITCHEN,Stainless Steel Blender,3,85.0,5%,242.25,87.24,Cash on Delivery,Latin America,Mobile App,4.0
+ORD-2025-10771,21-09-2025,CUST-0308,54.0,Male,SPORTS,Trail Running Shoes,1,115.0,0.25,86.25,29.01,Debit Card,North America,Organic Search,4.0
+ORD-2025-10859,2025/08/24,CUST-0253,49.0,F,fashion,Cotton Crewneck T-Shirt,2,28.0,10%,50.4,18.13,PayPal,Middle East,Organic Search,4.0
+ORD-2025-10214,2025-09-05,CUST-0254,40.0,Other,Fashion,Waterproof Winter Jacket,1,140.0,0.0,140.0,26.04,PayPal,Middle East,Social Ad,3.0
+ORD-2025-10927,2025-09-18,CUST-0287,66.0,MALE,BOOKS,Designing Data Systems,1,58.0,0.05,55.1,13.01,Debit Card,North America,Email Campaign,2.0
+ORD-2025-10725,2025-01-25,CUST-0152,19.0,Male,FASHION,Slim Fit Denim Jeans,2,$65.00,0.05,123.5,34.62,Cash on Delivery,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10228,2025-02-20,CUST-0372,48.0,MALE,beauty,Moisturizing Cream,-1,38.0,0.1,34.2,8.35,Debit Card,Middle East,Email Campaign,
+ORD-2025-11076,09-11-2025,CUST-0410,49.0,female,HOME & KITCHEN,Stainless Steel Blender,1,85.0,0.25,63.75,18.3,Cash on Delivery,North America,Email Campaign,2.0
+ORD-2025-10555,2025-02-06,CUST-0429,67.0,F,Books,Designing Data Systems,3,58.0,0.2,139.2,41.6,,Asia-Pacific,Email Campaign,2.0
+ORD-2025-10766,2025/03/22,CUST-0377,37.0,male,electronics,Mechanical Keyboard,2,$110.00,0.25,165.0,58.42,PayPal,North America,Organic Search,4.0
+ORD-2025-11123,2026-01-17,CUST-0363,23.0,Non-Binary,BEAUTY,Daily Mineral Sunscreen,3,28.0,,84.0,23.8,Cash on Delivery,Asia-Pacific,Organic Search,4.0
+ORD-2025-10067,2025/10/22,CUST-0144,39.0,male,ELECTRONICS,USB-C Docking Hub,1,75.0,0.2,60.0,16.7,Bank Transfer,Latin America,Email Campaign,5.0
+ORD-2025-10068,2025-05-26,CUST-0365,59.0,Non-Binary,FASHION,Slim Fit Denim Jeans,3,65.0,0.05,185.25,75.18,Debit Card,Asia-Pacific,Social Ad,2.0
+ORD-2025-10356,2025-01-27,CUST-0410,42.0,male,Books,The Pragmatic Programmer,2,48.0,0.1,86.4,26.2,Cash on Delivery,Asia-Pacific,Mobile App,
+ORD-2025-10212,2025-12-11,CUST-0274,21.0,M,BOOKS,The Pragmatic Programmer,2,48.00,5%,91.2,34.67,Debit Card,Latin America,Organic Search,5.0
+ORD-2025-10013,2025/05/15,CUST-0228,47.0,Non-Binary,Electronics,Smartphone Pro,3,999.0,0.0,2997.0,633.56,UPI,Latin America,Direct Web,2.0
+ORD-2025-10536,2025-02-03,CUST-0328,39.0,Other,Electronics,4K Ultra Monitor,4,450.0,0.1,1620.0,527.02,Cash on Delivery,Asia-Pacific,Organic Search,5.0
+ORD-2025-10683,2025/10/10,CUST-0164,36.0,male,beauty,Hydrating Face Serum,1,42.0,25%,31.5,8.7,PayPal,Latin America,Organic Search,2.0
+ORD-2025-10300,2025-02-28,CUST-0274,37.0,M,Books,Atomic Habits,1,$22.00,0.2,17.6,4.25,PayPal,Europe,Direct Web,3.0
+ORD-2025-10463,2025/04/07,CUST-0285,38.0,F,Home & Kitchen,Ceramic Dinner Set,2,60.0,0.0,120.0,25.58,PayPal,North America,Organic Search,3.0
+ORD-2025-10821,2025/01/13,CUST-0256,24.0,female,Beauty,Daily Mineral Sunscreen,3,28.0,0.05,79.8,20.11,Credit Card,Europe,Social Ad,5.0
+ORD-2025-11108,18-05-2025,CUST-0239,48.0,female,Electronics ,4K Ultra Monitor,2,450.0,0.25,675.0,132.54,Credit Card,North America,Social Ad,3.0
+ORD-2025-10586,2025/08/25,CUST-0256,28.0,Male,HOME & KITCHEN,Stainless Steel Blender,1,85.0,0.1,76.5,17.64,Credit Card,North America,Email Campaign,2.0
+ORD-2025-11028,2025-10-11,CUST-0163,19.0,F,ELECTRONICS,Mechanical Keyboard,3,110.0,0.15,280.5,100.16,Bank Transfer,North America,Mobile App,5.0
+ORD-2025-11171,2025/03/22,CUST-0426,31.0,Non-Binary,FASHION,Cotton Crewneck T-Shirt,2,28.00,0.2,44.8,12.23,PayPal,Asia-Pacific,Direct Web,4.0
+ORD-2025-10544,2025-03-09,CUST-0117,27.0,M,beauty,Organic Argan Hair Oil,2,34.0,20%,54.4,19.16,UPI,North America,Mobile App,4.0
+ORD-2025-10568,05-12-2025,CUST-0242,40.0,Female,ELECTRONICS,Smart Watch,1,250.0,0.25,187.5,35.55,Bank Transfer,Asia-Pacific,Mobile App,4.0
+ORD-2025-10701,2025-11-15,CUST-0199,48.0,Male,books,The Pragmatic Programmer,1,48.0,0.15,40.8,12.9,Debit Card,Middle East,Email Campaign,4.0
+ORD-2025-11153,20-02-2025,CUST-0298,65.0,Female,Beauty,Moisturizing Cream,2,38.0,0.0,76.0,20.18,Debit Card,Latin America,Organic Search,3.0
+ORD-2025-10600,2025-03-05,CUST-0249,57.0,Other,home & kitchen,Stainless Steel Blender,1,85.0,0.2,68.0,16.3,Credit Card,North America,Organic Search,4.0
+ORD-2025-10833,06-01-2025,CUST-0157,46.0,male,SPORTS,Adjustable Dumbbells Set,1,180.0,0.1,162.0,37.73,PayPal,North America,Mobile App,1.0
+ORD-2025-10274,2025-05-25,CUST-0236,30.0,F,HOME & KITCHEN,Stainless Steel Blender,4,$85.00,0.05,323.0,135.29,Credit Card,Europe,Social Ad,5.0
+ORD-2025-10889,2025-11-06,CUST-0110,21.0,M,SPORTS,Yoga Mat Extra Thick,1,32.0,15%,27.2,9.6,Cash on Delivery,North America,Direct Web,2.0
+ORD-2025-10363,2025-03-08,CUST-0401,21.0,MALE,SPORTS,Hydration Water Bottle,1,24.0,0.2,19.2,7.54,Cash on Delivery,Europe,Organic Search,2.0
+ORD-2025-10238,2025/10/03,CUST-0286,69.0,Male,home & kitchen,Stainless Steel Blender,1,85.0,15%,72.25,25.84,UPI,Latin America,Direct Web,2.0
+ORD-2025-10533,2025/11/13,CUST-0133,56.0,Other,fashion,Cotton Crewneck T-Shirt,8,28.00,0.0,224.0,58.66,Cash on Delivery,Asia-Pacific,Direct Web,2.0
+ORD-2025-10003,2025-12-10,CUST-0140,60.0,male,Fashion,Classic Leather Belt,2,35.0,10%,63.0,16.71,Cash on Delivery,Middle East,Mobile App,4.0
+ORD-2025-10007,2025-11-29,CUST-0410,,male,Books,The Pragmatic Programmer,1,48.0,0.25,36.0,15.08,Debit Card,Europe,Direct Web,
+ORD-2025-10902,2025-11-08,CUST-0237,33.0,male,beauty,Daily Mineral Sunscreen,1,28.00,0.15,23.8,7.53,Credit Card,North America,Organic Search,5.0
+ORD-2025-10312,2025-12-08,CUST-0386,-8.0,female,Electronics ,4K Ultra Monitor,1,450.0,0.05,427.5,111.99,UPI,Middle East,Social Ad,5.0
+ORD-2025-11061,11-01-2026,CUST-0308,,F,SPORTS,Hydration Water Bottle,3,24.00,0.1,64.8,26.2,Cash on Delivery,Latin America,Email Campaign,2.0
+ORD-2025-10913,2025-02-05,CUST-0270,19.0,F,Beauty,Daily Mineral Sunscreen,2,$28.00,0.2,44.8,11.05,UPI,North America,Organic Search,5.0
+ORD-2025-10523,2025-11-13,CUST-0173,,female,sports,Yoga Mat Extra Thick,5,$32.00,,160.0,49.32,Debit Card,North America,Direct Web,4.0
+ORD-2025-10644,10-09-2025,CUST-0419,60.0,Non-Binary,sports,Trail Running Shoes,1,115.0,0.05,109.25,34.79,Cash on Delivery,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10216,2025-05-26,CUST-0386,,female,Sports,Adjustable Dumbbells Set,1,180.0,10%,162.0,56.55,Bank Transfer,Middle East,Direct Web,3.0
+ORD-2025-11012,2025-08-09,CUST-0300,34.0,female,Fashion,Running Sneakers,8,89.00,20%,569.6,185.03,Bank Transfer,North America,Organic Search,1.0
+ORD-2025-10028,2025-05-10,CUST-0426,71.0,male,Books,Python for Data Science,1,45.0,0.15,38.25,15.75,Bank Transfer,Latin America,Direct Web,1.0
+ORD-2025-11191,2025/07/17,CUST-0172,30.0,MALE,ELECTRONICS,USB-C Docking Hub,1,75.0,0.25,56.25,16.16,Credit Card,Latin America,Organic Search,5.0
+ORD-2025-10582,2025-02-20,CUST-0231,45.0,F,electronics,Mechanical Keyboard,8,110.0,0.05,836.0,181.23,UPI,Latin America,Social Ad,5.0
+ORD-2025-10406,2025-11-02,CUST-0334,52.0,Male,ELECTRONICS,4K Ultra Monitor,3,450.0,0.25,1012.5,401.48,Bank Transfer,Europe,Mobile App,3.0
+ORD-2025-11038,2025-10-19,CUST-0398,59.0,Non-Binary,beauty,Daily Mineral Sunscreen,2,28.0,5%,-53.2,14.48,UPI,Europe,Direct Web,4.0
+ORD-2025-10590,2025-04-25,CUST-0132,-8.0,Male,books,Atomic Habits,1,22.0,,20.9,7.95,Cash on Delivery,Europe,Email Campaign,5.0
+ORD-2025-10757,2026/01/24,CUST-0183,,M,FASHION,Classic Leather Belt,2,35.0,,63.0,22.74,Debit Card,Middle East,Email Campaign,4.0
+ORD-2025-11189,2025-12-25,CUST-0224,23.0,Non-Binary,home & kitchen,Stainless Steel Blender,1,85.0,0.0,85.0,34.94,Bank Transfer,Asia-Pacific,Organic Search,5.0
+ORD-2025-10715,2025-05-23,CUST-0446,32.0,F,Sports,Hydration Water Bottle,1,24.00,0.25,18.0,3.75,UPI,North America,Email Campaign,5.0
+ORD-2025-10355,2025-12-13,CUST-0383,44.0,Male,Books,Atomic Habits,1,22.0,0.05,20.9,6.35,Debit Card,Middle East,Direct Web,4.0
+ORD-2025-10313,2025/07/05,CUST-0209,41.0,Male, Fashion,Waterproof Winter Jacket,1,140.0,15%,119.0,49.69,Credit Card,Middle East,Mobile App,5.0
+ORD-2025-10529,2025/08/16,CUST-0421,21.0,M,BOOKS,Machine Learning in Action,1,50.0,,50.0,10.76,Bank Transfer,Latin America,Organic Search,5.0
+ORD-2025-10257,2025-04-05,CUST-0244,30.0,female,Fashion,Cotton Crewneck T-Shirt,4,28.0,0.25,84.0,29.19,Bank Transfer,Latin America,Mobile App,4.0
+ORD-2025-10292,10-06-2025,CUST-0438,36.0,Non-Binary,sports,Resistance Bands Set,1,19.0,0.2,15.2,5.37,Debit Card,Middle East,Organic Search,5.0
+ORD-2025-10026,2025-11-27,CUST-0105,20.0,male,Sports,Yoga Mat Extra Thick,2,32.0,0.2,51.2,17.7,Debit Card,Asia-Pacific,Organic Search,4.0
+ORD-2025-10337,2025-02-25,CUST-0130,37.0,male,Beauty,Daily Mineral Sunscreen,3,28.0,0.15,71.4,28.5,Credit Card,Latin America,Social Ad,2.0
+ORD-2025-10436,2025/03/26,CUST-0121,36.0,Other,BEAUTY,Daily Mineral Sunscreen,2,28.0,0.2,44.8,11.8,Debit Card,Latin America,Mobile App,5.0
+ORD-2025-10048,2025-04-03,CUST-0418,40.0,female,SPORTS,Trail Running Shoes,1,$115.00,0.25,86.25,21.06,Debit Card,North America,Mobile App,4.0
+ORD-2025-10319,2025-03-18,CUST-0277,65.0,MALE,books,The Pragmatic Programmer,1,48.00,0.25,36.0,13.06,Debit Card,Latin America,Email Campaign,5.0
+ORD-2025-10107,2025-10-01,CUST-0349,71.0,MALE,Home & Kitchen,Espresso Coffee Maker,1,199.0,0.25,149.25,57.32,PayPal,Latin America,Social Ad,5.0
+ORD-2025-10851,2025-04-28,CUST-0372,39.0,male,Home &amp; Kitchen,Non-stick Cookware Set,1,129.0,25%,96.75,25.63,Debit Card,Asia-Pacific,Mobile App,2.0
+ORD-2025-10056,2026-01-28,CUST-0443,27.0,M,BOOKS,Machine Learning in Action,4,$50.00,10%,180.0,41.65,PayPal,North America,Direct Web,1.0
+ORD-2025-10553,2025-07-03,CUST-0353,53.0,M,BEAUTY,Moisturizing Cream,2,38.0,0.2,60.8,12.95,PayPal,North America,Email Campaign,3.0
+ORD-2025-10214,2025-09-05,CUST-0254,40.0,Other,Fashion,Waterproof Winter Jacket,1,140.0,0.0,140.0,26.04,PayPal,Middle East,Social Ad,3.0
+ORD-2025-10121,09-10-2025,CUST-0243,43.0,M,Books,Python for Data Science,3,45.0,0.25,101.25,28.24,Debit Card,Latin America,Email Campaign,4.0
+ORD-2025-10909,2025-05-19,CUST-0230,39.0,Non-Binary,SPORTS,Hydration Water Bottle,1,24.0,0.2,-19.2,7.94,Cash on Delivery,Latin America,Organic Search,5.0
+ORD-2025-10621,2025/10/06,CUST-0172,31.0,MALE,Electronics,Wireless Headphones,1,120.0,0.15,102.0,37.63,Credit Card,Middle East,Mobile App,5.0
+ORD-2025-10788,2025-11-26,CUST-0115,30.0,F,fashion,Cotton Crewneck T-Shirt,1,28.0,0.0,28.0,6.65,UPI,North America,Organic Search,3.0
+ORD-2025-10073,2025-06-03,CUST-0410,51.0,Non-Binary,Sports,Hydration Water Bottle,1,24.0,,20.4,7.29,Cash on Delivery,Latin America,Email Campaign,5.0
+ORD-2025-10411,2025-01-28,CUST-0414,44.0,Male,home & kitchen,Ceramic Dinner Set,1,60.0,0.2,48.0,18.75,UPI,Latin America,Organic Search,1.0
+ORD-2025-10819,2025/07/23,CUST-0314,21.0,Male,electronics,Smartphone Pro,1,999.0,0.0,999.0,387.52,UPI,Latin America,Mobile App,4.0
+ORD-2025-10921,2025-11-20,CUST-0450,59.0,female,books,Python for Data Science,3,45.0,25%,101.25,21.01,UPI,North America,Email Campaign,2.0
+ORD-2025-10534,2025-09-11,CUST-0207,37.0,Male,Electronics,USB-C Docking Hub,2,75.0,0.15,127.5,44.62,Debit Card,Latin America,Email Campaign,1.0
+ORD-2025-10468,2025-10-21,CUST-0392,46.0,Female,Home &amp; Kitchen,Ceramic Dinner Set,3,60.0,0.05,171.0,32.78,PayPal,Europe,Email Campaign,1.0
+ORD-2025-11085,2025-09-10,CUST-0199,33.0,F,Sports,Yoga Mat Extra Thick,4,32.00,0.15,108.8,27.68,Cash on Delivery,Latin America,Mobile App,5.0
+ORD-2025-11040,2025-01-12,CUST-0168,67.0,Non-Binary,sports,Hydration Water Bottle,1,$24.00,10%,21.6,8.15,UPI,Middle East,Social Ad,5.0
+ORD-2025-10585,2025/03/12,CUST-0187,57.0,Female,books,Python for Data Science,2,45.0,20%,72.0,23.55,Cash on Delivery,Europe,Email Campaign,2.0
+ORD-2025-10595,2025-10-20,CUST-0353,42.0,female,sports,Resistance Bands Set,3,19.0,0.0,57.0,12.83,Cash on Delivery,Latin America,Direct Web,5.0
+ORD-2025-10478,2025/11/28,CUST-0187,52.0,Other,home & kitchen,Ceramic Dinner Set,2,60.0,0.1,108.0,43.44,Bank Transfer,Europe,Organic Search,1.0
+ORD-2025-10599,22-04-2025,CUST-0141,66.0,Non-Binary,home & kitchen,Non-stick Cookware Set,1,129.0,0.0,129.0,23.74,Bank Transfer,Europe,Direct Web,5.0
+ORD-2025-10326,2025/07/03,CUST-0250,64.0,Male,Electronics ,Smart Watch,128,$250.00,0.0,32000.0,11200.0,Debit Card,Middle East,Organic Search,1.0
+ORD-2025-10543,2025-11-07,CUST-0180,27.0,female,sports,Hydration Water Bottle,1,$24.00,0.1,21.6,4.91,Credit Card,North America,Direct Web,5.0
+ORD-2025-10985,04-09-2025,CUST-0360,62.0,female,FASHION,Slim Fit Denim Jeans,2,65.0,0.0,-130.0,47.64,PayPal,Middle East,Organic Search,4.0
+ORD-2025-10317,2025-02-13,CUST-0256,33.0,Male,books,The Pragmatic Programmer,1,48.0,0.1,43.2,9.17,UPI,Latin America,Email Campaign,5.0
+ORD-2025-10887,2025/10/07,CUST-0259,24.0,Non-Binary,Home &amp; Kitchen,Espresso Coffee Maker,2,199.0,0.05,378.1,139.61,Cash on Delivery,North America,Mobile App,4.0
+ORD-2025-10886,2025-08-20,CUST-0360,58.0,F,ELECTRONICS,4K Ultra Monitor,1,450.00,0.25,337.5,86.75,Debit Card,Asia-Pacific,Email Campaign,2.0
+ORD-2025-10559,2025-01-23,CUST-0346,62.0,Other,Books,Python for Data Science,2,45.0,0.25,67.5,24.66,Cash on Delivery,Europe,Organic Search,2.0
+ORD-2025-10724,2025/12/25,CUST-0368,27.0,Male,Beauty,Hydrating Face Serum,2,42.0,0.1,75.6,26.5,Credit Card,Europe,Mobile App,1.0
+ORD-2025-11056,2025/12/12,CUST-0345,28.0,female,Home & Kitchen,Non-stick Cookware Set,1,$129.00,0.05,122.55,24.3,PayPal,Middle East,Mobile App,5.0
+ORD-2025-10480,02-02-2025,CUST-0333,38.0,Male,Fashion,Running Sneakers,1,89.0,25%,66.75,25.32,Debit Card,Europe,Mobile App,5.0
+ORD-2025-10579,2025-02-04,CUST-0324,71.0,F,books,The Pragmatic Programmer,1,$48.00,0.2,38.4,12.13,Cash on Delivery,Asia-Pacific,Organic Search,5.0
+ORD-2025-10061,2025/11/18,CUST-0340,56.0,female,Electronics ,4K Ultra Monitor,1,450.00,0.0,450.0,160.16,Credit Card,Europe,Social Ad,5.0
+ORD-2025-10434,2025-06-22,CUST-0137,56.0,male, Fashion,Classic Leather Belt,1,35.0,20%,28.0,7.01,Credit Card,North America,Social Ad,5.0
+ORD-2025-10763,2025-10-13,CUST-0156,42.0,Female,Books,Designing Data Systems,1,58.0,0.15,49.3,11.83,Debit Card,Europe,Direct Web,4.0
+ORD-2025-10093,2025/01/28,CUST-0376,33.0,male,HOME & KITCHEN,Non-stick Cookware Set,2,129.0,0.0,258.0,106.77,UPI,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10915,2025-04-30,CUST-0321,52.0,M,electronics,Smartphone Pro,2,999.0,0.25,1498.5,577.8,UPI,Asia-Pacific,Social Ad,1.0
+ORD-2025-10443,2025/09/27,CUST-0291,,Other,HOME & KITCHEN,Non-stick Cookware Set,1,129.0,0.0,129.0,23.84,Debit Card,North America,Social Ad,
+ORD-2025-10352,2025-07-05,CUST-0226,28.0,MALE,ELECTRONICS,Wireless Headphones,3,120.0,15%,306.0,102.09,Credit Card,Asia-Pacific,Direct Web,4.0
+ORD-2025-10995,2025-01-26,CUST-0218,35.0,MALE,Home &amp; Kitchen,Espresso Coffee Maker,1,199.0,0.2,159.2,52.54,Bank Transfer,Latin America,Organic Search,2.0
+ORD-2025-10281,2025-11-28,CUST-0322,50.0,Non-Binary,beauty,Hydrating Face Serum,3,$42.00,0.1,113.4,38.82,Credit Card,Middle East,Social Ad,5.0
+ORD-2025-10965,2025-05-03,CUST-0189,61.0,M,BOOKS,Atomic Habits,1,$22.00,10%,19.8,5.71,PayPal,Middle East,Email Campaign,5.0
+ORD-2025-10448,2025-05-19,CUST-0314,42.0,M,Books,Machine Learning in Action,2,$50.00,0.1,90.0,35.21,PayPal,Europe,Email Campaign,4.0
+ORD-2025-10360,2025/09/19,CUST-0345,36.0,male,Home &amp; Kitchen,Stainless Steel Blender,2,$85.00,15%,144.5,31.3,Cash on Delivery,Asia-Pacific,Mobile App,4.0
+ORD-2025-11106,2025-09-12,CUST-0312,23.0,Female,fashion,Running Sneakers,1,89.0,15%,75.65,29.7,PayPal,Europe,Email Campaign,5.0
+ORD-2025-11005,2025-10-08,CUST-0237,45.0,Other,Sports,Hydration Water Bottle,3,24.0,0.25,54.0,14.3,Bank Transfer,Europe,Organic Search,5.0
+ORD-2025-10888,08-11-2025,CUST-0242,43.0,Female,BEAUTY,Hydrating Face Serum,1,42.0,0.0,42.0,10.8,Cash on Delivery,Latin America,Email Campaign,4.0
+ORD-2025-11101,2025-11-16,CUST-0432,47.0,Other,beauty,Hydrating Face Serum,1,42.0,0.15,35.7,10.51,UPI,Latin America,Social Ad,5.0
+ORD-2025-10709,2025-03-20,CUST-0203,58.0,F,Home & Kitchen,Non-stick Cookware Set,1,129.0,0.0,129.0,33.51,Cash on Delivery,Europe,Mobile App,2.0
+ORD-2025-11070,2025-09-02,CUST-0394,69.0,female,books,Designing Data Systems,1,$58.00,0.1,52.2,10.41,Cash on Delivery,Middle East,Mobile App,5.0
+ORD-2025-10183,21-03-2025,CUST-0373,71.0,M,Home &amp; Kitchen,Stainless Steel Blender,4,85.0,0.15,289.0,80.61,PayPal,Asia-Pacific,Organic Search,1.0
+ORD-2025-10679,2025-05-25,CUST-0397,53.0,MALE,BEAUTY,Moisturizing Cream,5,38.0,0.2,152.0,52.97,UPI,Asia-Pacific,Organic Search,1.0
+ORD-2025-10528,2025-02-03,CUST-0127,56.0,Other,Home & Kitchen,Air Purifier HEPA,1,179.0,25%,134.25,31.03,PayPal,Latin America,Mobile App,5.0
+ORD-2025-10111,03-05-2025,CUST-0113,50.0,male,beauty,Daily Mineral Sunscreen,1,28.0,0.25,21.0,7.04,Credit Card,Middle East,Social Ad,5.0
+ORD-2025-10371,2025-02-13,CUST-0156,30.0,F,Fashion,Waterproof Winter Jacket,1,140.0,0.0,140.0,56.27,PayPal,Middle East,Email Campaign,3.0
+ORD-2025-10459,2025-08-04,CUST-0293,25.0,M,BEAUTY,Hydrating Face Serum,1,42.0,0.1,37.8,6.88,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-10240,2025-11-23,CUST-0338,55.0,Non-Binary,books,Designing Data Systems,1,58.0,0.1,52.2,19.29,Credit Card,Europe,Organic Search,5.0
+ORD-2025-11107,2025/01/22,CUST-0193,50.0,Female,SPORTS,Trail Running Shoes,1,$115.00,0.0,115.0,22.87,Cash on Delivery,Asia-Pacific,Direct Web,3.0
+ORD-2025-10666,13-10-2025,CUST-0179,57.0,Male,electronics,USB-C Docking Hub,1,75.0,0.1,67.5,19.91,Cash on Delivery,Latin America,Direct Web,4.0
+ORD-2025-10627,2025-06-25,CUST-0120,61.0,Non-Binary,electronics,4K Ultra Monitor,1,450.00,0.2,360.0,132.21,Debit Card,Middle East,Organic Search,1.0
+ORD-2025-10205,2025-01-22,CUST-0392,53.0,F,SPORTS,Trail Running Shoes,2,115.0,0.0,230.0,66.33,UPI,North America,Organic Search,1.0
+ORD-2025-10979,2025-04-19,CUST-0357,55.0,F,home & kitchen,Stainless Steel Blender,-1,85.0,20%,68.0,28.44,UPI,North America,Mobile App,4.0
+ORD-2025-10858,2025-05-19,CUST-0244,46.0,M,FASHION,Cotton Crewneck T-Shirt,1,$28.00,10%,25.2,5.59,Cash on Delivery,Europe,Direct Web,4.0
+ORD-2025-10262,26-05-2025,CUST-0387,21.0,M,Fashion,Classic Leather Belt,8,35.0,0.15,238.0,62.99,PayPal,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10527,2025-10-22,CUST-0297,45.0,female,SPORTS,Adjustable Dumbbells Set,1,180.0,0.2,144.0,48.08,Debit Card,Latin America,Mobile App,5.0
+ORD-2025-10922,2025-08-21,CUST-0113,68.0,M,beauty,Hydrating Face Serum,1,42.0,20%,33.6,7.0,UPI,Middle East,Mobile App,4.0
+ORD-2025-10340,2025-02-21,CUST-0410,31.0,M,books,The Pragmatic Programmer,1,48.0,0.15,40.8,15.74,UPI,Middle East,Email Campaign,1.0
+ORD-2025-11100,2025-05-18,CUST-0176,67.0,MALE,SPORTS,Resistance Bands Set,-1,19.0,20%,15.2,4.59,Credit Card,Middle East,Email Campaign,5.0
+ORD-2025-10584,02-01-2025,CUST-0376,37.0,female,books,Python for Data Science,1,45.0,0.25,33.75,14.11,Cash on Delivery,Asia-Pacific,Email Campaign,
+ORD-2025-10514,2025/06/26,CUST-0390,62.0,M,sports,Yoga Mat Extra Thick,3,32.0,0.2,76.8,23.69,PayPal,Middle East,Email Campaign,3.0
+ORD-2025-10184,2025-04-23,CUST-0196,34.0,Non-Binary,BOOKS,Atomic Habits,3,22.0,0.25,49.5,18.75,Cash on Delivery,Middle East,Social Ad,5.0
+ORD-2025-10138,2026-01-15,CUST-0283,67.0,M,sports,Adjustable Dumbbells Set,2,180.0,0.05,342.0,100.2,Cash on Delivery,Asia-Pacific,Direct Web,4.0
+ORD-2025-11194,03-05-2025,CUST-0308,70.0,Other,Electronics,4K Ultra Monitor,2,450.0,0.05,855.0,297.79,Cash on Delivery,North America,Organic Search,5.0
+ORD-2025-10747,2025-07-13,CUST-0174,,Other,electronics,Wireless Headphones,1,120.0,0.0,120.0,35.61,Bank Transfer,Asia-Pacific,Direct Web,1.0
+ORD-2025-10669,2025-03-17,CUST-0121,25.0,female,Sports,Trail Running Shoes,1,$115.00,0.25,86.25,24.79,Bank Transfer,North America,Direct Web,4.0
+ORD-2025-10081,2025-08-30,CUST-0212,71.0,MALE, Fashion,Slim Fit Denim Jeans,3,65.0,0.1,175.5,54.72,Cash on Delivery,Europe,Email Campaign,2.0
+ORD-2025-10629,2025/05/31,CUST-0174,51.0,Female,sports,Trail Running Shoes,1,115.0,5%,109.25,34.49,UPI,Middle East,Mobile App,3.0
+ORD-2025-10843,23-10-2025,CUST-0249,70.0,Other,Sports,Adjustable Dumbbells Set,1,180.0,0.05,171.0,42.26,UPI,Europe,Social Ad,5.0
+ORD-2025-10807,2025/02/17,CUST-0113,53.0,F,Books,The Pragmatic Programmer,4,48.0,0.0,192.0,42.47,Credit Card,Middle East,Email Campaign,5.0
+ORD-2025-10030,2025-02-28,CUST-0332,36.0,M,electronics,4K Ultra Monitor,1,450.0,0.25,337.5,76.77,Credit Card,North America,Mobile App,5.0
+ORD-2025-10494,17-02-2025,CUST-0308,49.0,Other,Electronics ,Mechanical Keyboard,1,110.0,0.0,110.0,43.49,,Latin America,Organic Search,3.0
+ORD-2025-10472,2025-08-26,CUST-0285,29.0,M,Beauty,Organic Argan Hair Oil,5,34.0,0.05,161.5,48.25,PayPal,Latin America,Direct Web,5.0
+ORD-2025-10967,2025-04-29,CUST-0343,38.0,Non-Binary,Electronics ,Smart Watch,2,250.0,0.0,500.0,104.53,Credit Card,Asia-Pacific,Mobile App,3.0
+ORD-2025-10166,2025-03-22,CUST-0171,26.0,MALE,Books,Designing Data Systems,3,$58.00,0.25,130.5,28.2,PayPal,Latin America,Direct Web,5.0
+ORD-2025-10249,2025-09-20,CUST-0428,57.0,Non-Binary,fashion,Waterproof Winter Jacket,5,140.00,0.15,595.0,243.85,Cash on Delivery,North America,Social Ad,4.0
+ORD-2025-10308,2025-06-18,CUST-0271,25.0,Male,Electronics,Smartphone Pro,1,999.0,0.0,999.0,227.02,Bank Transfer,Latin America,Direct Web,5.0
+ORD-2025-10482,2025-09-18,CUST-0387,23.0,F,sports,Resistance Bands Set,2,$19.00,0.05,36.1,9.26,Credit Card,Asia-Pacific,Organic Search,5.0
+ORD-2025-10810,2025/12/08,CUST-0283,53.0,male,SPORTS,Hydration Water Bottle,1,$24.00,0.0,24.0,4.93,Bank Transfer,Europe,Email Campaign,4.0
+ORD-2025-10615,2025-05-06,CUST-0120,24.0,female,sports,Resistance Bands Set,3,$19.00,20%,45.6,15.45,PayPal,Middle East,Email Campaign,3.0
+ORD-2025-10347,2026-01-17,CUST-0306,69.0,male,Fashion,Cotton Crewneck T-Shirt,2,28.0,0.25,42.0,9.3,,Latin America,Organic Search,5.0
+ORD-2025-10335,2025-11-26,CUST-0175,64.0,male,home & kitchen,Ceramic Dinner Set,1,60.0,5%,57.0,20.81,Debit Card,Middle East,Organic Search,3.0
+ORD-2025-10286,2025-09-11,CUST-0109,47.0,F,BOOKS,Machine Learning in Action,1,50.0,0.25,37.5,11.01,Debit Card,North America,Social Ad,4.0
+ORD-2025-11014,2025/08/27,CUST-0221,58.0,male,electronics,4K Ultra Monitor,1,$450.00,0.1,405.0,115.82,Cash on Delivery,North America,Social Ad,5.0
+ORD-2025-10098,2025-09-17,CUST-0437,45.0,Non-Binary, Fashion,Classic Leather Belt,1,$35.00,0.2,28.0,7.73,PayPal,North America,Email Campaign,2.0
+ORD-2025-10876,19-09-2025,CUST-0325,64.0,Other,Home &amp; Kitchen,Espresso Coffee Maker,1,199.0,0.25,149.25,58.29,Debit Card,Latin America,Email Campaign,5.0
+ORD-2025-11069,2025-09-19,CUST-0369,65.0,Female,Fashion,Cotton Crewneck T-Shirt,1,28.0,10%,25.2,7.18,Bank Transfer,Latin America,Organic Search,5.0
+ORD-2025-10974,2025-05-08,CUST-0212,62.0,F,Home & Kitchen,Non-stick Cookware Set,1,129.0,0.1,116.1,27.05,Bank Transfer,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10635,2026-01-17,CUST-0329,71.0,Other, Fashion,Classic Leather Belt,1,35.0,10%,31.5,11.71,Credit Card,Latin America,Mobile App,2.0
+ORD-2025-11010,2025-11-06,CUST-0446,56.0,MALE,Home &amp; Kitchen,Air Purifier HEPA,1,179.00,0.25,134.25,55.64,Credit Card,Asia-Pacific,Direct Web,5.0
+ORD-2025-11198,2026/01/17,CUST-0185,20.0,MALE,SPORTS,Trail Running Shoes,5,115.0,0.25,431.25,94.97,Bank Transfer,Latin America,Email Campaign,4.0
+ORD-2025-11035,07-06-2025,CUST-0368,53.0,male,Beauty,Hydrating Face Serum,1,42.0,0.05,39.9,11.34,PayPal,Asia-Pacific,Social Ad,3.0
+ORD-2025-10803,2025/05/15,CUST-0111,29.0,MALE,fashion,Classic Leather Belt,2,$35.00,0.1,63.0,26.0,UPI,North America,Direct Web,5.0
+ORD-2025-10728,2025/06/26,CUST-0325,60.0,F,books,Designing Data Systems,2,58.0,0.05,110.2,34.85,Bank Transfer,Europe,Mobile App,3.0
+ORD-2025-10066,2025-03-22,CUST-0327,59.0,M,ELECTRONICS,Smartphone Pro,1,999.00,0.2,799.2,201.39,UPI,Asia-Pacific,Mobile App,2.0
+ORD-2025-10672,2026-01-02,CUST-0229,64.0,Female,Electronics,Smartphone Pro,3,999.0,0.2,2397.6,749.22,Credit Card,Middle East,Social Ad,4.0
+ORD-2025-10789,2025-12-05,CUST-0450,33.0,Other,ELECTRONICS,Smart Watch,1,$250.00,0.25,187.5,48.45,Credit Card,Middle East,Direct Web,2.0
+ORD-2025-10964,2025-01-03,CUST-0104,48.0,M,sports,Adjustable Dumbbells Set,1,180.0,10%,162.0,40.88,Credit Card,Asia-Pacific,Social Ad,5.0
+ORD-2025-11117,2025-03-25,CUST-0344,68.0,MALE,ELECTRONICS,Smart Watch,1,250.00,5%,237.5,86.59,PayPal,Latin America,Direct Web,1.0
+ORD-2025-11132,2025/05/08,CUST-0180,33.0,Female,FASHION,Slim Fit Denim Jeans,1,65.0,15%,55.25,12.15,PayPal,North America,Organic Search,5.0
+ORD-2025-10303,2025-10-01,CUST-0228,44.0,male,beauty,Organic Argan Hair Oil,1,34.0,0.2,27.2,5.95,Cash on Delivery,Europe,Email Campaign,5.0
+ORD-2025-10994,2025/01/30,CUST-0435,21.0,Male, Fashion,Running Sneakers,2,89.0,0.05,169.1,34.07,UPI,Middle East,Email Campaign,
+ORD-2025-10389,2025-09-23,CUST-0223,40.0,M,Electronics ,Wireless Headphones,2,$120.00,0.05,228.0,87.05,Bank Transfer,Middle East,Mobile App,4.0
+ORD-2025-10236,2025-02-15,CUST-0120,37.0,F,Fashion,Running Sneakers,2,89.0,15%,151.3,27.5,Cash on Delivery,Latin America,Mobile App,4.0
+ORD-2025-10862,2025-05-01,CUST-0216,20.0,Male,sports,Hydration Water Bottle,1,24.0,5%,22.8,8.08,Debit Card,Middle East,Organic Search,2.0
+ORD-2025-10753,2025/10/18,CUST-0121,20.0,M,Home &amp; Kitchen,Ceramic Dinner Set,2,60.0,0.0,120.0,39.2,Credit Card,Asia-Pacific,Mobile App,2.0
+ORD-2025-10306,2025/09/10,CUST-0410,31.0,M,Fashion,Slim Fit Denim Jeans,5,65.0,0.0,325.0,102.89,UPI,North America,Mobile App,2.0
+ORD-2025-10900,2025-03-10,CUST-0449,71.0,F,fashion,Running Sneakers,1,89.0,10%,80.1,31.12,Bank Transfer,Latin America,Email Campaign,3.0
+ORD-2025-10978,2025-03-13,CUST-0349,70.0,Non-Binary,BOOKS,Atomic Habits,1,$22.00,0.05,20.9,4.86,Debit Card,Latin America,Direct Web,2.0
+ORD-2025-10250,28-10-2025,CUST-0327,38.0,Other,beauty,Moisturizing Cream,3,38.0,0.15,96.9,27.07,PayPal,Middle East,Direct Web,4.0
+ORD-2025-10819,2025/07/23,CUST-0314,21.0,Male,electronics,Smartphone Pro,1,999.0,0.0,999.0,387.52,UPI,Latin America,Mobile App,4.0
+ORD-2025-10072,15-12-2025,CUST-0199,25.0,F,Home &amp; Kitchen,Espresso Coffee Maker,1,199.0,0.2,159.2,66.45,PayPal,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10095,2025-01-07,CUST-0113,24.0,Non-Binary,ELECTRONICS,Mechanical Keyboard,2,$110.00,0.2,176.0,68.16,UPI,Europe,Email Campaign,3.0
+ORD-2025-11103,2025-12-29,CUST-0294,44.0,female,Electronics ,Smartphone Pro,3,999.0,0.15,2547.45,1054.22,Debit Card,Europe,Social Ad,5.0
+ORD-2025-10034,2025-02-05,CUST-0224,45.0,female,BOOKS,Designing Data Systems,4,58.0,0.2,185.6,39.49,PayPal,Middle East,Direct Web,5.0
+ORD-2025-10815,2025-10-08,CUST-0377,43.0,MALE,beauty,Organic Argan Hair Oil,3,34.0,0.0,102.0,39.57,Credit Card,North America,Direct Web,5.0
+ORD-2025-10449,2025-06-09,CUST-0169,25.0,Non-Binary, Fashion,Cotton Crewneck T-Shirt,1,28.0,15%,23.8,9.86,PayPal,Latin America,Direct Web,1.0
+ORD-2025-10446,18-10-2025,CUST-0186,50.0,Female, Fashion,Running Sneakers,4,89.0,0.2,284.8,87.04,PayPal,Latin America,Social Ad,3.0
+ORD-2025-10877,08-12-2025,CUST-0419,22.0,Female,sports,Hydration Water Bottle,2,24.0,0.2,38.4,14.44,UPI,Europe,Email Campaign,4.0
+ORD-2025-10619,2026/01/09,CUST-0217,24.0,Other,BEAUTY,Organic Argan Hair Oil,3,34.0,10%,91.8,35.59,PayPal,Latin America,Organic Search,5.0
+ORD-2025-10721,07-01-2026,CUST-0182,52.0,male,Fashion,Slim Fit Denim Jeans,4,65.0,5%,247.0,91.6,UPI,Middle East,Organic Search,1.0
+ORD-2025-10078,01-04-2025,CUST-0433,,F,Sports,Trail Running Shoes,1,115.0,0.0,115.0,25.53,Debit Card,Latin America,Social Ad,1.0
+ORD-2025-10085,2026-01-31,CUST-0376,38.0,M,Fashion,Slim Fit Denim Jeans,1,65.0,0.25,48.75,15.53,Debit Card,Middle East,Organic Search,5.0
+ORD-2025-10571,2025-04-29,CUST-0293,20.0,MALE, Fashion,Slim Fit Denim Jeans,1,65.0,10%,58.5,14.61,Bank Transfer,North America,Direct Web,4.0
+ORD-2025-10083,2025-02-31,CUST-0135,47.0,F,Books,Machine Learning in Action,1,50.0,0.25,37.5,12.56,Credit Card,Latin America,Email Campaign,3.0
+ORD-2025-10458,2025-05-28,CUST-0399,51.0,Non-Binary,Books,The Pragmatic Programmer,1,48.0,0.15,40.8,15.28,Credit Card,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10782,26-11-2025,CUST-0391,59.0,MALE,Electronics ,Smartphone Pro,1,999.0,0.2,799.2,223.35,PayPal,Latin America,Direct Web,1.0
+ORD-2025-10437,2025-04-15,CUST-0186,46.0,Other,Electronics,Mechanical Keyboard,1,110.0,0.15,93.5,17.41,Debit Card,Middle East,Organic Search,5.0
+ORD-2025-10622,2026-01-04,CUST-0413,19.0,M,sports,Hydration Water Bottle,1,24.00,0.2,19.2,7.05,Credit Card,Europe,Direct Web,2.0
+ORD-2025-10950,2025/01/20,CUST-0435,54.0,F,BEAUTY,Hydrating Face Serum,2,42.00,0.1,75.6,30.35,Credit Card,Latin America,Organic Search,
+ORD-2025-10405,2025-01-09,CUST-0447,72.0,MALE,ELECTRONICS,USB-C Docking Hub,1,75.0,0.05,71.25,13.6,UPI,Middle East,Mobile App,3.0
+ORD-2025-11078,2025-07-30,CUST-0207,28.0,Male,beauty,Daily Mineral Sunscreen,2,28.0,0.15,47.6,9.73,PayPal,Middle East,Email Campaign,1.0
+ORD-2025-10826,2025-07-09,CUST-0307,36.0,male,Home & Kitchen,Air Purifier HEPA,4,179.0,0.0,716.0,156.55,Debit Card,Europe,Direct Web,2.0
+ORD-2025-10893,2025-01-06,CUST-0166,56.0,male,BEAUTY,Hydrating Face Serum,3,42.0,0.0,126.0,40.45,Credit Card,Europe,Mobile App,1.0
+ORD-2025-10105,2025-03-13,CUST-0160,70.0,Male,fashion,Running Sneakers,4,89.0,0.2,284.8,62.61,PayPal,Middle East,Email Campaign,5.0
+ORD-2025-10677,2025/12/09,CUST-0441,29.0,Non-Binary,electronics,Smart Watch,1,250.00,0.2,200.0,72.7,Cash on Delivery,Latin America,Email Campaign,5.0
+ORD-2025-11000,2025/05/29,CUST-0196,47.0,male,sports,Trail Running Shoes,1,$115.00,0.0,115.0,46.05,PayPal,Latin America,Organic Search,4.0
+ORD-2025-10063,2025/08/06,CUST-0297,57.0,M,home & kitchen,Stainless Steel Blender,3,85.0,0.2,204.0,40.76,PayPal,Middle East,Social Ad,2.0
+ORD-2025-10282,2025-10-19,CUST-0124,56.0,male,Sports,Yoga Mat Extra Thick,1,32.0,15%,27.2,9.21,Credit Card,Middle East,Direct Web,5.0
+ORD-2025-10701,2025-11-15,CUST-0199,48.0,Male,books,The Pragmatic Programmer,1,48.0,0.15,40.8,12.9,Debit Card,Middle East,Email Campaign,4.0
+ORD-2025-10239,2025/08/12,CUST-0150,58.0,Other, Fashion,Slim Fit Denim Jeans,2,65.0,0.15,110.5,21.33,Bank Transfer,Europe,Social Ad,3.0
+ORD-2025-10224,2025/12/09,CUST-0338,59.0,Non-Binary,Sports,Trail Running Shoes,1,115.00,0.15,97.75,33.17,,Middle East,Email Campaign,1.0
+ORD-2025-10146,2025-07-14,CUST-0130,62.0,M,Fashion,Classic Leather Belt,1,35.0,0.2,28.0,6.26,Bank Transfer,Latin America,Direct Web,
+ORD-2025-11152,2025/04/24,CUST-0377,35.0,Male,BOOKS,Python for Data Science,3,45.0,0.0,135.0,55.76,Cash on Delivery,Middle East,Email Campaign,1.0
+ORD-2025-10374,29-01-2025,CUST-0171,63.0,M,HOME & KITCHEN,Non-stick Cookware Set,2,129.0,15%,219.3,83.04,Cash on Delivery,Latin America,Direct Web,4.0
+ORD-2025-10119,02-07-2025,CUST-0180,38.0,Female,beauty,Hydrating Face Serum,3,42.0,5%,119.7,28.68,Credit Card,Europe,Organic Search,5.0
+ORD-2025-11079,2025-05-28,CUST-0439,61.0,male,Electronics,Wireless Headphones,1,120.0,0.15,102.0,23.96,Cash on Delivery,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10251,2025-08-26,CUST-0295,28.0,Female,HOME & KITCHEN,Espresso Coffee Maker,1,199.0,0.2,159.2,50.03,Cash on Delivery,Asia-Pacific,Organic Search,2.0
+ORD-2025-11190,2025/05/16,CUST-0201,58.0,Other,beauty,Hydrating Face Serum,2,42.00,5%,79.8,30.8,Credit Card,Europe,Social Ad,5.0
+ORD-2025-10010,24-10-2025,CUST-0246,39.0,Male,BOOKS,The Pragmatic Programmer,2,48.0,0.05,91.2,37.62,UPI,North America,Organic Search,3.0
+ORD-2025-10450,2025/04/14,CUST-0318,28.0,male,SPORTS,Hydration Water Bottle,1,24.0,0.1,21.6,7.21,PayPal,Europe,Mobile App,5.0
+ORD-2025-10932,22-05-2025,CUST-0416,37.0,Male,Beauty,Hydrating Face Serum,3,42.0,0.0,126.0,41.9,Debit Card,Middle East,Mobile App,4.0
+ORD-2025-10390,2025-07-20,CUST-0262,35.0,Non-Binary,Sports,Resistance Bands Set,3,19.0,0.05,54.15,17.95,PayPal,Europe,Mobile App,2.0
+ORD-2025-11059,2025/06/01,CUST-0223,24.0,Female,Electronics,Smart Watch,1,$250.00,10%,225.0,89.35,Credit Card,Latin America,Mobile App,4.0
+ORD-2025-10477,2025/03/07,CUST-0181,37.0,F,SPORTS,Hydration Water Bottle,1,24.0,10%,21.6,8.06,Cash on Delivery,Asia-Pacific,Mobile App,
+ORD-2025-10558,2025-07-18,CUST-0403,65.0,Male,Beauty,Moisturizing Cream,1,$38.00,0.05,36.1,12.54,UPI,Asia-Pacific,Direct Web,
+ORD-2025-10461,2025-01-01,CUST-0439,-8.0,Female,Home & Kitchen,Espresso Coffee Maker,1,199.0,0.1,179.1,39.35,Credit Card,Asia-Pacific,Mobile App,4.0
+ORD-2025-11138,2025-04-20,CUST-0178,,Female,books,Atomic Habits,1,22.0,0.15,18.7,3.49,Cash on Delivery,Middle East,Email Campaign,5.0
+ORD-2025-10145,2026/01/11,CUST-0123,71.0,female,electronics,Smartphone Pro,1,999.0,0.15,849.15,207.53,Credit Card,Europe,Organic Search,4.0
+ORD-2025-10502,2025-09-07,CUST-0120,25.0,male,books,Python for Data Science,1,45.0,0.05,42.75,14.79,UPI,Middle East,Social Ad,4.0
+ORD-2025-11141,2025-06-08,CUST-0339,71.0,Male,Electronics,USB-C Docking Hub,3,75.0,0.05,213.75,54.54,UPI,Latin America,Direct Web,2.0
+ORD-2025-10540,2025-10-21,CUST-0243,56.0,MALE,sports,Trail Running Shoes,1,115.0,0.05,109.25,40.16,Bank Transfer,Europe,Email Campaign,5.0
+ORD-2025-10178,2025-05-19,CUST-0305,43.0,MALE,HOME & KITCHEN,Non-stick Cookware Set,1,129.0,25%,96.75,19.73,Cash on Delivery,Europe,Mobile App,5.0
+ORD-2025-11192,2025-11-29,CUST-0276,0.0,Non-Binary,fashion,Classic Leather Belt,2,35.0,0.15,59.5,17.9,Bank Transfer,Latin America,Social Ad,5.0
+ORD-2025-10738,2025/03/28,CUST-0165,63.0,Other,beauty,Organic Argan Hair Oil,3,34.0,25%,76.5,18.08,Cash on Delivery,Europe,Email Campaign,4.0
+ORD-2025-10733,2025-03-02,CUST-0222,71.0,Female,Electronics ,4K Ultra Monitor,2,$450.00,0.1,810.0,260.2,Cash on Delivery,North America,Social Ad,4.0
+ORD-2025-11196,2025-06-02,CUST-0378,40.0,Non-Binary, Fashion,Running Sneakers,3,89.00,0.15,226.95,58.22,Bank Transfer,Latin America,Mobile App,5.0
+ORD-2025-10008,2025-08-31,CUST-0363,25.0,F,FASHION,Classic Leather Belt,3,35.0,0.2,84.0,20.02,Bank Transfer,Asia-Pacific,Organic Search,5.0
+ORD-2025-10589,2025-07-20,CUST-0356,58.0,MALE,fashion,Slim Fit Denim Jeans,1,65.0,0.25,48.75,11.97,Cash on Delivery,Latin America,Direct Web,5.0
+ORD-2025-10899,31-08-2025,CUST-0380,35.0,MALE,ELECTRONICS,Smartphone Pro,1,999.0,0.05,949.05,328.92,Cash on Delivery,North America,Direct Web,3.0
+ORD-2025-10358,2025/08/13,CUST-0291,41.0,F,Home &amp; Kitchen,Stainless Steel Blender,2,85.0,10%,153.0,43.64,PayPal,North America,Mobile App,2.0
+ORD-2025-10330,14-01-2026,CUST-0251,39.0,Male,fashion,Classic Leather Belt,1,35.00,0.25,26.25,10.68,Bank Transfer,Middle East,Social Ad,1.0
+ORD-2025-10947,2025-10-27,CUST-0251,38.0,Male,HOME & KITCHEN,Non-stick Cookware Set,1,129.0,0.0,129.0,46.38,Bank Transfer,Europe,Email Campaign,5.0
+ORD-2025-10885,2025-01-18,CUST-0102,68.0,female,beauty,Moisturizing Cream,2,38.0,20%,60.8,17.82,Bank Transfer,North America,Mobile App,3.0
+ORD-2025-10259,2025-03-04,CUST-0152,50.0,Female,Beauty,Hydrating Face Serum,2,42.0,0.05,79.8,33.34,UPI,Middle East,Social Ad,4.0
+ORD-2025-10926,2026-01-25,CUST-0282,46.0,F,BOOKS,Machine Learning in Action,1,50.0,0.2,40.0,7.44,Credit Card,Asia-Pacific,Direct Web,4.0
+ORD-2025-10951,2025-09-02,CUST-0268,50.0,male,Home &amp; Kitchen,Non-stick Cookware Set,2,129.0,5%,245.1,47.73,UPI,Europe,Organic Search,1.0
+ORD-2025-10849,10-07-2025,CUST-0128,19.0,F,electronics,Smart Watch,1,250.0,0.0,250.0,63.54,UPI,Europe,Social Ad,2.0
+ORD-2025-10652,04-01-2025,CUST-0165,70.0,Female,Home & Kitchen,Espresso Coffee Maker,1,199.0,10%,179.1,72.32,Cash on Delivery,Asia-Pacific,Mobile App,4.0
+ORD-2025-11067,2026-01-03,CUST-0162,56.0,male,BEAUTY,Organic Argan Hair Oil,1,34.0,0.1,30.6,9.62,Bank Transfer,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10526,2025/07/21,CUST-0437,25.0,Non-Binary,sports,Resistance Bands Set,1,19.0,0.15,16.15,4.1,PayPal,Latin America,Email Campaign,4.0
+ORD-2025-10901,2025-04-27,CUST-0169,36.0,Female,fashion,Cotton Crewneck T-Shirt,-1,28.0,0.0,28.0,9.19,Debit Card,Europe,Social Ad,5.0
+ORD-2025-11092,2025-01-11,CUST-0155,69.0,Male,SPORTS,Yoga Mat Extra Thick,2,32.0,0.25,48.0,15.66,Cash on Delivery,Middle East,Organic Search,1.0
+ORD-2025-10797,2025-05-30,CUST-0416,60.0,female,Electronics,Smartphone Pro,4,999.0,15%,3396.6,1127.29,Bank Transfer,Latin America,Mobile App,5.0
+ORD-2025-11174,2025-10-05,CUST-0107,59.0,Male,books,Python for Data Science,1,45.0,5%,42.75,9.23,Bank Transfer,Asia-Pacific,Social Ad,
+ORD-2025-10441,2026-02-05,CUST-0350,39.0,Female,sports,Adjustable Dumbbells Set,1,$180.00,0.1,162.0,63.76,Bank Transfer,Asia-Pacific,Organic Search,5.0
+ORD-2025-10532,2025-06-27,CUST-0444,50.0,Female,HOME & KITCHEN,Air Purifier HEPA,8,179.0,0.15,1217.2,319.04,Credit Card,Asia-Pacific,Organic Search,2.0
+ORD-2025-11024,2026-01-08,CUST-0247,62.0,male,beauty,Hydrating Face Serum,5,42.0,15%,178.5,50.31,Bank Transfer,North America,Organic Search,2.0
+ORD-2025-10229,2025-04-22,CUST-0279,64.0,male,FASHION,Waterproof Winter Jacket,3,140.00,0.0,420.0,135.49,UPI,North America,Mobile App,4.0
+ORD-2025-11073,2025-02-12,CUST-0310,21.0,Female,Sports,Trail Running Shoes,1,115.0,0.15,97.75,18.75,Debit Card,North America,Mobile App,5.0
+ORD-2025-10213,2025-07-12,CUST-0395,55.0,F,beauty,Organic Argan Hair Oil,2,$34.00,0.05,64.6,12.11,UPI,Europe,Direct Web,5.0
+ORD-2025-10080,2025-01-06,CUST-0227,34.0,Male,ELECTRONICS,USB-C Docking Hub,1,75.0,0.1,67.5,23.86,Bank Transfer,North America,Social Ad,3.0
+ORD-2025-10149,2025/08/20,CUST-0127,67.0,MALE, Fashion,Waterproof Winter Jacket,1,140.0,0.15,119.0,31.8,PayPal,North America,Social Ad,5.0
+ORD-2025-10625,24-01-2025,CUST-0287,66.0,M,Beauty,Organic Argan Hair Oil,2,34.0,0.15,57.8,21.37,Credit Card,Latin America,Direct Web,4.0
+ORD-2025-10692,2025-05-31,CUST-0351,29.0,Other,BEAUTY,Hydrating Face Serum,1,42.0,0.15,35.7,8.51,Credit Card,Europe,Mobile App,4.0
+ORD-2025-10623,2025-11-14,CUST-0354,58.0,female,Home &amp; Kitchen,Ceramic Dinner Set,1,$60.00,0.25,45.0,18.0,Credit Card,Europe,Direct Web,5.0
+ORD-2025-10134,2025-05-21,CUST-0198,44.0,male,Fashion,Slim Fit Denim Jeans,1,$65.00,0.0,65.0,22.69,Debit Card,North America,Social Ad,5.0
+ORD-2025-11054,2025/05/10,CUST-0108,,MALE,Home &amp; Kitchen,Stainless Steel Blender,2,85.0,15%,144.5,31.41,UPI,North America,Organic Search,4.0
+ORD-2025-10409,2025-01-17,CUST-0179,70.0,F,ELECTRONICS,Smart Watch,4,250.0,0.2,800.0,199.83,Bank Transfer,Latin America,Direct Web,5.0
+ORD-2025-10711,2025-07-21,CUST-0170,41.0,male,Sports,Hydration Water Bottle,2,24.0,0.15,40.8,14.24,,Asia-Pacific,Mobile App,
+ORD-2025-10508,2025-11-10,CUST-0212,54.0,Non-Binary,fashion,Classic Leather Belt,3,35.0,0.0,105.0,43.21,Debit Card,Middle East,Organic Search,3.0
+ORD-2025-10936,03-09-2025,CUST-0363,32.0,male,Fashion,Running Sneakers,1,89.0,0.0,89.0,30.9,Credit Card,Asia-Pacific,Direct Web,5.0
+ORD-2025-10505,2026-01-29,CUST-0276,68.0,Non-Binary,home & kitchen,Air Purifier HEPA,2,179.00,0.15,304.3,101.14,Cash on Delivery,Asia-Pacific,Organic Search,5.0
+ORD-2025-10713,2025-06-10,CUST-0237,41.0,Male,Beauty,Daily Mineral Sunscreen,1,28.0,25%,21.0,5.99,Debit Card,North America,Organic Search,1.0
+ORD-2025-10348,02-06-2025,CUST-0393,23.0,Non-Binary,books,Python for Data Science,1,45.0,0.15,38.25,13.34,Bank Transfer,Europe,Direct Web,4.0
+ORD-2025-10387,2025-10-11,CUST-0280,43.0,Female,HOME & KITCHEN,Ceramic Dinner Set,1,60.0,0.05,57.0,15.36,Cash on Delivery,Latin America,Social Ad,2.0
+ORD-2025-10001,2025/10/07,CUST-0427,46.0,Male,Electronics,Smartphone Pro,100,999.0,25%,99900.0,34965.0,Credit Card,North America,Mobile App,4.0
+ORD-2025-10361,2025/11/12,CUST-0217,22.0,F,electronics,USB-C Docking Hub,1,$75.00,0.05,71.25,20.11,UPI,Latin America,Social Ad,4.0
+ORD-2025-11167,2026-01-19,CUST-0268,41.0,M,beauty,Hydrating Face Serum,3,42.0,5%,119.7,40.99,PayPal,Middle East,Email Campaign,4.0
+ORD-2025-10476,2025-05-06,CUST-0347,63.0,Other,FASHION,Cotton Crewneck T-Shirt,8,28.0,0.15,190.4,56.74,Bank Transfer,Asia-Pacific,Social Ad,5.0
+ORD-2025-10895,2025-06-28,CUST-0268,37.0,Female,Fashion,Cotton Crewneck T-Shirt,2,28.0,0.0,56.0,18.08,Bank Transfer,Asia-Pacific,Organic Search,3.0
+ORD-2025-10799,11-07-2025,CUST-0265,61.0,Non-Binary,Beauty,Organic Argan Hair Oil,2,34.0,,61.2,14.92,Credit Card,Middle East,Mobile App,5.0
+ORD-2025-10173,2025-07-22,CUST-0284,-8.0,male,Fashion,Slim Fit Denim Jeans,1,$65.00,0.1,58.5,15.49,UPI,North America,Social Ad,5.0
+ORD-2025-10451,2025/03/17,CUST-0415,49.0,Male,beauty,Daily Mineral Sunscreen,2,28.0,5%,53.2,19.83,Credit Card,Asia-Pacific,Direct Web,3.0
+ORD-2025-10126,2025-05-16,CUST-0277,41.0,Female,home & kitchen,Espresso Coffee Maker,1,199.0,0.25,149.25,42.86,Cash on Delivery,North America,Direct Web,1.0
+ORD-2025-10723,2025/01/28,CUST-0259,32.0,Female,Electronics,Mechanical Keyboard,1,$110.00,0.25,82.5,18.07,Debit Card,Middle East,Mobile App,3.0
+ORD-2025-10531,2025-08-10,CUST-0366,67.0,Other,Electronics ,4K Ultra Monitor,3,450.00,0.05,1282.5,311.84,PayPal,North America,Email Campaign,1.0
+ORD-2025-10091,2025-07-11,CUST-0154,34.0,MALE,electronics,Smart Watch,-1,250.0,0.1,225.0,61.93,Cash on Delivery,Asia-Pacific,Direct Web,1.0
+ORD-2025-11195,2026-01-02,CUST-0223,53.0,F,Fashion,Slim Fit Denim Jeans,1,65.0,0.05,61.75,24.65,PayPal,Europe,Social Ad,5.0
+ORD-2025-10182,2025-12-06,CUST-0258,49.0,Other,fashion,Waterproof Winter Jacket,1,140.0,0.2,112.0,20.93,PayPal,Middle East,Email Campaign,5.0
+ORD-2025-10696,2025-02-15,CUST-0168,53.0,F,Books,Machine Learning in Action,2,50.0,0.1,90.0,16.99,Debit Card,Asia-Pacific,Social Ad,3.0
+ORD-2025-10415,2025/09/20,CUST-0104,60.0,M,FASHION,Running Sneakers,2,89.0,0.1,160.2,49.02,Cash on Delivery,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10252,2025-12-22,CUST-0134,65.0,Male,SPORTS,Hydration Water Bottle,1,24.0,0.1,21.6,6.36,Debit Card,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10070,2025-05-04,CUST-0173,34.0,M,Home &amp; Kitchen,Air Purifier HEPA,8,179.0,0.1,1288.8,264.83,Credit Card,North America,Social Ad,4.0
+ORD-2025-10132,2025/07/26,CUST-0374,57.0,F,HOME & KITCHEN,Air Purifier HEPA,1,179.0,0.2,143.2,31.69,Bank Transfer,North America,Social Ad,4.0
+ORD-2025-10301,2025-10-28,CUST-0311,51.0,F,Home &amp; Kitchen,Stainless Steel Blender,1,85.0,0.0,85.0,30.64,PayPal,North America,Direct Web,5.0
+ORD-2025-10707,2025-01-23,CUST-0412,71.0,Other, Fashion,Cotton Crewneck T-Shirt,1,28.0,10%,-25.2,5.03,UPI,North America,Mobile App,4.0
+ORD-2025-10327,09-04-2025,CUST-0203,25.0,M,FASHION,Slim Fit Denim Jeans,2,65.00,0.0,130.0,33.92,Credit Card,Europe,Organic Search,2.0
+ORD-2025-10086,2025-08-31,CUST-0429,64.0,M,beauty,Organic Argan Hair Oil,1,34.0,0.1,30.6,11.05,Credit Card,Latin America,Email Campaign,4.0
+ORD-2025-10500,2025-03-15,CUST-0384,70.0,MALE,beauty,Daily Mineral Sunscreen,8,28.0,0.0,224.0,62.38,Debit Card,Latin America,Organic Search,4.0
+ORD-2025-11175,2025-12-11,CUST-0164,33.0,M,Books,Machine Learning in Action,2,50.0,0.15,85.0,27.66,Bank Transfer,Latin America,Mobile App,1.0
+ORD-2025-10980,2025/01/27,CUST-0322,31.0,M,Sports,Yoga Mat Extra Thick,2,32.0,0.15,54.4,19.13,UPI,Asia-Pacific,Social Ad,2.0
+ORD-2025-10496,2026-01-18,CUST-0395,22.0,MALE,home & kitchen,Air Purifier HEPA,1,179.0,0.2,143.2,55.01,Credit Card,Europe,Mobile App,
+ORD-2025-10339,2025-05-08,CUST-0305,61.0,Other,Beauty,Hydrating Face Serum,1,42.0,0.1,37.8,13.62,Bank Transfer,Middle East,Mobile App,
+ORD-2025-10422,07-08-2025,CUST-0373,26.0,female,sports,Yoga Mat Extra Thick,2,32.00,0.15,54.4,15.4,Debit Card,Asia-Pacific,Social Ad,
+ORD-2025-10165,2025-10-06,CUST-0120,43.0,female,beauty,Hydrating Face Serum,1,42.0,0.1,37.8,9.19,Cash on Delivery,Middle East,Direct Web,5.0
+ORD-2025-10029,09-11-2025,CUST-0367,67.0,MALE,books,Atomic Habits,2,22.0,0.15,37.4,12.31,PayPal,Europe,Direct Web,3.0
+ORD-2025-10517,2025/01/22,CUST-0412,24.0,Female,books,Atomic Habits,1,22.0,0.25,16.5,5.06,Cash on Delivery,Middle East,Email Campaign,3.0
+ORD-2025-10194,2025-03-12,CUST-0241,34.0,MALE,SPORTS,Trail Running Shoes,2,115.0,0.0,230.0,61.03,PayPal,Asia-Pacific,Direct Web,4.0
+ORD-2025-10842,11-09-2025,CUST-0115,53.0,Male, Fashion,Running Sneakers,2,89.00,10%,160.2,44.12,Bank Transfer,North America,Organic Search,1.0
+ORD-2025-10827,2025-11-01,CUST-0428,58.0,Male,sports,Yoga Mat Extra Thick,1,32.0,0.0,32.0,7.31,Credit Card,North America,Social Ad,1.0
+ORD-2025-10170,2025-08-07,CUST-0160,53.0,F,Sports,Resistance Bands Set,2,19.0,0.1,34.2,7.03,PayPal,Middle East,Email Campaign,5.0
+ORD-2025-11119,2025-12-10,CUST-0200,63.0,female,home & kitchen,Ceramic Dinner Set,1,60.00,0.1,54.0,19.3,UPI,Europe,Organic Search,4.0
+ORD-2025-10653,2025-02-21,CUST-0265,52.0,Non-Binary,HOME & KITCHEN,Espresso Coffee Maker,2,199.0,0.15,338.3,75.68,Bank Transfer,Middle East,Organic Search,5.0
+ORD-2025-10174,2025-10-22,CUST-0137,43.0,Other,sports,Hydration Water Bottle,1,24.0,0.1,21.6,8.1,PayPal,Europe,Organic Search,5.0
+ORD-2025-10519,2025-12-09,CUST-0190,62.0,Female,Books,Machine Learning in Action,8,50.0,5%,380.0,90.85,Cash on Delivery,Europe,Social Ad,4.0
+ORD-2025-10981,2025-04-21,CUST-0156,55.0,Male,books,The Pragmatic Programmer,1,48.0,25%,36.0,14.06,PayPal,Asia-Pacific,Direct Web,1.0
+ORD-2025-10742,2025-07-23,CUST-0425,25.0,MALE,beauty,Daily Mineral Sunscreen,1,$28.00,25%,21.0,4.06,Bank Transfer,North America,Social Ad,4.0
+ORD-2025-10492,2026-01-09,CUST-0433,28.0,MALE,home & kitchen,Espresso Coffee Maker,2,199.0,15%,338.3,139.18,UPI,Europe,Direct Web,
+ORD-2025-10074,2026-01-05,CUST-0405,,MALE,books,The Pragmatic Programmer,3,48.0,0.2,115.2,35.23,UPI,North America,Direct Web,4.0
+ORD-2025-11034,2025-04-09,CUST-0196,49.0,M,Home & Kitchen,Stainless Steel Blender,1,85.00,5%,80.75,26.58,Bank Transfer,North America,Mobile App,5.0
+ORD-2025-10588,2025/06/21,CUST-0390,27.0,MALE,Beauty,Hydrating Face Serum,141,42.0,0.1,5922.0,2072.7,UPI,Middle East,Organic Search,5.0
+ORD-2025-10658,2025-11-27,CUST-0225,50.0,MALE,SPORTS,Adjustable Dumbbells Set,1,180.0,0.1,162.0,48.18,Bank Transfer,Europe,Social Ad,4.0
+ORD-2025-10235,2026-01-13,CUST-0132,62.0,Non-Binary,Electronics,USB-C Docking Hub,1,75.0,0.0,75.0,21.17,PayPal,Europe,Mobile App,1.0
+ORD-2025-10215,2025-02-22,CUST-0159,38.0,Male,ELECTRONICS,Wireless Headphones,2,120.0,0.0,240.0,94.42,PayPal,Middle East,Mobile App,5.0
+ORD-2025-11011,18-02-2025,CUST-0169,24.0,female,Books,The Pragmatic Programmer,1,48.0,5%,45.6,10.95,PayPal,Latin America,Organic Search,3.0
+ORD-2025-10133,2025/11/27,CUST-0450,47.0,MALE,electronics,Smart Watch,1,250.0,0.1,225.0,63.01,Cash on Delivery,Latin America,Organic Search,5.0
+ORD-2025-10824,2025/03/19,CUST-0207,69.0,F,Home & Kitchen,Air Purifier HEPA,1,179.0,0.15,152.15,61.98,UPI,Asia-Pacific,Social Ad,3.0
+ORD-2025-10890,2025-07-24,CUST-0299,26.0,F,Books,Python for Data Science,-1,45.0,0.1,40.5,10.62,PayPal,North America,Organic Search,3.0
+ORD-2025-11003,2025-05-13,CUST-0427,42.0,MALE,Fashion,Slim Fit Denim Jeans,3,65.0,0.15,165.75,46.68,Cash on Delivery,Latin America,Social Ad,1.0
+ORD-2025-10186,2025-05-09,CUST-0174,26.0,MALE,ELECTRONICS,USB-C Docking Hub,2,$75.00,15%,127.5,50.36,Bank Transfer,Latin America,Mobile App,1.0
+ORD-2025-10042,2025/05/24,CUST-0376,42.0,MALE,BOOKS,Designing Data Systems,1,58.0,0.15,49.3,19.98,Bank Transfer,Latin America,Mobile App,5.0
+ORD-2025-10109,2025-03-03,CUST-0209,27.0,Other,Books,Designing Data Systems,1,58.0,15%,49.3,17.1,Debit Card,North America,Organic Search,2.0
+ORD-2025-10906,2025/04/17,CUST-0401,45.0,F,BEAUTY,Organic Argan Hair Oil,3,34.00,0.1,91.8,34.16,Debit Card,Asia-Pacific,Mobile App,3.0
+ORD-2025-10569,19-05-2025,CUST-0187,34.0,F,Books,The Pragmatic Programmer,4,48.0,0.0,192.0,62.86,Debit Card,Europe,Organic Search,
+ORD-2025-10918,2025-06-24,CUST-0146,54.0,Male,BOOKS,The Pragmatic Programmer,4,$48.00,0.05,182.4,68.87,Debit Card,Latin America,Mobile App,3.0
+ORD-2025-11046,2026/01/27,CUST-0297,,F,FASHION,Running Sneakers,2,89.00,0.0,178.0,35.43,PayPal,Middle East,Direct Web,4.0
+ORD-2025-11188,2025-01-18,CUST-0285,71.0,female,sports,Trail Running Shoes,1,115.0,0.0,115.0,36.94,Bank Transfer,Middle East,Mobile App,5.0
+ORD-2025-10484,2025-07-29,CUST-0261,48.0,Female,books,Atomic Habits,2,22.0,0.0,44.0,12.19,Cash on Delivery,North America,Mobile App,
+ORD-2025-10469,2026-01-08,CUST-0406,56.0,F,beauty,Hydrating Face Serum,1,42.00,10%,37.8,12.35,PayPal,Middle East,Email Campaign,4.0
+ORD-2025-10025,2025-02-14,CUST-0433,,Other,HOME & KITCHEN,Stainless Steel Blender,1,85.0,0.1,76.5,18.28,UPI,Middle East,Organic Search,5.0
+ORD-2025-11004,2025-07-05,CUST-0288,42.0,MALE,BOOKS,Atomic Habits,2,22.0,0.2,35.2,13.0,PayPal,Asia-Pacific,Direct Web,5.0
+ORD-2025-10718,2025/10/26,CUST-0294,30.0,M,Home &amp; Kitchen,Non-stick Cookware Set,5,129.0,0.0,645.0,155.54,Debit Card,Europe,Social Ad,
+ORD-2025-10972,2026-01-18,CUST-0354,68.0,MALE,Electronics,4K Ultra Monitor,4,450.0,5%,1710.0,319.67,UPI,Middle East,Email Campaign,3.0
+ORD-2025-11044,2025-11-27,CUST-0427,64.0,MALE,BOOKS,The Pragmatic Programmer,2,48.0,0.1,86.4,34.41,PayPal,Latin America,Social Ad,1.0
+ORD-2025-10367,2025-05-12,CUST-0108,54.0,MALE,SPORTS,Trail Running Shoes,5,$115.00,0.25,431.25,175.5,Debit Card,Latin America,Social Ad,5.0
+ORD-2025-10998,2025-12-02,CUST-0210,59.0,M,Books,Atomic Habits,1,22.0,0.25,16.5,3.32,Bank Transfer,Latin America,Mobile App,3.0
+ORD-2025-11086,2025-07-06,CUST-0441,71.0,Male,Electronics,USB-C Docking Hub,1,75.0,0.1,67.5,19.23,Debit Card,Middle East,Social Ad,3.0
+ORD-2025-10384,2025-12-31,CUST-0229,32.0,Female,Beauty,Hydrating Face Serum,3,$42.00,0.1,113.4,28.53,Credit Card,Europe,Direct Web,4.0
+ORD-2025-10455,2025-07-26,CUST-0108,22.0,male,Home &amp; Kitchen,Non-stick Cookware Set,115,129.0,0.1,14835.0,5192.25,UPI,Europe,Mobile App,5.0
+ORD-2025-10265,2025-04-13,CUST-0318,51.0,Other,FASHION,Cotton Crewneck T-Shirt,3,28.0,0.1,75.6,23.4,Debit Card,Middle East,Direct Web,3.0
+ORD-2025-10601,2025-01-02,CUST-0227,72.0,Male,Beauty,Hydrating Face Serum,1,42.0,0.05,39.9,8.26,Credit Card,Latin America,Social Ad,4.0
+ORD-2025-10233,2025/04/09,CUST-0154,56.0,MALE,BEAUTY,Organic Argan Hair Oil,2,34.0,0.15,57.8,12.35,Bank Transfer,Latin America,Direct Web,5.0
+ORD-2025-10445,2025-09-12,CUST-0213,67.0,Non-Binary,BOOKS,Machine Learning in Action,3,50.0,0.2,120.0,32.61,Bank Transfer,North America,Mobile App,1.0
+ORD-2025-10396,19-04-2025,CUST-0268,36.0,male, Fashion,Running Sneakers,4,89.0,20%,284.8,70.65,Cash on Delivery,Middle East,Organic Search,4.0
+ORD-2025-10837,2026-01-30,CUST-0137,44.0,M,Home &amp; Kitchen,Stainless Steel Blender,4,85.0,0.05,323.0,83.9,Debit Card,Latin America,Email Campaign,5.0
+ORD-2025-10177,2025-01-07,CUST-0357,25.0,female,HOME & KITCHEN,Non-stick Cookware Set,2,129.0,0.2,206.4,71.29,UPI,Asia-Pacific,Social Ad,3.0
+ORD-2025-10019,2025-03-04,CUST-0154,61.0,Non-Binary,Books,Designing Data Systems,1,58.0,15%,49.3,11.82,UPI,Middle East,Social Ad,5.0
+ORD-2025-11084,2025-09-07,CUST-0440,62.0,female,SPORTS,Resistance Bands Set,3,19.0,0.1,51.3,18.97,UPI,Middle East,Organic Search,1.0
+ORD-2025-10746,2025-08-04,CUST-0445,32.0,Female,Electronics ,4K Ultra Monitor,3,450.0,0.2,1080.0,362.56,Credit Card,Europe,Email Campaign,
+ORD-2025-10868,2025/09/09,CUST-0397,28.0,F,Sports,Trail Running Shoes,1,115.00,0.2,92.0,37.11,Debit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10596,2025-01-29,CUST-0274,27.0,Female,Electronics,Smartphone Pro,1,999.0,0.15,849.15,327.84,Debit Card,Latin America,Social Ad,5.0
+ORD-2025-10062,2025-06-08,CUST-0334,53.0,Other,ELECTRONICS,Smart Watch,1,$250.00,0.05,237.5,60.74,Credit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10273,2025-01-26,CUST-0385,,M,BEAUTY,Daily Mineral Sunscreen,3,28.0,0.05,79.8,30.68,PayPal,North America,Mobile App,2.0
+ORD-2025-11159,2025/10/14,CUST-0333,57.0,male,home & kitchen,Ceramic Dinner Set,3,$60.00,0.15,153.0,32.74,Cash on Delivery,Latin America,Organic Search,4.0
+ORD-2025-10279,2026-01-10,CUST-0237,70.0,M,SPORTS,Yoga Mat Extra Thick,2,32.00,0.2,51.2,13.21,Credit Card,Europe,Social Ad,5.0
+ORD-2025-11187,2025-08-05,CUST-0287,55.0,Other,electronics,Smart Watch,2,250.0,,400.0,155.37,UPI,Latin America,Direct Web,4.0
+ORD-2025-10695,2025-09-20,CUST-0433,66.0,F,BEAUTY,Organic Argan Hair Oil,1,34.0,0.05,32.3,13.26,UPI,Middle East,Email Campaign,4.0
+ORD-2025-10369,2026/01/30,CUST-0293,28.0,Male,Books,Python for Data Science,1,45.0,0.25,33.75,7.15,Credit Card,North America,Email Campaign,5.0
+ORD-2025-10946,2026-01-10,CUST-0374,27.0,male,sports,Resistance Bands Set,1,19.0,0.0,19.0,4.06,Bank Transfer,Asia-Pacific,Mobile App,5.0
+ORD-2025-10873,30-08-2025,CUST-0376,54.0,Male,Electronics ,Mechanical Keyboard,2,110.0,0.15,187.0,41.36,Debit Card,Middle East,Direct Web,4.0
+ORD-2025-10917,2025-08-04,CUST-0186,52.0,MALE,Books,Machine Learning in Action,1,50.0,0.2,40.0,8.79,Bank Transfer,North America,Mobile App,1.0
+ORD-2025-10761,2025-07-21,CUST-0192,35.0,Non-Binary,FASHION,Running Sneakers,1,$89.00,0.2,71.2,18.68,Debit Card,Europe,Organic Search,4.0
+ORD-2025-10848,2025-01-14,CUST-0198,53.0,MALE,FASHION,Slim Fit Denim Jeans,8,65.0,15%,442.0,165.68,Debit Card,North America,Social Ad,5.0
+ORD-2025-10548,10-05-2025,CUST-0403,19.0,MALE,Home &amp; Kitchen,Stainless Steel Blender,2,$85.00,25%,127.5,50.19,PayPal,Europe,Mobile App,5.0
+ORD-2025-10939,2025-01-17,CUST-0317,56.0,M,fashion,Running Sneakers,1,$89.00,0.05,84.55,20.86,Cash on Delivery,Europe,Mobile App,1.0
+ORD-2025-10689,2025-09-22,CUST-0357,50.0,Non-Binary,HOME & KITCHEN,Espresso Coffee Maker,2,$199.00,20%,318.4,93.58,Debit Card,Europe,Direct Web,3.0
+ORD-2025-10968,2025-06-24,CUST-0143,30.0,female,Sports,Yoga Mat Extra Thick,-1,$32.00,0.0,32.0,10.23,Cash on Delivery,Latin America,Social Ad,5.0
+ORD-2025-10457,2025-06-11,CUST-0197,36.0,MALE,BEAUTY,Daily Mineral Sunscreen,1,28.0,10%,25.2,5.39,PayPal,Europe,Social Ad,5.0
+ORD-2025-10394,2026-01-03,CUST-0339,56.0,Female,beauty,Moisturizing Cream,2,38.0,0.05,72.2,16.42,Debit Card,Europe,Organic Search,4.0
+ORD-2025-10676,2026/01/24,CUST-0438,41.0,Non-Binary,Sports,Yoga Mat Extra Thick,8,32.0,0.1,230.4,49.12,Cash on Delivery,Middle East,Mobile App,5.0
+ORD-2025-11093,2025-01-06,CUST-0291,40.0,MALE,SPORTS,Yoga Mat Extra Thick,2,32.0,0.05,60.8,17.72,UPI,North America,Mobile App,4.0
+ORD-2025-10420,15-05-2025,CUST-0259,45.0,Female,BOOKS,Python for Data Science,2,45.0,0.2,72.0,28.81,PayPal,Europe,Direct Web,3.0
+ORD-2025-10376,13-07-2025,CUST-0232,32.0,F,SPORTS,Hydration Water Bottle,1,24.0,0.05,22.8,4.61,Credit Card,Middle East,Mobile App,4.0
+ORD-2025-10413,2025-10-07,CUST-0358,47.0,male,books,Python for Data Science,5,45.0,0.15,191.25,72.08,Debit Card,Latin America,Direct Web,3.0
+ORD-2025-10075,2025-03-30,CUST-0131,53.0,female,Beauty,Daily Mineral Sunscreen,2,28.0,0.15,47.6,12.15,UPI,Asia-Pacific,Organic Search,4.0
+ORD-2025-11199,2025-09-16,CUST-0273,54.0,MALE, Fashion,Slim Fit Denim Jeans,2,65.0,0.0,130.0,28.07,Bank Transfer,Asia-Pacific,Direct Web,1.0
+ORD-2025-10920,2025-02-03,CUST-0378,54.0,Female,SPORTS,Yoga Mat Extra Thick,1,32.0,0.15,27.2,7.2,UPI,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10501,2025-03-02,CUST-0444,68.0,Other,fashion,Classic Leather Belt,2,$35.00,0.1,63.0,11.5,Cash on Delivery,Europe,Organic Search,5.0
+ORD-2025-10853,2025/01/30,CUST-0206,48.0,Non-Binary,fashion,Running Sneakers,1,89.0,10%,80.1,31.19,Bank Transfer,Asia-Pacific,Social Ad,1.0
+ORD-2025-10617,2026/01/27,CUST-0102,60.0,male,Home &amp; Kitchen,Non-stick Cookware Set,1,129.0,0.05,122.55,33.18,PayPal,Latin America,Mobile App,3.0
+ORD-2025-10115,2026-01-15,CUST-0225,34.0,F,Electronics ,4K Ultra Monitor,2,450.0,0.0,900.0,359.41,PayPal,Asia-Pacific,Direct Web,5.0
+ORD-2025-10418,2025-03-13,CUST-0370,45.0,Non-Binary,Fashion,Running Sneakers,1,$89.00,25%,66.75,12.55,PayPal,North America,Mobile App,5.0
+ORD-2025-10602,2025-09-08,CUST-0439,22.0,Female,fashion,Slim Fit Denim Jeans,1,65.0,0.25,48.75,16.52,Bank Transfer,North America,Organic Search,3.0
+ORD-2025-10605,2025-02-25,CUST-0176,46.0,Female,ELECTRONICS,Smartphone Pro,1,999.0,10%,899.1,203.57,UPI,Asia-Pacific,Mobile App,4.0
+ORD-2025-10090,2025-01-05,CUST-0442,,Other,Electronics,USB-C Docking Hub,1,$75.00,25%,56.25,19.67,Credit Card,Latin America,Direct Web,4.0
+ORD-2025-10969,2025-11-18,CUST-0100,53.0,male,Home &amp; Kitchen,Non-stick Cookware Set,2,$129.00,5%,245.1,66.77,PayPal,Asia-Pacific,Organic Search,
+ORD-2025-11182,2025-08-30,CUST-0303,42.0,male,SPORTS,Yoga Mat Extra Thick,1,32.00,0.25,24.0,6.08,Bank Transfer,Europe,Email Campaign,4.0
+ORD-2025-10499,2025-02-31,CUST-0376,58.0,F,fashion,Waterproof Winter Jacket,5,140.0,0.25,525.0,172.39,PayPal,Europe,Direct Web,4.0
+ORD-2025-10935,2025/02/17,CUST-0293,63.0,Other,BEAUTY,Hydrating Face Serum,1,42.0,0.2,33.6,7.25,UPI,Middle East,Organic Search,5.0
+ORD-2025-10942,2025-07-19,CUST-0190,34.0,Non-Binary,books,Machine Learning in Action,2,50.0,0.0,100.0,36.34,UPI,North America,Organic Search,4.0
+ORD-2025-10940,13-07-2025,CUST-0373,32.0,M,home & kitchen,Non-stick Cookware Set,2,129.0,25%,193.5,43.26,Cash on Delivery,Europe,Email Campaign,5.0
+ORD-2025-10012,2025-12-01,CUST-0278,54.0,Female,electronics,4K Ultra Monitor,5,450.0,0.2,1800.0,588.24,Debit Card,North America,Social Ad,2.0
+ORD-2025-10397,2025-01-03,CUST-0267,72.0,F,sports,Adjustable Dumbbells Set,3,180.0,,405.0,128.86,UPI,North America,Email Campaign,1.0
+ORD-2025-10880,2025-05-26,CUST-0415,32.0,Female,BEAUTY,Hydrating Face Serum,1,42.0,0.25,31.5,12.12,Credit Card,North America,Mobile App,5.0
+ORD-2025-10556,2025-04-17,CUST-0160,49.0,Male,books,Atomic Habits,1,$22.00,0.2,17.6,4.81,Credit Card,Latin America,Organic Search,5.0
+ORD-2025-10043,2025-03-06,CUST-0332,72.0,Non-Binary,electronics,Smartphone Pro,1,999.0,0.0,999.0,238.22,UPI,Europe,Mobile App,
+ORD-2025-10168,2025-04-14,CUST-0275,62.0,F,BOOKS,The Pragmatic Programmer,1,$48.00,0.15,40.8,8.41,UPI,Europe,Direct Web,3.0
+ORD-2025-10417,2025-02-07,CUST-0153,59.0,Male, Fashion,Classic Leather Belt,1,35.00,10%,31.5,12.07,PayPal,Europe,Direct Web,5.0
+ORD-2025-10577,08-03-2025,CUST-0108,28.0,male, Fashion,Waterproof Winter Jacket,1,140.0,0.15,119.0,27.27,PayPal,Asia-Pacific,Direct Web,5.0
+ORD-2025-10268,2026-02-01,CUST-0171,24.0,MALE,Fashion,Running Sneakers,2,89.0,0.2,142.4,45.47,Credit Card,Middle East,Social Ad,5.0
+ORD-2025-10860,2025-09-11,CUST-0319,30.0,Female,Electronics ,4K Ultra Monitor,1,450.0,0.2,360.0,151.03,Credit Card,Europe,Mobile App,5.0
+ORD-2025-10427,16-12-2025,CUST-0233,34.0,Non-Binary, Fashion,Classic Leather Belt,1,35.0,0.05,33.25,8.22,PayPal,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10691,2025-08-08,CUST-0165,37.0,Other,electronics,Mechanical Keyboard,1,110.0,10%,99.0,33.88,Cash on Delivery,Asia-Pacific,Mobile App,4.0
+ORD-2025-10545,2025-04-27,CUST-0302,54.0,Male,Beauty,Hydrating Face Serum,2,42.0,0.0,84.0,32.63,Cash on Delivery,North America,Mobile App,5.0
+ORD-2025-11156,2025-08-30,CUST-0185,31.0,male,beauty,Daily Mineral Sunscreen,2,28.0,0.05,53.2,10.08,Cash on Delivery,Europe,Organic Search,4.0
+ORD-2025-10675,2025-11-18,CUST-0154,53.0,male,Electronics ,Wireless Headphones,1,120.0,25%,90.0,33.55,PayPal,Europe,Email Campaign,5.0
+ORD-2025-10690,2025-09-28,CUST-0234,49.0,female, Fashion,Cotton Crewneck T-Shirt,1,$28.00,0.0,28.0,5.4,Bank Transfer,Europe,Social Ad,4.0
+ORD-2025-11088,2025-06-12,CUST-0263,26.0,Non-Binary,books,Machine Learning in Action,1,50.0,5%,47.5,16.38,Cash on Delivery,North America,Email Campaign,5.0
+ORD-2025-10679,2025-05-25,CUST-0397,53.0,MALE,BEAUTY,Moisturizing Cream,5,38.0,0.2,152.0,52.97,UPI,Asia-Pacific,Organic Search,1.0
+ORD-2025-10160,2025-10-08,CUST-0105,66.0,female,SPORTS,Adjustable Dumbbells Set,2,$180.00,0.0,360.0,98.85,Bank Transfer,Europe,Email Campaign,3.0
+ORD-2025-10943,2025/07/28,CUST-0238,59.0,Non-Binary,books,Machine Learning in Action,2,50.0,0.2,80.0,27.64,Cash on Delivery,Asia-Pacific,Mobile App,3.0
+ORD-2025-10258,2025-08-16,CUST-0142,,MALE,HOME & KITCHEN,Espresso Coffee Maker,2,199.0,0.25,298.5,123.66,Bank Transfer,North America,Social Ad,3.0
+ORD-2025-10903,2025-07-23,CUST-0339,49.0,Male,Books,Designing Data Systems,1,58.0,0.25,43.5,17.85,Credit Card,Latin America,Mobile App,5.0
+ORD-2025-10336,28-03-2025,CUST-0145,23.0,F,ELECTRONICS,Smart Watch,1,250.0,0.25,187.5,47.61,Bank Transfer,Middle East,Social Ad,4.0
+ORD-2025-10016,2025-03-01,CUST-0235,35.0,Male,Electronics,Mechanical Keyboard,1,110.0,0.1,99.0,41.21,Credit Card,Latin America,Email Campaign,4.0
+ORD-2025-10962,2025-03-20,CUST-0242,46.0,Male,Fashion,Classic Leather Belt,2,35.0,25%,52.5,13.21,Credit Card,Latin America,Direct Web,4.0
+ORD-2025-10325,28-02-2025,CUST-0137,61.0,Other,BEAUTY,Moisturizing Cream,5,38.0,0.05,180.5,32.96,Bank Transfer,Latin America,Direct Web,2.0
+ORD-2025-10769,2025-09-12,CUST-0258,34.0,female,home & kitchen,Espresso Coffee Maker,1,$199.00,15%,169.15,68.12,PayPal,Middle East,Organic Search,4.0
+ORD-2025-10608,2025-07-02,CUST-0269,29.0,Male,Electronics,Mechanical Keyboard,1,110.0,10%,99.0,34.37,Cash on Delivery,North America,Email Campaign,1.0
+ORD-2025-11149,2025-02-06,CUST-0421,27.0,M, Fashion,Waterproof Winter Jacket,3,140.0,0.0,420.0,88.35,Bank Transfer,North America,Mobile App,2.0
+ORD-2025-11196,2025-06-02,CUST-0378,40.0,Non-Binary, Fashion,Running Sneakers,3,89.00,0.15,226.95,58.22,Bank Transfer,Latin America,Mobile App,5.0
+ORD-2025-10781,2025-02-22,CUST-0289,57.0,female,Electronics,Wireless Headphones,2,120.0,0.25,180.0,61.73,Credit Card,Europe,Social Ad,4.0
+ORD-2025-10223,2025-12-31,CUST-0330,53.0,female,books,Designing Data Systems,1,58.0,0.2,46.4,16.49,Credit Card,North America,Email Campaign,5.0
+ORD-2025-10180,2025-11-20,CUST-0245,59.0,female,Home &amp; Kitchen,Ceramic Dinner Set,1,60.0,0.0,60.0,14.93,Cash on Delivery,Latin America,Email Campaign,4.0
+ORD-2025-10100,23-01-2025,CUST-0333,40.0,male, Fashion,Waterproof Winter Jacket,1,140.0,0.25,105.0,20.59,Cash on Delivery,Europe,Mobile App,3.0
+ORD-2025-10758,2025-01-06,CUST-0309,68.0,Other,books,Python for Data Science,1,45.0,0.15,38.25,10.24,UPI,Middle East,Social Ad,5.0
+ORD-2025-10522,2025/11/26,CUST-0391,43.0,M,electronics,4K Ultra Monitor,1,450.0,0.05,427.5,97.54,UPI,Asia-Pacific,Direct Web,4.0
+ORD-2025-10762,2025-01-26,CUST-0362,23.0,Other,electronics,Smartphone Pro,1,999.0,0.15,849.15,304.22,Bank Transfer,North America,Social Ad,1.0
+ORD-2025-10023,2025-04-22,CUST-0115,42.0,M,fashion,Cotton Crewneck T-Shirt,1,28.0,0.15,23.8,7.51,UPI,Middle East,Direct Web,3.0
+ORD-2025-10357,2025/07/01,CUST-0363,0.0,M,Electronics ,Mechanical Keyboard,1,110.00,0.0,110.0,28.47,PayPal,Latin America,Direct Web,2.0
+ORD-2025-10734,27-11-2025,CUST-0390,52.0,female,Books,Atomic Habits,1,22.0,0.25,16.5,3.09,Debit Card,Europe,Direct Web,2.0
+ORD-2025-11025,2025-10-17,CUST-0206,,Male,books,Atomic Habits,4,$22.00,0.1,79.2,21.42,Bank Transfer,Europe,Email Campaign,4.0
+ORD-2025-11145,2025-09-02,CUST-0346,48.0,M,sports,Resistance Bands Set,1,19.0,0.1,17.1,5.71,Cash on Delivery,North America,Direct Web,4.0
+ORD-2025-10612,2025-02-17,CUST-0125,27.0,M,SPORTS,Trail Running Shoes,2,115.0,20%,184.0,56.31,Bank Transfer,North America,Organic Search,4.0
+ORD-2025-11051,2025-03-08,CUST-0270,21.0,Male,BEAUTY,Moisturizing Cream,3,38.0,0.05,108.3,41.97,PayPal,North America,Organic Search,1.0
+ORD-2025-10341,2026/01/02,CUST-0439,39.0,F,Sports,Adjustable Dumbbells Set,1,180.0,0.25,135.0,27.72,Debit Card,Asia-Pacific,Social Ad,5.0
+ORD-2025-10432,2025-03-01,CUST-0394,45.0,female,home & kitchen,Air Purifier HEPA,2,179.0,10%,322.2,82.34,PayPal,North America,Email Campaign,2.0
+ORD-2025-11200,2025-08-20,CUST-0288,21.0,Male,Books,Machine Learning in Action,1,50.0,25%,37.5,13.99,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-10218,2025-03-29,CUST-0266,55.0,M,books,Python for Data Science,2,$45.00,0.0,90.0,26.16,Credit Card,Middle East,Organic Search,2.0
+ORD-2025-10204,2025-12-10,CUST-0183,23.0,M,fashion,Cotton Crewneck T-Shirt,3,28.0,0.1,75.6,17.65,UPI,Latin America,Organic Search,5.0
+ORD-2025-10966,2025-02-20,CUST-0171,57.0,M,sports,Resistance Bands Set,1,19.0,0.2,15.2,4.35,Credit Card,Europe,Social Ad,2.0
+ORD-2025-10984,2025-06-20,CUST-0366,42.0,MALE,fashion,Slim Fit Denim Jeans,1,65.0,0.0,65.0,25.19,PayPal,Asia-Pacific,Email Campaign,2.0
+ORD-2025-10094,2025-03-20,CUST-0399,,F,beauty,Hydrating Face Serum,2,42.0,0.05,79.8,15.94,PayPal,Asia-Pacific,Direct Web,2.0
+ORD-2025-10850,2025/06/13,CUST-0346,51.0,F,home & kitchen,Stainless Steel Blender,2,$85.00,0.15,144.5,35.51,Bank Transfer,Asia-Pacific,Direct Web,3.0
+ORD-2025-10069,2025/11/24,CUST-0114,59.0,Non-Binary,Electronics,Smartphone Pro,1,999.0,0.05,949.05,265.72,Cash on Delivery,Asia-Pacific,Social Ad,5.0
+ORD-2025-10989,28-05-2025,CUST-0333,58.0,female,books,Python for Data Science,1,45.0,0.15,38.25,9.04,Debit Card,Europe,Social Ad,3.0
+ORD-2025-10285,2025/07/20,CUST-0327,19.0,male,books,Python for Data Science,2,45.0,0.05,85.5,32.41,Bank Transfer,Latin America,Organic Search,5.0
+ORD-2025-10697,2025-03-30,CUST-0430,22.0,Non-Binary,BEAUTY,Moisturizing Cream,-1,$38.00,0.05,36.1,11.41,Debit Card,Europe,Mobile App,2.0
+ORD-2025-10086,2025-08-31,CUST-0429,64.0,M,beauty,Organic Argan Hair Oil,1,34.0,0.1,30.6,11.05,Credit Card,Latin America,Email Campaign,4.0
+ORD-2025-10435,2025-04-01,CUST-0360,68.0,male,electronics,Wireless Headphones,1,120.0,0.25,90.0,23.12,PayPal,Europe,Organic Search,5.0
+ORD-2025-10847,2025/01/31,CUST-0225,65.0,MALE,Home & Kitchen,Espresso Coffee Maker,1,199.0,0.25,149.25,39.19,PayPal,Asia-Pacific,Social Ad,1.0
+ORD-2025-10154,2025-12-27,CUST-0450,56.0,Non-Binary,Home & Kitchen,Espresso Coffee Maker,1,199.0,0.15,169.15,67.45,Debit Card,Middle East,Mobile App,5.0
+ORD-2025-10076,2025-07-22,CUST-0345,70.0,M,Home &amp; Kitchen,Air Purifier HEPA,2,$179.00,0.25,268.5,106.05,Credit Card,Asia-Pacific,Social Ad,2.0
+ORD-2025-11075,2026/01/13,CUST-0178,24.0,female,BEAUTY,Organic Argan Hair Oil,8,34.0,25%,204.0,61.26,Cash on Delivery,Asia-Pacific,Mobile App,4.0
+ORD-2025-10790,2025-05-12,CUST-0403,46.0,Female,BOOKS,Python for Data Science,4,45.0,15%,153.0,49.74,Credit Card,Asia-Pacific,Email Campaign,1.0
+ORD-2025-10581,2025/09/27,CUST-0290,62.0,Non-Binary,books,The Pragmatic Programmer,1,48.0,0.25,36.0,12.23,UPI,Asia-Pacific,Mobile App,4.0
+ORD-2025-10447,23-02-2025,CUST-0433,27.0,Male,FASHION,Classic Leather Belt,8,35.0,0.25,210.0,41.9,UPI,Europe,Direct Web,3.0
+ORD-2025-10704,2025/08/19,CUST-0323,64.0,Female,home & kitchen,Non-stick Cookware Set,1,$129.00,0.15,109.65,35.2,PayPal,Asia-Pacific,Mobile App,2.0
+ORD-2025-10189,2025-11-03,CUST-0250,23.0,Non-Binary,SPORTS,Resistance Bands Set,1,19.0,0.1,17.1,5.0,Bank Transfer,Europe,Social Ad,5.0
+ORD-2025-10272,2025-12-18,CUST-0260,47.0,Other,Sports,Yoga Mat Extra Thick,3,32.0,0.25,72.0,27.6,PayPal,Europe,Mobile App,5.0
+ORD-2025-10237,2025-02-18,CUST-0145,53.0,Non-Binary,beauty,Organic Argan Hair Oil,1,34.0,5%,32.3,9.92,Bank Transfer,Europe,Mobile App,5.0
+ORD-2025-10488,2026/01/20,CUST-0385,62.0,F,electronics,Mechanical Keyboard,1,110.00,0.15,93.5,39.11,Bank Transfer,Asia-Pacific,Organic Search,3.0
+ORD-2025-11193,2025-04-04,CUST-0397,23.0,MALE,Beauty,Moisturizing Cream,1,38.0,0.25,28.5,9.25,Bank Transfer,Asia-Pacific,Mobile App,1.0
+ORD-2025-10560,2025/02/03,CUST-0368,61.0,female,beauty,Hydrating Face Serum,2,42.00,0.15,71.4,20.09,Bank Transfer,Latin America,Email Campaign,4.0
+ORD-2025-10118,2025/04/30,CUST-0221,31.0,M,Home &amp; Kitchen,Air Purifier HEPA,1,179.0,0.25,134.25,38.75,Credit Card,Middle East,Mobile App,2.0
+ORD-2025-10638,2025/04/06,CUST-0340,72.0,M,Sports,Adjustable Dumbbells Set,1,180.0,0.15,153.0,33.79,Bank Transfer,North America,Email Campaign,3.0
+ORD-2025-11110,2025-09-12,CUST-0417,49.0,M,beauty,Hydrating Face Serum,1,$42.00,0.0,42.0,13.26,UPI,North America,Mobile App,5.0
+ORD-2025-10802,2026-01-10,CUST-0133,67.0,Other,sports,Adjustable Dumbbells Set,1,180.0,,135.0,40.89,,Latin America,Social Ad,2.0
+ORD-2025-10751,2025-12-13,CUST-0232,29.0,M,HOME & KITCHEN,Air Purifier HEPA,1,179.0,0.15,152.15,46.59,Credit Card,Europe,Email Campaign,5.0
+ORD-2025-10513,2025-11-28,CUST-0281,260.0,male, Fashion,Waterproof Winter Jacket,4,140.0,15%,476.0,125.8,PayPal,Middle East,Direct Web,1.0
+ORD-2025-10634,2025-04-01,CUST-0242,56.0,Other,ELECTRONICS,Smartphone Pro,1,999.0,10%,899.1,249.83,Cash on Delivery,Latin America,Mobile App,
+ORD-2025-10835,2025/09/17,CUST-0329,42.0,Female,books,Python for Data Science,1,$45.00,0.2,36.0,11.34,Bank Transfer,Europe,Direct Web,5.0
+ORD-2025-11048,2025-07-02,CUST-0344,30.0,F,BEAUTY,Hydrating Face Serum,1,42.0,0.0,42.0,10.6,Bank Transfer,Europe,Mobile App,4.0
+ORD-2025-10910,2025/03/09,CUST-0302,45.0,female,Electronics,Mechanical Keyboard,1,$110.00,0.05,104.5,28.45,PayPal,Asia-Pacific,Organic Search,4.0
+ORD-2025-10127,2025/02/23,CUST-0395,29.0,F,BEAUTY,Daily Mineral Sunscreen,3,28.00,0.0,84.0,21.55,Cash on Delivery,Europe,Direct Web,2.0
+ORD-2025-10791,2025-11-30,CUST-0274,51.0,Non-Binary,Fashion,Cotton Crewneck T-Shirt,1,28.0,0.2,22.4,5.58,UPI,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10830,2025/04/27,CUST-0203,45.0,Non-Binary,BEAUTY,Moisturizing Cream,1,38.0,0.0,38.0,11.26,Credit Card,North America,Mobile App,5.0
+ORD-2025-10117,2025/05/24,CUST-0257,33.0,Non-Binary,electronics,Mechanical Keyboard,3,110.0,0.0,330.0,70.68,Cash on Delivery,Latin America,Social Ad,5.0
+ORD-2025-10474,2025-09-14,CUST-0115,,female, Fashion,Classic Leather Belt,3,35.0,0.05,99.75,41.24,Debit Card,Europe,Organic Search,2.0
+ORD-2025-10741,2025-10-14,CUST-0182,55.0,M,BEAUTY,Hydrating Face Serum,1,42.0,0.1,37.8,8.2,Debit Card,Europe,Social Ad,4.0
+ORD-2025-11043,2025/06/23,CUST-0329,65.0,Non-Binary,ELECTRONICS,USB-C Docking Hub,1,75.0,0.15,63.75,11.48,Credit Card,Latin America,Direct Web,4.0
+ORD-2025-10058,2026/01/26,CUST-0428,47.0,Non-Binary,books,The Pragmatic Programmer,1,48.0,0.2,38.4,9.54,Bank Transfer,Europe,Direct Web,4.0
+ORD-2025-10604,2025/07/26,CUST-0156,55.0,male,Home &amp; Kitchen,Ceramic Dinner Set,1,60.00,0.25,45.0,11.45,PayPal,Europe,Social Ad,4.0
+ORD-2025-10787,2025/06/01,CUST-0287,69.0,Other,Beauty,Organic Argan Hair Oil,2,34.0,0.2,54.4,20.93,PayPal,North America,Email Campaign,5.0
+ORD-2025-10831,2025-07-20,CUST-0442,43.0,F,home & kitchen,Non-stick Cookware Set,1,129.0,5%,122.55,46.3,PayPal,Middle East,Organic Search,5.0
+ORD-2025-10120,27-11-2025,CUST-0201,72.0,female,books,Python for Data Science,1,45.0,0.0,45.0,8.8,Credit Card,North America,Organic Search,1.0
+ORD-2025-10657,2025-10-23,CUST-0211,32.0,F,SPORTS,Trail Running Shoes,1,115.0,0.0,115.0,25.46,Credit Card,Europe,Organic Search,5.0
+ORD-2025-10963,03-07-2025,CUST-0147,36.0,MALE, Fashion,Running Sneakers,1,$89.00,0.2,71.2,13.82,Cash on Delivery,Latin America,Organic Search,3.0
+ORD-2025-10983,2025/12/26,CUST-0336,24.0,male,Beauty,Moisturizing Cream,1,38.0,0.2,30.4,6.96,UPI,Asia-Pacific,Organic Search,4.0
+ORD-2025-10106,2025-05-07,CUST-0169,50.0,M,Books,Machine Learning in Action,1,50.0,5%,47.5,16.66,Cash on Delivery,Middle East,Social Ad,4.0
+ORD-2025-10636,2025-02-10,CUST-0167,29.0,male,Home &amp; Kitchen,Non-stick Cookware Set,1,129.0,15%,109.65,34.07,UPI,North America,Mobile App,1.0
+ORD-2025-10370,2025-09-19,CUST-0378,19.0,MALE,beauty,Hydrating Face Serum,1,$42.00,0.0,42.0,10.55,Debit Card,North America,Organic Search,4.0
+ORD-2025-10269,2025-12-16,CUST-0309,,M,Home & Kitchen,Stainless Steel Blender,1,85.0,0.0,85.0,23.95,Bank Transfer,Asia-Pacific,Social Ad,5.0
+ORD-2025-10656,2025-12-09,CUST-0179,61.0,Non-Binary,Sports,Hydration Water Bottle,1,$24.00,0.0,24.0,8.79,Cash on Delivery,Europe,Direct Web,4.0
+ORD-2025-10820,2025-01-16,CUST-0189,53.0,female,fashion,Running Sneakers,1,89.0,15%,75.65,15.24,Bank Transfer,North America,Organic Search,4.0
+ORD-2025-10823,2025-02-11,CUST-0309,59.0,MALE,sports,Trail Running Shoes,1,115.0,0.2,92.0,26.87,Credit Card,Asia-Pacific,Direct Web,4.0
+ORD-2025-10047,2025-05-28,CUST-0443,55.0,Non-Binary,Electronics ,4K Ultra Monitor,1,450.0,0.15,382.5,135.04,Debit Card,Europe,Organic Search,4.0
+ORD-2025-10350,2025-06-30,CUST-0123,63.0,male,sports,Trail Running Shoes,2,115.0,0.25,172.5,68.76,Debit Card,North America,Direct Web,4.0
+ORD-2025-10774,2025-03-22,CUST-0226,57.0,M,BOOKS,Machine Learning in Action,1,50.0,0.0,50.0,16.97,Cash on Delivery,North America,Email Campaign,4.0
+ORD-2025-10196,2025/07/21,CUST-0444,40.0,male,beauty,Moisturizing Cream,1,38.0,0.0,38.0,9.48,UPI,Latin America,Direct Web,4.0
+ORD-2025-10103,2025-04-10,CUST-0195,51.0,Other,HOME & KITCHEN,Ceramic Dinner Set,1,$60.00,0.1,54.0,16.0,Cash on Delivery,Latin America,Organic Search,4.0
+ORD-2025-10005,2025-08-28,CUST-0124,19.0,male,electronics,Smartphone Pro,1,999.0,20%,799.2,217.05,,Middle East,Social Ad,2.0
+ORD-2025-10620,11-12-2025,CUST-0356,62.0,Male,Sports,Hydration Water Bottle,2,24.0,0.15,40.8,14.17,Debit Card,Asia-Pacific,Mobile App,4.0
+ORD-2025-10572,2025-01-19,CUST-0233,67.0,MALE,Books,Designing Data Systems,2,58.0,0.2,92.8,34.75,Cash on Delivery,North America,Mobile App,2.0
+ORD-2025-10053,2025/01/20,CUST-0423,72.0,Female,Home &amp; Kitchen,Ceramic Dinner Set,4,$60.00,20%,192.0,55.84,Cash on Delivery,North America,Direct Web,4.0
+ORD-2025-10264,2025-02-08,CUST-0441,37.0,Female,home & kitchen,Ceramic Dinner Set,1,60.0,0.05,57.0,21.85,PayPal,North America,Email Campaign,4.0
+ORD-2025-11126,01-04-2025,CUST-0438,28.0,Other,sports,Hydration Water Bottle,2,24.0,0.2,38.4,10.42,Credit Card,Europe,Email Campaign,2.0
+ORD-2025-10444,2025-10-05,CUST-0238,66.0,F,Electronics,Wireless Headphones,1,120.0,0.25,90.0,16.52,UPI,Europe,Social Ad,5.0
+ORD-2025-11143,2025/10/26,CUST-0219,59.0,F,home & kitchen,Espresso Coffee Maker,2,199.0,0.1,358.2,132.99,Debit Card,Asia-Pacific,Organic Search,2.0
+ORD-2025-10783,2025-03-01,CUST-0316,57.0,F,sports,Hydration Water Bottle,-1,24.0,15%,20.4,7.48,Debit Card,Latin America,Social Ad,4.0
+ORD-2025-10838,2025-03-06,CUST-0205,65.0,Non-Binary,home & kitchen,Ceramic Dinner Set,1,60.0,0.15,51.0,13.56,UPI,Latin America,Direct Web,4.0
+ORD-2025-10904,2025-08-11,CUST-0119,51.0,M,beauty,Organic Argan Hair Oil,2,34.0,0.15,57.8,19.77,Bank Transfer,Latin America,Organic Search,3.0
+ORD-2025-10692,2025-05-31,CUST-0351,29.0,Other,BEAUTY,Hydrating Face Serum,1,42.0,0.15,35.7,8.51,Credit Card,Europe,Mobile App,4.0
+ORD-2025-10305,2025-07-09,CUST-0280,33.0,Male,BOOKS,Machine Learning in Action,2,50.0,0.25,75.0,15.75,Cash on Delivery,Asia-Pacific,Social Ad,4.0
+ORD-2025-10342,2025-10-15,CUST-0394,33.0,MALE,Sports,Hydration Water Bottle,1,24.0,0.25,18.0,6.06,Credit Card,Asia-Pacific,Social Ad,2.0
+ORD-2025-10925,2025-11-18,CUST-0152,68.0,Non-Binary,fashion,Waterproof Winter Jacket,1,140.0,0.2,112.0,23.22,Credit Card,Middle East,Direct Web,5.0
+ORD-2025-10314,2025/12/13,CUST-0189,60.0,male,home & kitchen,Non-stick Cookware Set,5,129.0,0.1,580.5,107.41,Debit Card,Asia-Pacific,Social Ad,5.0
+ORD-2025-10150,2025/08/01,CUST-0200,59.0,male,Fashion,Classic Leather Belt,1,35.0,,33.25,6.84,Bank Transfer,Latin America,Email Campaign,3.0
+ORD-2025-10125,2025/05/31,CUST-0387,65.0,Male,BEAUTY,Organic Argan Hair Oil,1,34.0,0.05,32.3,11.5,Bank Transfer,Middle East,Email Campaign,1.0
+ORD-2025-10585,2025/03/12,CUST-0187,57.0,Female,books,Python for Data Science,2,45.0,20%,72.0,23.55,Cash on Delivery,Europe,Email Campaign,2.0
+ORD-2025-10575,2025-05-28,CUST-0156,62.0,F,Beauty,Daily Mineral Sunscreen,3,28.0,0.0,84.0,17.86,UPI,Middle East,Organic Search,5.0
+ORD-2025-10698,2025-07-16,CUST-0123,65.0,MALE,Electronics ,Smartphone Pro,2,999.00,0.0,1998.0,450.44,PayPal,Middle East,Social Ad,4.0
+ORD-2025-10665,2025-09-12,CUST-0294,33.0,Other,Electronics,Smart Watch,1,250.0,10%,225.0,78.01,Debit Card,North America,Social Ad,4.0
+ORD-2025-10051,2025/07/05,CUST-0248,25.0,MALE,Electronics ,Wireless Headphones,5,120.0,0.2,480.0,165.84,UPI,Latin America,Organic Search,2.0
+ORD-2025-10918,2025-06-24,CUST-0146,54.0,Male,BOOKS,The Pragmatic Programmer,4,$48.00,0.05,182.4,68.87,Debit Card,Latin America,Mobile App,3.0
+ORD-2025-10727,2025-08-02,CUST-0160,48.0,Male,books,Python for Data Science,1,45.0,0.2,36.0,14.85,Debit Card,Latin America,Organic Search,3.0
+ORD-2025-10800,2025-01-12,CUST-0446,21.0,F,HOME & KITCHEN,Espresso Coffee Maker,4,199.0,0.2,636.8,146.93,Bank Transfer,Latin America,Social Ad,1.0
+ORD-2025-10834,2026-01-25,CUST-0225,35.0,M,FASHION,Slim Fit Denim Jeans,1,65.00,0.0,65.0,24.49,UPI,Latin America,Email Campaign,4.0
+ORD-2025-10354,2025-09-15,CUST-0427,52.0,MALE,home & kitchen,Ceramic Dinner Set,1,60.0,0.15,51.0,18.95,Cash on Delivery,Asia-Pacific,Direct Web,5.0
+ORD-2025-11186,2026/01/25,CUST-0270,28.0,F,Beauty,Moisturizing Cream,4,38.0,0.15,129.2,31.14,Cash on Delivery,Middle East,Social Ad,3.0
+ORD-2025-10143,2025-02-31,CUST-0418,57.0,MALE,SPORTS,Adjustable Dumbbells Set,1,180.0,0.2,144.0,29.99,UPI,Asia-Pacific,Mobile App,5.0
+ORD-2025-10471,2025/03/05,CUST-0245,32.0,MALE,SPORTS,Resistance Bands Set,1,19.0,20%,15.2,4.95,UPI,North America,Social Ad,3.0
+ORD-2025-10988,2025-04-21,CUST-0174,41.0,Other,Electronics,Smart Watch,1,250.0,0.05,237.5,59.3,Bank Transfer,Latin America,Direct Web,4.0
+ORD-2025-10654,2025-05-28,CUST-0311,260.0,MALE,Fashion,Slim Fit Denim Jeans,2,65.0,0.25,97.5,39.06,Cash on Delivery,Europe,Email Campaign,2.0
+ORD-2025-10400,28-01-2026,CUST-0223,54.0,MALE,sports,Resistance Bands Set,2,19.0,0.25,28.5,5.76,,Europe,Direct Web,2.0
+ORD-2025-10706,03-01-2026,CUST-0243,45.0,male,Electronics,Wireless Headphones,8,120.0,20%,768.0,265.21,UPI,Latin America,Social Ad,1.0
+ORD-2025-10977,2025-04-28,CUST-0337,24.0,Female,FASHION,Cotton Crewneck T-Shirt,2,28.0,25%,42.0,7.8,UPI,Latin America,Mobile App,4.0
+ORD-2025-10321,2025-10-19,CUST-0300,,male,Books,Atomic Habits,1,$22.00,15%,18.7,3.85,Credit Card,Europe,Email Campaign,3.0
+ORD-2025-10020,2025-06-21,CUST-0226,27.0,M,beauty,Moisturizing Cream,1,38.0,0.0,38.0,8.98,Bank Transfer,Europe,Mobile App,4.0
+ORD-2025-10685,2025-02-01,CUST-0295,67.0,Non-Binary,Beauty,Organic Argan Hair Oil,83,$34.00,15%,2822.0,987.7,Debit Card,Latin America,Organic Search,5.0
+ORD-2025-10036,2025/11/29,CUST-0173,40.0,Non-Binary,BOOKS,Designing Data Systems,3,$58.00,0.1,156.6,54.22,PayPal,Latin America,Organic Search,1.0
+ORD-2025-10825,2025-01-02,CUST-0151,38.0,MALE,BEAUTY,Moisturizing Cream,1,38.0,0.0,38.0,11.07,Cash on Delivery,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10506,2025-05-16,CUST-0256,,Other,Electronics,Smartphone Pro,1,999.0,25%,749.25,203.68,Debit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10828,2025-07-18,CUST-0338,41.0,Male,BEAUTY,Moisturizing Cream,1,$38.00,25%,28.5,9.44,PayPal,Middle East,Direct Web,5.0
+ORD-2025-11104,24-06-2025,CUST-0295,56.0,Non-Binary,Home &amp; Kitchen,Ceramic Dinner Set,4,60.0,0.1,216.0,79.31,PayPal,North America,Mobile App,5.0
+ORD-2025-10408,2025-01-08,CUST-0176,71.0,male,sports,Trail Running Shoes,1,115.0,0.15,97.75,36.36,,North America,Social Ad,1.0
+ORD-2025-10818,2025-07-03,CUST-0371,,M,Home & Kitchen,Stainless Steel Blender,1,85.0,0.05,80.75,29.84,PayPal,Europe,Organic Search,1.0
+ORD-2025-10867,2025-10-07,CUST-0171,47.0,Male,Electronics ,Wireless Headphones,1,120.0,0.15,102.0,37.08,Bank Transfer,Latin America,Mobile App,3.0
+ORD-2025-10538,2025-11-07,CUST-0238,29.0,Other,home & kitchen,Espresso Coffee Maker,1,199.0,0.2,159.2,35.91,PayPal,North America,Direct Web,2.0
+ORD-2025-10759,2025/01/24,CUST-0384,37.0,Other,HOME & KITCHEN,Non-stick Cookware Set,3,129.0,0.25,290.25,107.44,UPI,North America,Direct Web,2.0
+ORD-2025-11102,2025/08/03,CUST-0327,61.0,Male,Electronics,Wireless Headphones,5,120.0,10%,540.0,168.99,UPI,Latin America,Mobile App,5.0
+ORD-2025-10953,2025/02/10,CUST-0361,59.0,Other,HOME & KITCHEN,Stainless Steel Blender,1,85.0,20%,68.0,21.28,UPI,Asia-Pacific,Direct Web,4.0
+ORD-2025-10039,2025/11/22,CUST-0125,35.0,M,SPORTS,Resistance Bands Set,2,19.0,0.05,36.1,9.55,Cash on Delivery,North America,Direct Web,5.0
+ORD-2025-10176,2025-01-22,CUST-0154,39.0,Other,Electronics,Smartphone Pro,1,999.0,0.0,999.0,309.64,PayPal,Middle East,Organic Search,3.0
+ORD-2025-10246,2025-10-08,CUST-0271,27.0,Female,BOOKS,Machine Learning in Action,4,50.0,0.15,170.0,59.03,PayPal,Europe,Mobile App,5.0
+ORD-2025-10811,2025-05-18,CUST-0363,51.0,MALE,beauty,Daily Mineral Sunscreen,8,28.0,0.0,224.0,67.21,Cash on Delivery,Latin America,Email Campaign,2.0
+ORD-2025-11118,2025-12-04,CUST-0430,37.0,M,Home &amp; Kitchen,Non-stick Cookware Set,3,129.0,0.25,290.25,74.4,Credit Card,Europe,Organic Search,5.0
+ORD-2025-11179,2025-01-28,CUST-0438,64.0,F,SPORTS,Yoga Mat Extra Thick,2,32.0,0.05,60.8,19.36,UPI,Asia-Pacific,Email Campaign,
+ORD-2025-10785,2025-02-04,CUST-0405,34.0,M,Electronics,Smartphone Pro,1,999.0,0.05,949.05,382.78,Bank Transfer,Latin America,Mobile App,4.0
+ORD-2025-10080,2025-01-06,CUST-0227,34.0,Male,ELECTRONICS,USB-C Docking Hub,1,75.0,0.1,67.5,23.86,Bank Transfer,North America,Social Ad,3.0
+ORD-2025-10490,22-04-2025,CUST-0135,47.0,male,Home &amp; Kitchen,Non-stick Cookware Set,3,129.0,0.05,367.65,90.1,Credit Card,Latin America,Organic Search,4.0
+ORD-2025-10155,2025/11/02,CUST-0182,59.0,Female,sports,Yoga Mat Extra Thick,8,32.0,5%,243.2,97.98,UPI,Latin America,Email Campaign,5.0
+ORD-2025-10639,2025/09/21,CUST-0410,62.0,female,Books,Atomic Habits,1,22.0,20%,17.6,3.65,Credit Card,Latin America,Social Ad,4.0
+ORD-2025-10663,2025/04/03,CUST-0158,58.0,Male,SPORTS,Yoga Mat Extra Thick,2,$32.00,0.15,54.4,11.48,Debit Card,Latin America,Social Ad,5.0
+ORD-2025-10854,2025-07-23,CUST-0264,68.0,M,beauty,Moisturizing Cream,3,$38.00,5%,108.3,32.7,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-10288,2025/08/09,CUST-0109,33.0,male,Home &amp; Kitchen,Air Purifier HEPA,1,179.0,20%,143.2,27.96,Debit Card,Middle East,Organic Search,5.0
+ORD-2025-10626,2025-06-24,CUST-0450,51.0,Non-Binary,Books,Machine Learning in Action,1,50.0,0.05,47.5,11.45,Bank Transfer,Europe,Email Campaign,2.0
+ORD-2025-11160,16-05-2025,CUST-0100,62.0,Non-Binary,Home &amp; Kitchen,Air Purifier HEPA,96,179.00,0.0,17184.0,6014.4,PayPal,Asia-Pacific,Social Ad,1.0
+ORD-2025-10686,2025-07-12,CUST-0404,36.0,Non-Binary,BEAUTY,Organic Argan Hair Oil,2,34.0,0.2,54.4,10.41,Bank Transfer,Middle East,Organic Search,5.0
+ORD-2025-11049,2025-07-01,CUST-0353,48.0,Female,Home &amp; Kitchen,Air Purifier HEPA,3,179.0,0.2,429.6,91.59,Debit Card,North America,Organic Search,4.0
+ORD-2025-10931,2025/05/23,CUST-0293,21.0,M,books,Atomic Habits,1,22.00,0.1,19.8,7.91,Debit Card,Europe,Mobile App,5.0
+ORD-2025-10570,2026-01-20,CUST-0218,36.0,MALE,Electronics,USB-C Docking Hub,1,75.0,0.25,56.25,21.61,Bank Transfer,Latin America,Email Campaign,5.0
+ORD-2025-11177,2025/11/29,CUST-0334,34.0,MALE,BOOKS,Atomic Habits,-2,22.0,15%,37.4,7.4,Cash on Delivery,Middle East,Direct Web,3.0
+ORD-2025-10735,2025-02-27,CUST-0190,29.0,Male,BOOKS,Atomic Habits,1,22.0,0.25,16.5,4.94,Bank Transfer,Middle East,Social Ad,3.0
+ORD-2025-10793,2025/09/25,CUST-0268,30.0,MALE,ELECTRONICS,Smart Watch,1,250.0,0.05,237.5,65.05,Debit Card,North America,Email Campaign,5.0
+ORD-2025-10018,2025-12-11,CUST-0437,28.0,Male,ELECTRONICS,Mechanical Keyboard,1,110.0,0.0,110.0,39.63,Debit Card,North America,Organic Search,2.0
+ORD-2025-10128,02-06-2025,CUST-0269,,Non-Binary,fashion,Classic Leather Belt,3,35.0,0.25,78.75,26.66,Debit Card,Latin America,Direct Web,5.0
+ORD-2025-10323,2025-09-09,CUST-0103,66.0,male, Fashion,Cotton Crewneck T-Shirt,2,28.0,0.05,53.2,21.2,Cash on Delivery,Asia-Pacific,Organic Search,5.0
+ORD-2025-10256,2025/02/16,CUST-0441,66.0,Female,Electronics,Wireless Headphones,2,120.0,5%,228.0,60.28,PayPal,Middle East,Social Ad,3.0
+ORD-2025-11006,2025-06-03,CUST-0248,46.0,female,fashion,Classic Leather Belt,2,35.0,0.05,66.5,22.33,Credit Card,Middle East,Social Ad,1.0
+ORD-2025-10928,2025-08-27,CUST-0290,69.0,F,ELECTRONICS,Smartphone Pro,1,999.0,0.2,799.2,218.48,Cash on Delivery,Latin America,Social Ad,4.0
+ORD-2025-10595,2025-10-20,CUST-0353,42.0,female,sports,Resistance Bands Set,3,19.0,0.0,57.0,12.83,Cash on Delivery,Latin America,Direct Web,5.0
+ORD-2025-10191,28-08-2025,CUST-0287,54.0,F,Fashion,Cotton Crewneck T-Shirt,1,28.0,0.15,23.8,9.04,Cash on Delivery,Asia-Pacific,Direct Web,5.0
+ORD-2025-10116,2025-11-15,CUST-0259,50.0,MALE,Home & Kitchen,Ceramic Dinner Set,3,60.0,0.1,162.0,40.98,Debit Card,Middle East,Mobile App,1.0
+ORD-2025-10522,2025/11/26,CUST-0391,43.0,M,electronics,4K Ultra Monitor,1,450.0,0.05,427.5,97.54,UPI,Asia-Pacific,Direct Web,4.0
+ORD-2025-10949,2025-02-21,CUST-0239,53.0,Female, Fashion,Classic Leather Belt,3,35.0,0.05,99.75,24.51,Cash on Delivery,North America,Direct Web,2.0
+ORD-2025-10607,2025/11/10,CUST-0400,70.0,Female,Books,Machine Learning in Action,1,50.0,5%,47.5,19.08,UPI,Middle East,Mobile App,1.0
+ORD-2025-10181,16-01-2026,CUST-0327,29.0,F,HOME & KITCHEN,Stainless Steel Blender,1,85.0,0.05,80.75,27.36,Credit Card,North America,Direct Web,5.0
+ORD-2025-10302,2026-02-05,CUST-0226,29.0,MALE,SPORTS,Adjustable Dumbbells Set,1,180.0,0.0,180.0,54.02,Bank Transfer,Middle East,Email Campaign,5.0
+ORD-2025-10497,2025-09-21,CUST-0307,30.0,Female,Books,Atomic Habits,2,22.0,0.0,44.0,14.84,Bank Transfer,Asia-Pacific,Email Campaign,5.0
+ORD-2025-10349,2025/03/04,CUST-0206,55.0,MALE,Beauty,Daily Mineral Sunscreen,118,28.0,0.0,3304.0,1156.4,Credit Card,Europe,Email Campaign,5.0
+ORD-2025-11068,2025-10-12,CUST-0128,52.0,F,sports,Adjustable Dumbbells Set,1,$180.00,0.25,135.0,24.55,Cash on Delivery,Middle East,Organic Search,5.0
+ORD-2025-10037,2025-03-16,CUST-0151,62.0,M,Books,Machine Learning in Action,1,50.00,0.0,50.0,13.5,Debit Card,Europe,Direct Web,4.0
+ORD-2025-10745,2025-11-14,CUST-0149,60.0,Other,Fashion,Slim Fit Denim Jeans,1,65.0,20%,52.0,18.3,Credit Card,Latin America,Email Campaign,5.0
+ORD-2025-11115,28-01-2025,CUST-0170,36.0,Male,FASHION,Waterproof Winter Jacket,2,140.0,0.05,266.0,86.16,Cash on Delivery,North America,Social Ad,3.0
+ORD-2025-11020,2025-07-30,CUST-0200,34.0,Non-Binary,BEAUTY,Hydrating Face Serum,1,42.0,20%,33.6,12.34,Cash on Delivery,Middle East,Direct Web,5.0
+ORD-2025-10518,2025-04-06,CUST-0322,23.0,MALE,BEAUTY,Daily Mineral Sunscreen,3,28.0,0.0,84.0,17.11,Debit Card,Latin America,Email Campaign,1.0
+ORD-2025-10373,2025-04-28,CUST-0425,45.0,Non-Binary,home & kitchen,Non-stick Cookware Set,1,129.0,,103.2,31.76,Cash on Delivery,Middle East,Mobile App,
+ORD-2025-10046,2025-08-01,CUST-0158,39.0,Female,BEAUTY,Daily Mineral Sunscreen,2,28.0,0.15,47.6,13.75,Debit Card,Asia-Pacific,Organic Search,2.0
+ORD-2025-10477,2025/03/07,CUST-0181,37.0,F,SPORTS,Hydration Water Bottle,1,24.0,10%,21.6,8.06,Cash on Delivery,Asia-Pacific,Mobile App,
+ORD-2025-10158,2025-05-09,CUST-0431,33.0,Female,electronics,Wireless Headphones,2,120.0,,240.0,53.45,Bank Transfer,Latin America,Organic Search,4.0
+ORD-2025-11080,2025-12-07,CUST-0424,28.0,Non-Binary,books,Python for Data Science,4,45.0,0.25,135.0,31.23,PayPal,Asia-Pacific,Social Ad,1.0
+ORD-2025-10172,2025/11/02,CUST-0140,68.0,M,Sports,Resistance Bands Set,1,19.0,0.25,14.25,5.0,Bank Transfer,Latin America,Direct Web,4.0
+ORD-2025-10017,2025-03-31,CUST-0309,54.0,Male,HOME & KITCHEN,Air Purifier HEPA,1,179.0,0.25,134.25,45.99,PayPal,Asia-Pacific,Mobile App,4.0
+ORD-2025-10512,2026-01-24,CUST-0136,20.0,Other,Sports,Trail Running Shoes,1,115.0,5%,109.25,35.44,PayPal,North America,Direct Web,2.0
+ORD-2025-10049,2025-08-15,CUST-0266,47.0,F,SPORTS,Yoga Mat Extra Thick,1,32.0,20%,25.6,5.11,Debit Card,Asia-Pacific,Email Campaign,2.0
+ORD-2025-10192,2025-02-24,CUST-0198,62.0,Other,SPORTS,Adjustable Dumbbells Set,3,180.0,0.2,432.0,120.81,Credit Card,Latin America,Mobile App,3.0
+ORD-2025-10547,2025/08/20,CUST-0298,57.0,Non-Binary,fashion,Running Sneakers,1,89.0,0.1,80.1,26.92,Debit Card,Latin America,Mobile App,2.0
+ORD-2025-10516,2025-10-22,CUST-0345,67.0,Non-Binary,BEAUTY,Hydrating Face Serum,1,42.00,0.25,31.5,9.66,PayPal,Europe,Social Ad,3.0
+ORD-2025-10659,2025-01-29,CUST-0328,57.0,Other,SPORTS,Resistance Bands Set,2,$19.00,20%,30.4,5.98,Bank Transfer,Middle East,Direct Web,4.0
+ORD-2025-11001,2026-01-03,CUST-0141,57.0,M,Beauty,Organic Argan Hair Oil,1,34.00,0.25,25.5,4.86,Bank Transfer,Middle East,Email Campaign,5.0
+ORD-2025-10829,16-08-2025,CUST-0214,27.0,Other,home & kitchen,Espresso Coffee Maker,2,$199.00,0.05,378.1,129.4,Credit Card,Middle East,Mobile App,5.0
+ORD-2025-11036,2025-08-07,CUST-0288,45.0,Female,ELECTRONICS,USB-C Docking Hub,2,75.0,0.0,150.0,53.49,UPI,North America,Email Campaign,5.0
+ORD-2025-10481,2026-01-04,CUST-0377,31.0,Other,Sports,Trail Running Shoes,2,115.0,0.2,184.0,73.08,PayPal,North America,Organic Search,5.0
+ORD-2025-10960,2025-08-29,CUST-0139,37.0,M,sports,Adjustable Dumbbells Set,2,180.0,0.0,360.0,87.49,Credit Card,Middle East,Mobile App,2.0
+ORD-2025-11162,2026-01-01,CUST-0380,30.0,female, Fashion,Classic Leather Belt,1,35.0,0.1,31.5,12.89,UPI,Europe,Social Ad,1.0
+ORD-2025-10284,2025-12-23,CUST-0445,32.0,Other,books,Python for Data Science,1,$45.00,0.0,45.0,16.91,Cash on Delivery,Europe,Mobile App,4.0
+ORD-2025-11062,2025-09-13,CUST-0163,,F,BOOKS,Designing Data Systems,8,58.0,5%,440.8,88.2,UPI,Middle East,Organic Search,3.0
+ORD-2025-10798,2026-01-28,CUST-0360,40.0,MALE, Fashion,Classic Leather Belt,2,35.00,0.05,66.5,18.7,Debit Card,Asia-Pacific,Email Campaign,2.0
+ORD-2025-11002,20-10-2025,CUST-0176,61.0,female,Home & Kitchen,Espresso Coffee Maker,1,199.0,25%,149.25,36.72,Debit Card,Europe,Mobile App,4.0
+ORD-2025-10226,2025-12-25,CUST-0157,52.0,Male,Sports,Trail Running Shoes,1,115.0,0.1,103.5,25.12,Credit Card,Asia-Pacific,Mobile App,3.0
+ORD-2025-10027,2025-09-05,CUST-0228,67.0,Non-Binary,Fashion,Slim Fit Denim Jeans,1,65.0,25%,48.75,11.31,PayPal,Middle East,Direct Web,4.0
+ORD-2025-10283,11-08-2025,CUST-0419,26.0,Male,Home &amp; Kitchen,Non-stick Cookware Set,1,129.00,0.2,103.2,35.25,Cash on Delivery,Europe,Organic Search,5.0
+ORD-2025-11183,11-01-2025,CUST-0142,63.0,male,Books,Python for Data Science,2,45.00,0.2,72.0,17.48,Credit Card,Latin America,Email Campaign,
+ORD-2025-10438,2025-05-22,CUST-0442,62.0,male,ELECTRONICS,Wireless Headphones,97,120.0,0.0,11640.0,4074.0,Credit Card,Asia-Pacific,Organic Search,2.0
+ORD-2025-11128,2025-12-09,CUST-0135,44.0,MALE,sports,Resistance Bands Set,1,19.00,0.1,17.1,3.26,Debit Card,Asia-Pacific,Direct Web,1.0
+ORD-2025-10365,2025/01/02,CUST-0138,32.0,Male, Fashion,Running Sneakers,4,89.0,0.15,302.6,69.5,Bank Transfer,Middle East,Email Campaign,5.0
+ORD-2025-10230,2025-05-22,CUST-0427,40.0,Male,books,Atomic Habits,2,22.0,0.1,39.6,14.55,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-10038,2025-08-06,CUST-0247,38.0,MALE,BEAUTY,Daily Mineral Sunscreen,1,$28.00,0.1,25.2,6.35,Bank Transfer,Latin America,Direct Web,4.0
+ORD-2025-10670,2025-10-17,CUST-0371,52.0,female,HOME & KITCHEN,Air Purifier HEPA,1,179.0,0.0,179.0,33.28,Bank Transfer,Latin America,Organic Search,5.0
+ORD-2025-10750,2026-01-21,CUST-0391,37.0,MALE,HOME & KITCHEN,Air Purifier HEPA,2,179.0,15%,304.3,125.79,Cash on Delivery,Asia-Pacific,Social Ad,2.0
+ORD-2025-10841,2025/05/31,CUST-0289,0.0,female,beauty,Moisturizing Cream,1,38.0,0.0,38.0,7.36,PayPal,North America,Social Ad,4.0
+ORD-2025-10375,2025-06-03,CUST-0139,47.0,Male,Electronics ,Smart Watch,-1,250.0,0.05,237.5,82.57,Credit Card,Asia-Pacific,Mobile App,1.0
+ORD-2025-10470,15-10-2025,CUST-0187,66.0,Non-Binary,beauty,Organic Argan Hair Oil,5,34.0,0.2,136.0,45.09,PayPal,Asia-Pacific,Social Ad,5.0
+ORD-2025-10883,2025-11-13,CUST-0257,19.0,Male,books,Python for Data Science,1,45.0,0.0,45.0,13.31,Bank Transfer,Latin America,Organic Search,4.0
+ORD-2025-11135,2025/07/29,CUST-0294,24.0,Male,BEAUTY,Hydrating Face Serum,2,42.0,0.2,67.2,22.89,Bank Transfer,Asia-Pacific,Direct Web,2.0
+ORD-2025-11068,2025-10-12,CUST-0128,52.0,F,sports,Adjustable Dumbbells Set,1,$180.00,0.25,135.0,24.55,Cash on Delivery,Middle East,Organic Search,5.0
+ORD-2025-10688,2025-04-03,CUST-0217,46.0,Other,Electronics,Smartphone Pro,1,999.0,5%,949.05,205.49,PayPal,Latin America,Organic Search,3.0
+ORD-2025-10033,2025-05-03,CUST-0381,19.0,Non-Binary,FASHION,Classic Leather Belt,1,35.0,0.0,35.0,11.41,Credit Card,Latin America,Mobile App,2.0
+ORD-2025-10640,17-03-2025,CUST-0160,67.0,Male,books,Python for Data Science,1,45.0,0.05,42.75,13.01,UPI,Latin America,Mobile App,2.0
+ORD-2025-11071,2025-09-10,CUST-0180,36.0,F,books,Machine Learning in Action,1,50.0,25%,37.5,12.3,PayPal,Asia-Pacific,Direct Web,5.0
+ORD-2025-10195,2026-01-30,CUST-0148,46.0,F,SPORTS,Hydration Water Bottle,1,$24.00,0.2,19.2,7.05,Debit Card,North America,Email Campaign,1.0
+ORD-2025-11139,2026-01-24,CUST-0422,23.0,Non-Binary,books,Python for Data Science,1,$45.00,15%,38.25,8.43,PayPal,North America,Organic Search,
+ORD-2025-11147,2025-02-26,CUST-0432,24.0,female,ELECTRONICS,Wireless Headphones,2,120.0,0.0,240.0,81.61,Credit Card,Latin America,Organic Search,2.0
+ORD-2025-11016,2025-09-15,CUST-0209,28.0,M,Fashion,Classic Leather Belt,4,$35.00,20%,112.0,21.6,UPI,North America,Email Campaign,4.0
+ORD-2025-10504,21-10-2025,CUST-0222,,F,HOME & KITCHEN,Stainless Steel Blender,3,85.00,0.25,191.25,73.54,Debit Card,North America,Email Campaign,3.0
+ORD-2025-10916,2025-12-18,CUST-0285,19.0,Non-Binary,sports,Yoga Mat Extra Thick,1,32.00,0.15,27.2,11.38,Cash on Delivery,Middle East,Mobile App,5.0
+ORD-2025-11033,2025-06-22,CUST-0211,60.0,F,electronics,Wireless Headphones,1,120.0,0.2,96.0,32.52,PayPal,Asia-Pacific,Email Campaign,5.0
+ORD-2025-11186,2026/01/25,CUST-0270,28.0,F,Beauty,Moisturizing Cream,4,38.0,0.15,129.2,31.14,Cash on Delivery,Middle East,Social Ad,3.0
+ORD-2025-11121,2025-01-28,CUST-0167,36.0,Male,Home & Kitchen,Espresso Coffee Maker,3,199.00,0.1,537.3,207.51,Debit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10801,17-05-2025,CUST-0279,46.0,Non-Binary,electronics,4K Ultra Monitor,2,450.0,0.05,855.0,179.2,Credit Card,Middle East,Direct Web,4.0
+ORD-2025-10580,2025/04/18,CUST-0314,23.0,M,Sports,Resistance Bands Set,1,19.0,0.15,16.15,3.9,PayPal,North America,Organic Search,2.0
+ORD-2025-10161,2026-01-07,CUST-0381,41.0,M,BOOKS,The Pragmatic Programmer,1,$48.00,25%,36.0,7.33,Credit Card,Europe,Social Ad,2.0
+ORD-2025-11170,2025-02-06,CUST-0260,71.0,MALE,BOOKS,Designing Data Systems,1,58.0,0.15,49.3,18.31,Cash on Delivery,Asia-Pacific,Direct Web,5.0
+ORD-2025-10681,2025-05-08,CUST-0132,57.0,M,ELECTRONICS,Wireless Headphones,3,120.0,0.2,288.0,120.56,Cash on Delivery,Europe,Organic Search,
+ORD-2025-10957,2025-01-04,CUST-0377,51.0,male,Sports,Hydration Water Bottle,1,24.0,0.0,24.0,7.41,PayPal,North America,Mobile App,3.0
+ORD-2025-11164,2025-06-30,CUST-0288,47.0,Other,beauty,Organic Argan Hair Oil,2,34.0,5%,64.6,23.05,UPI,Middle East,Direct Web,2.0
+ORD-2025-10163,2025-04-19,CUST-0420,53.0,Non-Binary,Electronics,Wireless Headphones,2,120.0,0.2,192.0,70.0,Cash on Delivery,Latin America,Mobile App,5.0
+ORD-2025-10822,2025-08-23,CUST-0142,47.0,Male,books,The Pragmatic Programmer,1,48.0,0.0,48.0,10.09,Bank Transfer,Middle East,Organic Search,4.0
+ORD-2025-10706,03-01-2026,CUST-0243,45.0,male,Electronics,Wireless Headphones,8,120.0,20%,768.0,265.21,UPI,Latin America,Social Ad,1.0
+ORD-2025-11050,2025/04/17,CUST-0405,56.0,Male,books,Designing Data Systems,1,58.00,0.15,49.3,16.59,Cash on Delivery,North America,Direct Web,5.0
+ORD-2025-10878,2026-01-13,CUST-0308,54.0,MALE,fashion,Waterproof Winter Jacket,2,140.0,0.2,224.0,48.62,PayPal,Europe,Email Campaign,5.0
+ORD-2025-10896,2025/11/24,CUST-0309,260.0,F,Electronics ,Smart Watch,1,250.0,15%,212.5,61.14,Debit Card,North America,Mobile App,
+ORD-2025-10914,2026-01-30,CUST-0285,38.0,Non-Binary,BOOKS,Machine Learning in Action,1,50.0,0.0,50.0,13.25,UPI,North America,Social Ad,5.0
+ORD-2025-10943,2025/07/28,CUST-0238,59.0,Non-Binary,books,Machine Learning in Action,2,50.0,0.2,80.0,27.64,Cash on Delivery,Asia-Pacific,Mobile App,3.0
+ORD-2025-10153,2025-06-01,CUST-0128,41.0,Other,FASHION,Slim Fit Denim Jeans,1,65.0,0.05,61.75,21.35,UPI,North America,Email Campaign,4.0
+ORD-2025-11176,2025-06-22,CUST-0172,48.0,Male,BOOKS,Python for Data Science,1,45.0,5%,42.75,12.25,Cash on Delivery,Latin America,Organic Search,1.0
+ORD-2025-11047,2025-06-05,CUST-0343,57.0,Female,electronics,USB-C Docking Hub,1,75.0,0.05,71.25,16.51,UPI,Latin America,Email Campaign,4.0
+ORD-2025-10510,2025/08/12,CUST-0430,29.0,Male,Sports,Resistance Bands Set,2,19.0,0.15,32.3,9.67,Bank Transfer,Middle East,Email Campaign,1.0
+ORD-2025-10112,2025-05-27,CUST-0134,45.0,F,ELECTRONICS,Smart Watch,1,$250.00,0.0,250.0,68.88,Credit Card,Latin America,Email Campaign,3.0
+ORD-2025-10227,2026-01-18,CUST-0127,33.0,F,beauty,Hydrating Face Serum,5,$42.00,0.15,178.5,45.04,Bank Transfer,Latin America,Social Ad,3.0
+ORD-2025-11037,2025-02-08,CUST-0168,23.0,Male,Home &amp; Kitchen,Espresso Coffee Maker,1,199.0,0.2,159.2,35.5,PayPal,Europe,Organic Search,5.0
+ORD-2025-10104,2025-07-07,CUST-0334,67.0,Other,SPORTS,Resistance Bands Set,1,19.0,0.0,19.0,5.9,Debit Card,Middle East,Organic Search,2.0
+ORD-2025-10587,2025/06/26,CUST-0309,21.0,Female,ELECTRONICS,Smartphone Pro,1,999.0,0.0,999.0,273.52,Debit Card,Latin America,Organic Search,5.0
+ORD-2025-11094,2025-11-05,CUST-0112,42.0,Non-Binary,SPORTS,Trail Running Shoes,1,115.0,20%,92.0,35.66,UPI,Europe,Social Ad,4.0
+ORD-2025-10054,2025-01-21,CUST-0177,47.0,Non-Binary,Electronics ,Wireless Headphones,3,120.0,25%,270.0,90.47,UPI,Middle East,Mobile App,5.0
+ORD-2025-10152,2025-04-02,CUST-0211,39.0,male,fashion,Running Sneakers,1,89.0,25%,66.75,23.4,UPI,Asia-Pacific,Organic Search,4.0
+ORD-2025-10404,2025-12-25,CUST-0187,63.0,MALE,FASHION,Waterproof Winter Jacket,3,140.0,0.0,420.0,126.33,PayPal,Europe,Direct Web,
+ORD-2025-10208,2025-04-22,CUST-0229,45.0,Other,Electronics ,USB-C Docking Hub,2,75.0,0.0,150.0,44.76,UPI,North America,Email Campaign,1.0
+ORD-2025-11168,2026-02-05,CUST-0391,38.0,Female,Electronics,USB-C Docking Hub,1,75.0,0.2,60.0,19.61,Bank Transfer,Asia-Pacific,Social Ad,5.0
+ORD-2025-10009,2025/10/09,CUST-0374,60.0,Non-Binary,Books,Atomic Habits,2,22.0,0.0,-44.0,17.02,Credit Card,North America,Mobile App,3.0
+ORD-2025-11015,2025/09/05,CUST-0414,60.0,male,home & kitchen,Espresso Coffee Maker,2,199.0,0.05,378.1,121.17,Credit Card,Asia-Pacific,Organic Search,3.0
+ORD-2025-10453,04-07-2025,CUST-0209,38.0,female,SPORTS,Adjustable Dumbbells Set,1,180.0,0.25,135.0,30.65,PayPal,North America,Social Ad,1.0
+ORD-2025-10254,2025-09-30,CUST-0211,70.0,male,fashion,Slim Fit Denim Jeans,1,65.0,0.25,48.75,14.93,Bank Transfer,Latin America,Direct Web,2.0
+ORD-2025-10897,2025/03/08,CUST-0146,38.0,male,books,Python for Data Science,1,45.00,0.2,36.0,7.01,Debit Card,Europe,Email Campaign,5.0
+ORD-2025-11082,2025-10-12,CUST-0352,40.0,Male,BEAUTY,Moisturizing Cream,1,38.0,25%,28.5,7.12,Cash on Delivery,Middle East,Mobile App,
+ORD-2025-10881,2025-04-04,CUST-0252,20.0,Other,fashion,Waterproof Winter Jacket,1,140.0,0.25,105.0,20.3,Bank Transfer,Latin America,Email Campaign,2.0
+ORD-2025-11166,2025-01-04,CUST-0448,36.0,F,Beauty,Daily Mineral Sunscreen,3,28.0,0.2,67.2,23.73,Cash on Delivery,North America,Direct Web,4.0
+ORD-2025-10624,2025/09/16,CUST-0275,34.0,Other,electronics,USB-C Docking Hub,1,75.0,0.05,71.25,23.2,PayPal,Asia-Pacific,Social Ad,4.0
+ORD-2025-10346,2025-07-05,CUST-0326,62.0,M,beauty,Organic Argan Hair Oil,2,34.0,25%,51.0,17.15,Bank Transfer,Latin America,Mobile App,1.0
+ORD-2025-11063,2025/04/14,CUST-0438,20.0,Male,BEAUTY,Organic Argan Hair Oil,2,34.0,0.2,54.4,10.43,PayPal,Latin America,Email Campaign,5.0
+ORD-2025-10263,2025-08-24,CUST-0259,51.0,F,Sports,Yoga Mat Extra Thick,1,32.0,5%,30.4,7.85,Credit Card,Asia-Pacific,Organic Search,1.0
+ORD-2025-10151,2025-11-08,CUST-0396,36.0,F,fashion,Cotton Crewneck T-Shirt,4,28.0,0.1,100.8,27.45,PayPal,Asia-Pacific,Organic Search,3.0
+ORD-2025-10473,2025-10-19,CUST-0214,42.0,Male,Fashion,Running Sneakers,1,89.0,0.0,89.0,21.36,Cash on Delivery,Middle East,Organic Search,4.0
+ORD-2025-10641,30-01-2026,CUST-0271,55.0,M,sports,Yoga Mat Extra Thick,1,32.0,0.05,30.4,9.29,UPI,Asia-Pacific,Organic Search,5.0
+ORD-2025-10977,2025-04-28,CUST-0337,24.0,Female,FASHION,Cotton Crewneck T-Shirt,2,28.0,25%,42.0,7.8,UPI,Latin America,Mobile App,4.0
+ORD-2025-11163,2025/05/02,CUST-0378,41.0,Non-Binary,SPORTS,Adjustable Dumbbells Set,1,180.0,0.15,153.0,49.12,Credit Card,Middle East,Email Campaign,5.0
+ORD-2025-10551,07-01-2025,CUST-0303,0.0,Female,beauty,Hydrating Face Serum,1,$42.00,0.15,35.7,9.96,Cash on Delivery,Asia-Pacific,Organic Search,4.0
+ORD-2025-10929,2025/12/07,CUST-0412,55.0,Non-Binary,Electronics ,Wireless Headphones,2,120.0,0.05,228.0,45.25,Cash on Delivery,North America,Social Ad,2.0
+ORD-2025-10489,2025-04-25,CUST-0394,53.0,Other,Home & Kitchen,Ceramic Dinner Set,5,60.00,0.05,285.0,61.59,UPI,Europe,Social Ad,3.0
+ORD-2025-11114,2025-10-25,CUST-0392,59.0,Male,electronics,4K Ultra Monitor,1,450.0,0.25,337.5,84.48,UPI,North America,Social Ad,1.0
+ORD-2025-10147,2025-03-18,CUST-0442,58.0,Male,Home & Kitchen,Stainless Steel Blender,2,85.0,0.1,153.0,51.09,Cash on Delivery,North America,Mobile App,5.0
+ORD-2025-10403,2025/04/23,CUST-0411,21.0,Female,BOOKS,Atomic Habits,1,$22.00,0.0,22.0,9.02,Credit Card,Europe,Email Campaign,2.0
+ORD-2025-10955,2025/01/30,CUST-0414,25.0,female,Home &amp; Kitchen,Stainless Steel Blender,1,85.0,0.2,68.0,22.0,Bank Transfer,Latin America,Social Ad,4.0
+ORD-2025-11158,2025-04-18,CUST-0416,27.0,M,Home &amp; Kitchen,Non-stick Cookware Set,3,$129.00,5%,367.65,70.38,,Europe,Direct Web,3.0
+ORD-2025-10660,2025-01-23,CUST-0150,57.0,Other,FASHION,Classic Leather Belt,2,35.0,0.0,70.0,15.51,UPI,Middle East,Email Campaign,5.0
+ORD-2025-10464,2025/06/13,CUST-0154,51.0,F,Books,Machine Learning in Action,2,50.0,0.15,85.0,15.55,Credit Card,Latin America,Organic Search,4.0
+ORD-2025-10187,08-12-2025,CUST-0121,59.0,F,BEAUTY,Hydrating Face Serum,3,42.0,0.05,119.7,23.04,Credit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10609,2025-11-18,CUST-0131,72.0,F,beauty,Daily Mineral Sunscreen,1,28.00,,21.0,4.81,Cash on Delivery,Europe,Direct Web,3.0
+ORD-2025-10144,2026/01/06,CUST-0156,35.0,MALE,SPORTS,Resistance Bands Set,1,$19.00,0.0,19.0,3.76,PayPal,Latin America,Social Ad,5.0
+ORD-2025-10752,2025/03/30,CUST-0398,49.0,Male,Home & Kitchen,Non-stick Cookware Set,4,129.0,0.2,412.8,80.37,PayPal,Latin America,Social Ad,5.0
+ORD-2025-10982,2025/01/26,CUST-0424,58.0,Male,Beauty,Organic Argan Hair Oil,2,34.0,0.1,61.2,16.19,Bank Transfer,North America,Email Campaign,5.0
+ORD-2025-10198,2025-11-14,CUST-0219,71.0,Female,FASHION,Slim Fit Denim Jeans,3,65.0,0.0,195.0,46.47,PayPal,North America,Direct Web,5.0
+ORD-2025-10884,2025-06-02,CUST-0175,38.0,Female,beauty,Hydrating Face Serum,1,42.0,5%,39.9,7.57,PayPal,Latin America,Email Campaign,1.0
+ORD-2025-10280,2025-08-10,CUST-0110,62.0,M,fashion,Classic Leather Belt,2,35.0,25%,52.5,13.21,Cash on Delivery,Asia-Pacific,Direct Web,5.0
+ORD-2025-10294,2025-10-21,CUST-0290,34.0,Non-Binary,Home &amp; Kitchen,Espresso Coffee Maker,1,$199.00,0.25,149.25,42.94,Debit Card,Middle East,Social Ad,5.0
+ORD-2025-11122,2025-01-11,CUST-0118,65.0,Female,BOOKS,Python for Data Science,5,45.0,0.25,168.75,44.36,PayPal,Middle East,Direct Web,5.0
+ORD-2025-10401,2025-07-06,CUST-0370,58.0,Non-Binary,sports,Hydration Water Bottle,1,24.0,20%,19.2,4.06,Bank Transfer,Europe,Mobile App,2.0
+ORD-2025-10123,2025-01-15,CUST-0298,55.0,M,home & kitchen,Non-stick Cookware Set,1,129.0,0.25,96.75,38.64,Debit Card,Middle East,Organic Search,5.0
+ORD-2025-10203,2025-11-12,CUST-0426,33.0,MALE,beauty,Daily Mineral Sunscreen,1,28.0,5%,26.6,11.08,Cash on Delivery,Europe,Direct Web,5.0
+ORD-2025-10836,2025-09-14,CUST-0336,70.0,Female,Books,Python for Data Science,1,45.0,0.0,45.0,8.76,UPI,Latin America,Mobile App,5.0
+ORD-2025-10247,2025/07/09,CUST-0193,54.0,Male,fashion,Slim Fit Denim Jeans,1,65.00,0.1,58.5,16.72,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-11173,2025-08-03,CUST-0331,69.0,female,electronics,Wireless Headphones,2,$120.00,0.0,240.0,47.44,PayPal,Middle East,Organic Search,4.0
+ORD-2025-11161,2025-07-28,CUST-0251,45.0,male,Electronics,4K Ultra Monitor,3,$450.00,0.0,1350.0,555.44,Credit Card,Europe,Social Ad,3.0
+ORD-2025-10385,2025-10-24,CUST-0281,71.0,female,BEAUTY,Moisturizing Cream,2,38.0,20%,60.8,21.49,Debit Card,North America,Organic Search,3.0
+ORD-2025-10855,2025-04-07,CUST-0280,30.0,Male,BEAUTY,Moisturizing Cream,-1,38.0,0.1,34.2,10.69,Debit Card,North America,Mobile App,4.0
+ORD-2025-10220,2025-11-22,CUST-0267,61.0,M,BOOKS,Python for Data Science,3,$45.00,0.05,128.25,50.89,UPI,Latin America,Social Ad,4.0
+ORD-2025-10642,2025-10-05,CUST-0108,64.0,Female,fashion,Cotton Crewneck T-Shirt,1,28.0,0.2,22.4,5.27,PayPal,Middle East,Mobile App,5.0
+ORD-2025-10002,2025-06-26,CUST-0316,65.0,Other,Home &amp; Kitchen,Non-stick Cookware Set,5,129.0,0.0,645.0,131.07,Credit Card,Middle East,Organic Search,2.0
+ORD-2025-10113,2025/08/11,CUST-0448,,Male,Beauty,Organic Argan Hair Oil,4,34.0,5%,129.2,25.93,,Asia-Pacific,Mobile App,2.0
+ORD-2025-10699,2025-04-12,CUST-0199,48.0,F,Home &amp; Kitchen,Stainless Steel Blender,1,85.0,0.25,63.75,12.01,Credit Card,Europe,Social Ad,5.0
+ORD-2025-10952,2025-09-24,CUST-0398,37.0,male,beauty,Hydrating Face Serum,2,42.0,0.15,71.4,12.93,Debit Card,North America,Email Campaign,5.0
+ORD-2025-11112,2025-03-23,CUST-0335,24.0,Non-Binary,Home & Kitchen,Air Purifier HEPA,1,179.0,0.15,152.15,48.67,Debit Card,Middle East,Direct Web,3.0
+ORD-2025-10442,2026/01/05,CUST-0185,43.0,male,Sports,Yoga Mat Extra Thick,8,32.0,10%,230.4,71.32,PayPal,Asia-Pacific,Email Campaign,2.0
+ORD-2025-10664,2025-01-12,CUST-0438,59.0,Non-Binary, Fashion,Waterproof Winter Jacket,1,140.0,10%,126.0,25.4,PayPal,Europe,Direct Web,5.0
+ORD-2025-11129,2025-07-13,CUST-0269,25.0,M,fashion,Classic Leather Belt,1,35.0,5%,33.25,7.58,,Latin America,Social Ad,5.0
+ORD-2025-10318,2025-02-06,CUST-0283,40.0,MALE,ELECTRONICS,Mechanical Keyboard,1,110.0,0.1,99.0,20.16,PayPal,Asia-Pacific,Social Ad,5.0
+ORD-2025-10649,2025/09/26,CUST-0267,70.0,F,Fashion,Slim Fit Denim Jeans,2,65.0,0.05,123.5,36.33,PayPal,Latin America,Direct Web,1.0
+ORD-2025-10710,2025/08/18,CUST-0177,54.0,MALE,BOOKS,Python for Data Science,2,45.0,0.2,72.0,25.84,PayPal,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10973,2025-09-12,CUST-0206,40.0,MALE, Fashion,Running Sneakers,2,89.0,0.25,133.5,49.71,Debit Card,Middle East,Direct Web,2.0
+ORD-2025-10628,2025-05-11,CUST-0359,67.0,F,Home & Kitchen,Air Purifier HEPA,2,179.0,0.0,358.0,103.37,UPI,Middle East,Organic Search,5.0
+ORD-2025-10633,2025/01/29,CUST-0214,67.0,F,Electronics,Smartphone Pro,1,999.0,0.15,849.15,232.18,Debit Card,Middle East,Direct Web,2.0
+ORD-2025-10640,17-03-2025,CUST-0160,67.0,Male,books,Python for Data Science,1,45.0,0.05,42.75,13.01,UPI,Latin America,Mobile App,2.0
+ORD-2025-11140,2025-09-24,CUST-0264,54.0,F, Fashion,Cotton Crewneck T-Shirt,2,28.0,0.0,56.0,13.99,UPI,Middle East,Email Campaign,5.0
+ORD-2025-10796,2025-04-19,CUST-0151,23.0,female,SPORTS,Yoga Mat Extra Thick,3,$32.00,10%,86.4,18.36,Bank Transfer,Middle East,Mobile App,4.0
+ORD-2025-10646,2025-10-21,CUST-0168,29.0,Female,BEAUTY,Organic Argan Hair Oil,3,34.0,0.05,96.9,21.97,Cash on Delivery,North America,Social Ad,3.0
+ORD-2025-11013,2026-02-02,CUST-0314,21.0,Female,Books,Python for Data Science,4,45.0,0.05,171.0,40.18,PayPal,Middle East,Direct Web,5.0
+ORD-2025-10557,10-05-2025,CUST-0450,65.0,male,Books,Atomic Habits,1,$22.00,0.15,18.7,3.76,Bank Transfer,Latin America,Social Ad,4.0
+ORD-2025-10682,2025/11/12,CUST-0305,,Male,Home & Kitchen,Non-stick Cookware Set,1,129.0,0.1,116.1,28.2,Cash on Delivery,Europe,Social Ad,5.0
+ORD-2025-10578,2026-01-17,CUST-0345,,Non-Binary,ELECTRONICS,4K Ultra Monitor,4,450.0,5%,1710.0,349.37,Cash on Delivery,Europe,Email Campaign,5.0
+ORD-2025-10525,2025-11-17,CUST-0253,45.0,F,Fashion,Classic Leather Belt,3,35.0,0.05,99.75,20.95,Cash on Delivery,Latin America,Organic Search,5.0
+ORD-2025-11060,2026-01-15,CUST-0251,38.0,female,Electronics ,USB-C Docking Hub,2,75.0,0.0,150.0,49.2,Bank Transfer,Asia-Pacific,Organic Search,4.0
+ORD-2025-10541,2026/02/03,CUST-0236,34.0,MALE,Electronics ,USB-C Docking Hub,5,75.0,0.1,337.5,90.22,PayPal,North America,Social Ad,5.0
+ORD-2025-10749,31-10-2025,CUST-0389,42.0,female,beauty,Daily Mineral Sunscreen,4,28.0,10%,100.8,34.95,Debit Card,North America,Email Campaign,3.0
+ORD-2025-11143,2025/10/26,CUST-0219,59.0,F,home & kitchen,Espresso Coffee Maker,2,199.0,0.1,358.2,132.99,Debit Card,Asia-Pacific,Organic Search,2.0
+ORD-2025-10485,2026-01-05,CUST-0416,21.0,F,sports,Hydration Water Bottle,2,$24.00,5%,45.6,16.12,Debit Card,Latin America,Social Ad,4.0
+ORD-2025-10096,2025-07-22,CUST-0284,70.0,female,home & kitchen,Stainless Steel Blender,1,85.0,0.0,85.0,15.44,PayPal,Latin America,Organic Search,3.0
+ORD-2025-11021,2025-08-31,CUST-0121,46.0,MALE,ELECTRONICS,Smart Watch,2,$250.00,0.25,375.0,137.75,UPI,Asia-Pacific,Social Ad,1.0
+ORD-2025-10564,2025-06-17,CUST-0428,49.0,Non-Binary,ELECTRONICS,4K Ultra Monitor,1,450.0,0.1,405.0,124.93,Bank Transfer,Latin America,Email Campaign,3.0
+ORD-2025-10743,2025-02-02,CUST-0305,49.0,Male,Beauty,Organic Argan Hair Oil,2,34.0,0.25,51.0,13.65,PayPal,Asia-Pacific,Social Ad,2.0
+ORD-2025-10864,2025/02/26,CUST-0364,,Female,BEAUTY,Hydrating Face Serum,1,42.0,0.15,35.7,7.86,Credit Card,Asia-Pacific,Organic Search,4.0
+ORD-2025-10892,2025/01/09,CUST-0101,50.0,Non-Binary,home & kitchen,Espresso Coffee Maker,3,$199.00,15%,507.45,156.45,Credit Card,Latin America,Mobile App,4.0
+ORD-2025-11039,2025-05-12,CUST-0238,66.0,Non-Binary,Books,Designing Data Systems,1,58.0,0.2,46.4,18.96,Bank Transfer,Latin America,Email Campaign,5.0
+ORD-2025-10207,2025-10-09,CUST-0424,40.0,M,Home & Kitchen,Ceramic Dinner Set,1,60.0,0.2,48.0,10.48,Debit Card,Europe,Mobile App,1.0
+ORD-2025-10393,2025-01-12,CUST-0414,32.0,female,SPORTS,Yoga Mat Extra Thick,1,32.0,0.0,32.0,5.99,Debit Card,North America,Direct Web,5.0
+ORD-2025-10795,2025-10-22,CUST-0337,19.0,MALE,Beauty,Organic Argan Hair Oil,1,34.0,0.0,34.0,7.11,Debit Card,Middle East,Email Campaign,5.0
+ORD-2025-10871,2025-12-01,CUST-0126,31.0,Other,Electronics ,Smartphone Pro,1,999.0,0.2,799.2,270.1,Credit Card,North America,Organic Search,1.0
+ORD-2025-10398,2025-03-04,CUST-0260,25.0,Male,BOOKS,Python for Data Science,1,45.0,0.15,38.25,12.77,Credit Card,Europe,Direct Web,3.0
+ORD-2025-10767,2025-06-21,CUST-0430,20.0,Non-Binary,Books,The Pragmatic Programmer,2,48.0,5%,91.2,24.67,Credit Card,Asia-Pacific,Mobile App,4.0
+ORD-2025-11133,2025-02-28,CUST-0364,27.0,Other,Beauty,Hydrating Face Serum,1,42.0,15%,35.7,11.07,UPI,Middle East,Social Ad,5.0
+ORD-2025-11029,2025/09/17,CUST-0191,55.0,MALE,beauty,Hydrating Face Serum,1,42.0,15%,35.7,14.26,Cash on Delivery,Middle East,Email Campaign,1.0
+ORD-2025-10643,2025-04-11,CUST-0334,30.0,Male,Electronics ,Wireless Headphones,1,120.0,0.2,96.0,26.28,Bank Transfer,Middle East,Social Ad,4.0
+ORD-2025-10613,01-02-2026,CUST-0264,70.0,Male,Books,Machine Learning in Action,2,50.0,0.0,100.0,36.72,PayPal,North America,Mobile App,2.0
+ORD-2025-10961,2025-12-05,CUST-0112,47.0,Female,Beauty,Moisturizing Cream,1,38.0,25%,28.5,6.65,Cash on Delivery,Europe,Organic Search,1.0
+ORD-2025-10726,2025/11/08,CUST-0433,29.0,Non-Binary,Fashion,Classic Leather Belt,3,35.0,25%,78.75,19.82,Credit Card,Europe,Direct Web,5.0
+ORD-2025-10684,2025-06-09,CUST-0227,39.0,female,BEAUTY,Moisturizing Cream,2,38.0,0.1,68.4,18.57,PayPal,Middle East,Social Ad,1.0
+ORD-2025-10099,2025-10-25,CUST-0269,42.0,F,Books,Python for Data Science,1,$45.00,0.05,42.75,13.02,Cash on Delivery,Latin America,Email Campaign,3.0
+ORD-2025-10805,2025-11-27,CUST-0291,25.0,male,Electronics ,4K Ultra Monitor,1,450.0,0.0,450.0,177.13,UPI,Middle East,Direct Web,1.0
+ORD-2025-10407,2025-08-02,CUST-0155,31.0,Male,HOME & KITCHEN,Ceramic Dinner Set,1,60.0,0.1,54.0,14.79,UPI,Middle East,Social Ad,2.0
+ORD-2025-10503,2025-09-06,CUST-0241,56.0,F,Home &amp; Kitchen,Stainless Steel Blender,1,85.0,10%,76.5,15.63,Credit Card,Asia-Pacific,Organic Search,4.0
+ORD-2025-11072,09-04-2025,CUST-0125,66.0,female,Sports,Hydration Water Bottle,1,24.0,0.0,24.0,6.6,Bank Transfer,Middle East,Mobile App,3.0
+ORD-2025-11057,2025-10-23,CUST-0426,62.0,male,Fashion,Classic Leather Belt,2,35.0,0.2,56.0,10.86,UPI,Europe,Organic Search,5.0
+ORD-2025-10930,2025-05-28,CUST-0349,31.0,Male,books,Python for Data Science,1,45.0,0.25,33.75,10.42,Bank Transfer,Europe,Social Ad,1.0
+ORD-2025-10780,2025-12-07,CUST-0283,38.0,Non-Binary,Sports,Adjustable Dumbbells Set,2,$180.00,0.2,288.0,64.97,Debit Card,Middle East,Email Campaign,5.0
+ORD-2025-10201,2025/04/26,CUST-0131,44.0,M,beauty,Moisturizing Cream,2,38.0,0.0,76.0,30.99,Cash on Delivery,North America,Organic Search,4.0
+ORD-2025-10135,2025-12-13,CUST-0245,51.0,Male,Electronics ,Wireless Headphones,4,120.0,,456.0,152.93,Bank Transfer,North America,Mobile App,3.0
+ORD-2025-11052,2025-04-21,CUST-0139,36.0,F,Electronics ,4K Ultra Monitor,1,450.00,0.0,450.0,115.37,Credit Card,Latin America,Social Ad,5.0
+ORD-2025-10041,2025/11/28,CUST-0290,71.0,Other,electronics,USB-C Docking Hub,1,$75.00,0.2,60.0,19.59,Cash on Delivery,Asia-Pacific,Organic Search,2.0
+ORD-2025-11018,2025/07/23,CUST-0209,60.0,Male,beauty,Organic Argan Hair Oil,2,34.0,0.1,61.2,17.66,Credit Card,Asia-Pacific,Email Campaign,4.0
+ORD-2025-10231,2026-02-02,CUST-0154,28.0,Male,BOOKS,Machine Learning in Action,2,$50.00,0.0,100.0,35.46,Cash on Delivery,North America,Organic Search,
+ORD-2025-10379,2025-04-21,CUST-0248,68.0,M,fashion,Classic Leather Belt,3,$35.00,25%,78.75,27.75,UPI,Middle East,Email Campaign,5.0
+ORD-2025-10289,2025-11-09,CUST-0153,71.0,Non-Binary,Beauty,Moisturizing Cream,1,38.0,0.0,38.0,13.97,UPI,North America,Direct Web,3.0
+ORD-2025-10419,2025/04/29,CUST-0420,53.0,female,Books,The Pragmatic Programmer,2,$48.00,0.2,76.8,16.0,Debit Card,North America,Social Ad,5.0
+ORD-2025-10392,2025-02-07,CUST-0147,32.0,F,Electronics ,4K Ultra Monitor,1,450.0,,450.0,83.37,PayPal,Latin America,Organic Search,3.0
+ORD-2025-10593,2026-02-04,CUST-0101,49.0,Female,Fashion,Waterproof Winter Jacket,1,140.0,0.15,119.0,35.71,PayPal,North America,Direct Web,5.0
+ORD-2025-11087,2025/03/27,CUST-0359,59.0,M,sports,Resistance Bands Set,2,19.0,0.05,36.1,14.79,Debit Card,Asia-Pacific,Organic Search,2.0
+ORD-2025-10648,08-02-2025,CUST-0214,49.0,Other,electronics,4K Ultra Monitor,2,450.0,0.25,675.0,255.04,Credit Card,Europe,Mobile App,5.0
+ORD-2025-10521,2025/07/18,CUST-0354,67.0,male,fashion,Running Sneakers,2,89.0,0.0,178.0,33.66,Bank Transfer,Europe,Email Campaign,5.0
+ORD-2025-10065,2026/01/12,CUST-0327,52.0,F,electronics,Mechanical Keyboard,1,110.0,10%,99.0,20.52,Credit Card,Middle East,Social Ad,5.0
+ORD-2025-10015,2025/04/25,CUST-0119,31.0,F,Books,Designing Data Systems,1,58.0,0.1,52.2,20.31,PayPal,Asia-Pacific,Direct Web,5.0
+ORD-2025-11065,2025-06-18,CUST-0231,70.0,M,ELECTRONICS,USB-C Docking Hub,1,75.0,5%,71.25,28.22,UPI,Europe,Email Campaign,5.0
+ORD-2025-10493,06-07-2025,CUST-0180,29.0,Male,Books,Designing Data Systems,1,58.0,0.25,43.5,14.81,Debit Card,Latin America,Social Ad,4.0
+ORD-2025-10380,2025-06-08,CUST-0412,69.0,male,Sports,Adjustable Dumbbells Set,1,180.0,0.0,180.0,38.56,Credit Card,Latin America,Organic Search,5.0
+ORD-2025-10188,2025-03-20,CUST-0227,27.0,Other, Fashion,Cotton Crewneck T-Shirt,2,28.0,25%,42.0,11.14,PayPal,Europe,Email Campaign,5.0
+ORD-2025-10764,2025-01-10,CUST-0100,50.0,Non-Binary,BEAUTY,Daily Mineral Sunscreen,2,28.0,0.1,50.4,20.02,UPI,Middle East,Social Ad,1.0
+ORD-2025-10217,2026-01-22,CUST-0328,24.0,Other,sports,Hydration Water Bottle,1,24.0,0.25,18.0,3.58,Bank Transfer,North America,Social Ad,5.0
+ORD-2025-10792,2025-08-25,CUST-0366,61.0,male,Fashion,Running Sneakers,2,$89.00,5%,169.1,60.68,PayPal,Europe,Email Campaign,4.0
+ORD-2025-11077,2026-01-25,CUST-0184,40.0,Other,home & kitchen,Espresso Coffee Maker,1,199.0,20%,159.2,57.67,Bank Transfer,Asia-Pacific,Organic Search,
+ORD-2025-10879,2025-02-18,CUST-0226,66.0,MALE,home & kitchen,Espresso Coffee Maker,1,199.0,0.1,179.1,67.19,Credit Card,Middle East,Mobile App,3.0
+ORD-2025-10338,2025-09-06,CUST-0121,46.0,female,electronics,Mechanical Keyboard,2,110.0,0.2,176.0,63.84,Cash on Delivery,Asia-Pacific,Social Ad,5.0
+ORD-2025-10720,2025-04-02,CUST-0403,28.0,Other,books,Designing Data Systems,2,58.0,0.05,-110.2,41.1,PayPal,Asia-Pacific,Email Campaign,
+ORD-2025-10296,2025-12-22,CUST-0358,66.0,M, Fashion,Classic Leather Belt,1,$35.00,0.25,26.25,8.06,PayPal,Middle East,Direct Web,4.0
+ORD-2025-11017,13-11-2025,CUST-0389,,Male,SPORTS,Resistance Bands Set,1,19.0,0.1,17.1,5.52,,Asia-Pacific,Social Ad,1.0
+ORD-2025-10456,2025-03-01,CUST-0387,24.0,M,Home & Kitchen,Air Purifier HEPA,1,179.0,0.0,179.0,52.11,UPI,Asia-Pacific,Direct Web,3.0
+ORD-2025-10816,2025/01/10,CUST-0262,35.0,Male,ELECTRONICS,Smartphone Pro,1,999.0,0.2,799.2,203.13,PayPal,North America,Mobile App,5.0
+ORD-2025-10270,2025/07/18,CUST-0382,44.0,Female,books,Machine Learning in Action,1,50.0,0.2,40.0,15.43,Credit Card,Asia-Pacific,Mobile App,5.0
+ORD-2025-10996,2025-12-24,CUST-0319,19.0,female,Sports,Hydration Water Bottle,1,24.0,0.2,19.2,5.57,Credit Card,Europe,Direct Web,1.0
+ORD-2025-10202,2026/01/30,CUST-0450,55.0,M,fashion,Waterproof Winter Jacket,1,140.0,0.05,133.0,52.96,Credit Card,Asia-Pacific,Email Campaign,
+ORD-2025-10162,2025/07/04,CUST-0319,65.0,female,Fashion,Waterproof Winter Jacket,2,140.0,0.25,210.0,51.74,Bank Transfer,Latin America,Organic Search,5.0
+ORD-2025-10730,2025-05-01,CUST-0168,31.0,Male,beauty,Moisturizing Cream,1,38.0,0.1,34.2,9.15,Credit Card,Europe,Direct Web,5.0
+ORD-2025-10402,2025-02-13,CUST-0335,44.0,Non-Binary,FASHION,Cotton Crewneck T-Shirt,4,28.0,0.1,100.8,40.57,UPI,Latin America,Social Ad,1.0
+ORD-2025-10703,2025/12/28,CUST-0171,66.0,M,Electronics ,4K Ultra Monitor,1,450.0,0.0,450.0,130.35,PayPal,Latin America,Organic Search,3.0
+ORD-2025-11130,2025-12-07,CUST-0264,72.0,MALE,Electronics,4K Ultra Monitor,1,450.0,0.2,360.0,127.0,Bank Transfer,Middle East,Organic Search,5.0
+ORD-2025-10566,2025-05-07,CUST-0383,72.0,female,home & kitchen,Stainless Steel Blender,2,85.0,0.25,127.5,31.87,Cash on Delivery,Europe,Organic Search,5.0
+ORD-2025-11022,2025-11-12,CUST-0399,71.0,male,ELECTRONICS,Smartphone Pro,1,999.0,0.1,899.1,263.82,Debit Card,Middle East,Organic Search,4.0
+ORD-2025-11026,2025-09-05,CUST-0276,57.0,MALE,Sports,Adjustable Dumbbells Set,1,180.0,20%,144.0,48.17,Credit Card,Asia-Pacific,Direct Web,5.0
+ORD-2025-11105,17-08-2025,CUST-0286,30.0,Male,Home & Kitchen,Stainless Steel Blender,8,85.0,0.15,578.0,192.48,Cash on Delivery,Europe,Email Campaign,3.0
+ORD-2025-10206,2025-12-23,CUST-0172,39.0,Other,BOOKS,Atomic Habits,1,$22.00,20%,17.6,6.46,Debit Card,North America,Organic Search,4.0
+ORD-2025-10035,2025-01-23,CUST-0293,70.0,F,books,Designing Data Systems,5,58.0,15%,246.5,90.25,Cash on Delivery,Latin America,Mobile App,5.0
+ORD-2025-10776,2025-01-09,CUST-0314,28.0,F,SPORTS,Adjustable Dumbbells Set,1,180.0,0.25,135.0,48.1,PayPal,Latin America,Organic Search,4.0
+ORD-2025-10509,2025/12/21,CUST-0234,71.0,MALE,books,Machine Learning in Action,4,50.0,0.1,180.0,35.73,UPI,Middle East,Mobile App,2.0
+ORD-2025-10922,2025-08-21,CUST-0113,68.0,M,beauty,Hydrating Face Serum,1,42.0,20%,33.6,7.0,UPI,Middle East,Mobile App,4.0
+ORD-2025-10092,2025-02-08,CUST-0389,53.0,Male,Electronics,Smart Watch,2,250.0,0.2,400.0,76.47,PayPal,Europe,Direct Web,4.0
+ORD-2025-10898,2025-09-26,CUST-0339,46.0,Female,Sports,Hydration Water Bottle,3,24.0,25%,54.0,18.05,UPI,Latin America,Mobile App,4.0
+ORD-2025-10565,2025/06/06,CUST-0247,40.0,Non-Binary,SPORTS,Adjustable Dumbbells Set,1,180.0,0.05,171.0,45.08,PayPal,Latin America,Social Ad,4.0
+ORD-2025-10777,13-01-2026,CUST-0183,57.0,Male,Home &amp; Kitchen,Non-stick Cookware Set,1,129.0,0.25,96.75,35.15,PayPal,Latin America,Organic Search,3.0
+ORD-2025-10242,2025-03-12,CUST-0442,69.0,female,home & kitchen,Stainless Steel Blender,5,85.0,0.0,425.0,123.8,Cash on Delivery,Latin America,Direct Web,2.0
+ORD-2025-10014,2025-11-14,CUST-0120,34.0,M,home & kitchen,Non-stick Cookware Set,1,129.0,0.2,103.2,28.64,Bank Transfer,Europe,Direct Web,3.0
+ORD-2025-10316,2025-09-23,CUST-0439,42.0,Non-Binary,Sports,Adjustable Dumbbells Set,2,180.0,0.25,270.0,72.85,Cash on Delivery,Latin America,Organic Search,5.0
+ORD-2025-10601,2025-01-02,CUST-0227,72.0,Male,Beauty,Hydrating Face Serum,1,42.0,0.05,39.9,8.26,Credit Card,Latin America,Social Ad,4.0
+ORD-2025-10388,2025/07/15,CUST-0151,,male,beauty,Hydrating Face Serum,1,42.0,5%,39.9,11.54,Bank Transfer,Asia-Pacific,Organic Search,4.0
+ORD-2025-10167,2025-10-16,CUST-0362,65.0,Female,electronics,Wireless Headphones,1,120.0,0.2,96.0,31.09,Debit Card,North America,Organic Search,5.0
+ORD-2025-10841,2025/05/31,CUST-0289,0.0,female,beauty,Moisturizing Cream,1,38.0,0.0,38.0,7.36,PayPal,North America,Social Ad,4.0
+ORD-2025-10021,2025-08-03,CUST-0394,70.0,MALE,books,Python for Data Science,2,45.0,0.15,76.5,31.27,Debit Card,Latin America,Social Ad,4.0
+ORD-2025-10647,2025/09/16,CUST-0401,64.0,F,fashion,Waterproof Winter Jacket,2,140.0,10%,252.0,97.4,PayPal,Asia-Pacific,Direct Web,5.0
+ORD-2025-11155,2025/08/09,CUST-0300,29.0,female,Books,Designing Data Systems,2,58.0,0.1,104.4,35.15,PayPal,Middle East,Mobile App,4.0
+ORD-2025-10832,2025-06-02,CUST-0286,19.0,Other,BEAUTY,Daily Mineral Sunscreen,1,$28.00,0.0,28.0,10.68,Debit Card,North America,Mobile App,5.0
+ORD-2025-10563,26-04-2025,CUST-0264,58.0,Non-Binary,Books,Designing Data Systems,1,58.0,0.15,49.3,18.77,Cash on Delivery,Latin America,Mobile App,4.0
+ORD-2025-10047,2025-05-28,CUST-0443,55.0,Non-Binary,Electronics ,4K Ultra Monitor,1,450.0,0.15,382.5,135.04,Debit Card,Europe,Organic Search,4.0
+ORD-2025-10687,17-09-2025,CUST-0326,27.0,MALE,Home & Kitchen,Ceramic Dinner Set,2,60.0,0.1,108.0,24.42,PayPal,Asia-Pacific,Organic Search,4.0
+ORD-2025-10958,2025-05-18,CUST-0283,33.0,female,SPORTS,Trail Running Shoes,1,115.00,0.0,115.0,41.44,Cash on Delivery,North America,Direct Web,4.0
+ORD-2025-10190,29-07-2025,CUST-0264,52.0,male,Beauty,Moisturizing Cream,1,38.0,20%,30.4,7.54,Debit Card,North America,Mobile App,1.0
+ORD-2025-10976,2026-02-05,CUST-0399,30.0,M,FASHION,Waterproof Winter Jacket,1,140.00,20%,-112.0,31.91,PayPal,Europe,Organic Search,5.0
+ORD-2025-10700,09-07-2025,CUST-0442,24.0,MALE,books,Machine Learning in Action,1,$50.00,0.0,50.0,13.72,Credit Card,Asia-Pacific,Organic Search,5.0
+ORD-2025-10511,2025-08-20,CUST-0114,38.0,female,BEAUTY,Moisturizing Cream,-2,38.0,0.05,72.2,16.73,UPI,Europe,Email Campaign,4.0
+ORD-2025-11083,2025-07-16,CUST-0278,36.0,Male,SPORTS,Yoga Mat Extra Thick,1,32.00,0.0,32.0,6.03,UPI,Latin America,Organic Search,3.0
+ORD-2025-10475,2026-01-07,CUST-0375,64.0,Non-Binary,Electronics,USB-C Docking Hub,1,75.0,0.1,67.5,25.57,Bank Transfer,Latin America,Direct Web,2.0
+ORD-2025-10857,2025/12/22,CUST-0182,20.0,Non-Binary,HOME & KITCHEN,Espresso Coffee Maker,1,$199.00,20%,159.2,61.22,Bank Transfer,Europe,Organic Search,1.0
+ORD-2025-10748,12-05-2025,CUST-0403,45.0,MALE,books,Python for Data Science,1,45.0,0.1,40.5,16.92,PayPal,Asia-Pacific,Mobile App,5.0
+ORD-2025-10253,2025-03-27,CUST-0249,71.0,Female,SPORTS,Yoga Mat Extra Thick,3,32.0,0.05,91.2,29.52,Cash on Delivery,Asia-Pacific,Social Ad,2.0
+ORD-2025-10022,2025-01-26,CUST-0301,48.0,female,SPORTS,Yoga Mat Extra Thick,1,$32.00,15%,27.2,7.91,Bank Transfer,Asia-Pacific,Social Ad,4.0
+ORD-2025-10460,2025/09/17,CUST-0291,46.0,Female,sports,Resistance Bands Set,1,19.0,0.05,18.05,7.15,Bank Transfer,Middle East,Email Campaign,1.0
+ORD-2025-11185,2025-12-18,CUST-0285,64.0,M,electronics,Wireless Headphones,1,120.0,0.25,90.0,26.43,Credit Card,North America,Direct Web,3.0
+ORD-2025-10277,28-12-2025,CUST-0325,50.0,Male,electronics,Smart Watch,2,$250.00,5%,475.0,115.17,PayPal,Latin America,Email Campaign,5.0
+ORD-2025-10956,2025-02-12,CUST-0306,0.0,male,FASHION,Classic Leather Belt,1,35.0,0.0,35.0,11.87,Credit Card,Europe,Organic Search,4.0
+ORD-2025-10457,2025-06-11,CUST-0197,36.0,MALE,BEAUTY,Daily Mineral Sunscreen,1,28.0,10%,25.2,5.39,PayPal,Europe,Social Ad,5.0
+ORD-2025-10386,2025-12-23,CUST-0424,43.0,MALE,BOOKS,The Pragmatic Programmer,3,$48.00,0.05,136.8,30.79,Debit Card,Asia-Pacific,Mobile App,1.0
+ORD-2025-10806,01-08-2025,CUST-0186,,MALE,electronics,Wireless Headphones,2,$120.00,0.1,216.0,51.14,UPI,Latin America,Email Campaign,
+ORD-2025-10344,2025-09-02,CUST-0117,37.0,F,sports,Hydration Water Bottle,1,24.0,0.1,21.6,7.55,PayPal,North America,Mobile App,4.0
+ORD-2025-10770,2025/05/26,CUST-0412,35.0,Non-Binary, Fashion,Slim Fit Denim Jeans,3,65.0,0.0,195.0,38.09,Credit Card,Europe,Social Ad,5.0
+ORD-2025-10131,2025-10-10,CUST-0322,48.0,Male,fashion,Running Sneakers,1,89.0,0.0,89.0,27.9,UPI,Middle East,Email Campaign,4.0
+ORD-2025-10872,2025-11-30,CUST-0427,38.0,Non-Binary,Electronics ,Smart Watch,1,250.0,0.2,200.0,62.41,Credit Card,Asia-Pacific,Direct Web,5.0
+ORD-2025-11124,2025-04-08,CUST-0437,46.0,Male,BOOKS,Machine Learning in Action,3,50.0,0.15,127.5,25.32,Credit Card,Middle East,Email Campaign,1.0
+ORD-2025-10088,2025-02-20,CUST-0244,67.0,female,books,The Pragmatic Programmer,2,48.0,0.1,86.4,25.86,PayPal,Europe,Social Ad,
+ORD-2025-10331,2025/04/09,CUST-0213,28.0,MALE,sports,Trail Running Shoes,1,115.0,0.0,115.0,34.27,Credit Card,Europe,Mobile App,4.0
+ORD-2025-10467,2026-01-06,CUST-0368,43.0,Non-Binary,sports,Yoga Mat Extra Thick,1,$32.00,10%,28.8,9.4,PayPal,North America,Social Ad,4.0
+ORD-2025-10122,2025/05/24,CUST-0357,49.0,Non-Binary,HOME & KITCHEN,Air Purifier HEPA,3,179.0,5%,510.15,191.08,UPI,Asia-Pacific,Mobile App,3.0
+ORD-2025-11045,2025-05-04,CUST-0269,50.0,F,Books,Machine Learning in Action,3,50.0,10%,135.0,52.24,Bank Transfer,Europe,Social Ad,2.0
+ORD-2025-11096,2025-06-26,CUST-0408,,Female,Books,Atomic Habits,1,22.00,0.15,18.7,4.23,Debit Card,North America,Social Ad,4.0
+ORD-2025-11131,2025-11-11,CUST-0212,20.0,Other,Beauty,Hydrating Face Serum,2,$42.00,0.0,84.0,21.43,Credit Card,Asia-Pacific,Organic Search,4.0
+ORD-2025-10861,2026-01-31,CUST-0200,43.0,M,sports,Trail Running Shoes,2,115.0,0.0,230.0,89.65,UPI,Latin America,Email Campaign,1.0
+ORD-2025-11127,2025-10-19,CUST-0114,41.0,Female,Sports,Yoga Mat Extra Thick,1,32.0,0.2,25.6,8.2,UPI,Middle East,Mobile App,4.0

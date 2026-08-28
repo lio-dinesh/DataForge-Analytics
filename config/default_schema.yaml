@@ -1,0 +1,53 @@
+# Default Schema Definition (Optional, for retail/sales or generic datasets)
+dataset_type: "ecommerce_sales"
+columns:
+  order_id:
+    type: "string"
+    required: true
+    allow_null: false
+  order_date:
+    type: "date"
+    required: true
+    allow_null: false
+  customer_id:
+    type: "string"
+    required: true
+  customer_age:
+    type: "integer"
+    required: false
+    min: 16
+    max: 110
+  gender:
+    type: "category"
+    required: false
+    allowed_values: ["Male", "Female", "Other", "Non-Binary"]
+  category:
+    type: "category"
+    required: true
+  quantity:
+    type: "integer"
+    required: true
+    min: 1
+  unit_price:
+    type: "float"
+    required: true
+    min: 0.01
+  discount:
+    type: "float"
+    required: false
+    min: 0.0
+    max: 1.0
+  revenue:
+    type: "float"
+    required: true
+    min: 0.0
+  profit:
+    type: "float"
+    required: false
+  payment_method:
+    type: "category"
+    required: false
+    allowed_values: ["Credit Card", "Debit Card", "PayPal", "Bank Transfer", "Cash", "UPI"]
+  region:
+    type: "string"
+    required: false
