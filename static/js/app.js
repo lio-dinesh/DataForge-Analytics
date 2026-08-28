@@ -12,6 +12,19 @@ function getApiUrl(endpoint) {
     return path;
 }
 
+function safeFormatNum(val, decimals) {
+    if (val === null || val === undefined || isNaN(Number(val))) return '0';
+    if (decimals !== undefined) {
+        return Number(val).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+    return Number(val).toLocaleString();
+}
+
+function safeFormatCurrency(val, decimals = 2) {
+    if (val === null || val === undefined || isNaN(Number(val))) return '$0.00';
+    return '$' + Number(val).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
 const AppState = {
     datasetId: null,
     metadata: null,
@@ -248,19 +261,6 @@ const App = {
         const emptyEl = document.getElementById('emptyUploadState');
         if (emptyEl) emptyEl.style.display = 'none';
 
-        // Update sidebar dataset badge
-        const badgeEl = document.getElementById('sidebarDatasetInfo');
-        if (badgeEl && AppState.metadata) {
-            badgeEl.innerHTML = `
-                <div class="dataset-badge-info">
-                    <div class="dataset-badge-name">${AppState.metadata.original_filename}</div>
-                    <div class="dataset-badge-meta">${AppState.metadata.row_count.toLocaleString()} rows &bull; ${AppState.metadata.column_count} cols</div>
-                </div>
-                <span class="badge badge-info" style="font-size:10px;">CSV</span>
-            `;
-            badgeEl.style.display = 'flex';
-        }
-
         const quickReport = document.getElementById('quickReportLink');
         if (quickReport) {
             quickReport.href = getApiUrl(`/api/reports/download/${AppState.datasetId}/html`);
@@ -272,6 +272,9 @@ const App = {
             if (!res.ok) throw new Error(await res.text());
 
             const bundle = await res.json();
+            if (bundle.metadata) {
+                AppState.metadata = bundle.metadata;
+            }
             AppState.profileRaw = bundle.profile_raw;
             AppState.profileCleaned = bundle.profile_cleaned;
             AppState.qualityReport = bundle.quality_report;
@@ -281,6 +284,22 @@ const App = {
             AppState.insights = bundle.insights;
             const outlierReport = bundle.outliers;
             const sqlExamples = bundle.sql_examples;
+
+            // Update sidebar dataset badge safely
+            const badgeEl = document.getElementById('sidebarDatasetInfo');
+            if (badgeEl) {
+                const rowCount = AppState.metadata?.row_count ?? AppState.profileRaw?.total_rows ?? 0;
+                const colCount = AppState.metadata?.column_count ?? AppState.profileRaw?.total_columns ?? 0;
+                const filename = AppState.metadata?.original_filename ?? `${AppState.datasetId}.csv`;
+                badgeEl.innerHTML = `
+                    <div class="dataset-badge-info">
+                        <div class="dataset-badge-name">${filename}</div>
+                        <div class="dataset-badge-meta">${Number(rowCount).toLocaleString()} rows &bull; ${colCount} cols</div>
+                    </div>
+                    <span class="badge badge-info" style="font-size:10px;">CSV</span>
+                `;
+                badgeEl.style.display = 'flex';
+            }
 
             // Render all UI views instantly
             this.renderOverviewDashboard();
@@ -311,28 +330,28 @@ const App = {
 
         if (!q || !pRaw) return;
 
-        // 1. KPI Values
-        const totalCleanRows = pClean ? pClean.total_rows : (cr ? cr.after_rows : pRaw.total_rows);
+        // 1. KPI Values safely
+        const totalCleanRows = pClean?.total_rows ?? cr?.after_rows ?? pRaw?.total_rows ?? 0;
         const rowsEl = document.getElementById('kpiRows');
-        if (rowsEl) rowsEl.textContent = totalCleanRows.toLocaleString();
+        if (rowsEl) rowsEl.textContent = Number(totalCleanRows).toLocaleString();
 
         const colsEl = document.getElementById('kpiCols');
-        if (colsEl) colsEl.textContent = pRaw.total_columns;
+        if (colsEl) colsEl.textContent = pRaw.total_columns ?? 0;
 
         const missingEl = document.getElementById('kpiMissing');
-        if (missingEl) missingEl.textContent = `${pRaw.total_missing_cells} (${pRaw.overall_missing_percentage}%)`;
+        if (missingEl) missingEl.textContent = `${pRaw.total_missing_cells ?? 0} (${pRaw.overall_missing_percentage ?? 0}%)`;
 
         const scoreEl = document.getElementById('kpiQualityScore');
-        if (scoreEl) scoreEl.textContent = `${q.overall_score} / 100`;
+        if (scoreEl) scoreEl.textContent = `${q.overall_score ?? 0} / 100`;
 
         const gradeEl = document.getElementById('kpiQualityGrade');
         if (gradeEl) gradeEl.textContent = q.grade || 'Good';
 
         // 2. Mini KPI Sparklines
         ChartManager.renderKPISparkline('sparklineRecords', 'line', [totalCleanRows * 0.75, totalCleanRows * 0.82, totalCleanRows * 0.88, totalCleanRows * 0.94, totalCleanRows * 0.98, totalCleanRows], '#2563EB');
-        ChartManager.renderKPISparkline('sparklineColumns', 'bar', [8, 10, 12, 14, 15, pRaw.total_columns], '#3B82F6');
-        ChartManager.renderKPISparkline('sparklineMissing', 'line', [pRaw.total_missing_cells * 2, pRaw.total_missing_cells * 1.5, pRaw.total_missing_cells * 1.2, pRaw.total_missing_cells * 0.8, pRaw.total_missing_cells * 0.4, pRaw.total_missing_cells], '#F59E0B');
-        ChartManager.renderKPISparkline('sparklineQuality', 'bar', [62, 70, 75, 80, 84, q.overall_score], '#10B981');
+        ChartManager.renderKPISparkline('sparklineColumns', 'bar', [8, 10, 12, 14, 15, pRaw.total_columns || 16], '#3B82F6');
+        ChartManager.renderKPISparkline('sparklineMissing', 'line', [(pRaw.total_missing_cells || 0) * 2, (pRaw.total_missing_cells || 0) * 1.5, (pRaw.total_missing_cells || 0) * 1.2, (pRaw.total_missing_cells || 0) * 0.8, (pRaw.total_missing_cells || 0) * 0.4, (pRaw.total_missing_cells || 0)], '#F59E0B');
+        ChartManager.renderKPISparkline('sparklineQuality', 'bar', [62, 70, 75, 80, 84, q.overall_score || 85], '#10B981');
 
         // 3. Health Summary Banner Text
         const healthText = document.getElementById('overviewHealthSummaryText');
@@ -346,19 +365,19 @@ const App = {
 
         // 5. Before vs After Cleaning Impact Ring & Metrics
         if (cr) {
-            ChartManager.renderBeforeAfterImpactRing('overviewCleaningImpactRing', cr.after_rows);
+            ChartManager.renderBeforeAfterImpactRing('overviewCleaningImpactRing', cr.after_rows || totalCleanRows);
             const ringRecords = document.getElementById('overviewRingRecords');
-            if (ringRecords) ringRecords.textContent = (cr.after_rows || 1200).toLocaleString();
+            if (ringRecords) ringRecords.textContent = Number(cr.after_rows || totalCleanRows).toLocaleString();
 
             const metricsList = document.getElementById('overviewCleaningMetricsList');
             if (metricsList) {
                 metricsList.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
-                        <div><strong style="color:var(--text-secondary);">Missing Cells:</strong> <span style="color:#64748B;">${cr.before_missing_cells} → ${cr.after_missing_cells}</span></div>
+                        <div><strong style="color:var(--text-secondary);">Missing Cells:</strong> <span style="color:#64748B;">${cr.before_missing_cells ?? 0} → ${cr.after_missing_cells ?? 0}</span></div>
                         <span class="badge badge-success">✓ 100%</span>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
-                        <div><strong style="color:var(--text-secondary);">Duplicate Rows:</strong> <span style="color:#64748B;">${cr.before_duplicates} → ${cr.after_duplicates}</span></div>
+                        <div><strong style="color:var(--text-secondary);">Duplicate Rows:</strong> <span style="color:#64748B;">${cr.before_duplicates ?? 0} → ${cr.after_duplicates ?? 0}</span></div>
                         <span class="badge badge-success">✓ 100%</span>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
@@ -464,8 +483,8 @@ const App = {
         if (!p || !tbody) return;
 
         tbody.innerHTML = p.columns.map(c => {
-            const meanStr = c.mean !== null ? Number(c.mean).toLocaleString(undefined, {maximumFractionDigits: 2}) : '-';
-            const medianStr = c.median !== null ? Number(c.median).toLocaleString(undefined, {maximumFractionDigits: 2}) : '-';
+            const meanStr = c.mean !== null && c.mean !== undefined ? safeFormatNum(c.mean, 2) : '-';
+            const medianStr = c.median !== null && c.median !== undefined ? safeFormatNum(c.median, 2) : '-';
             const rangeStr = (c.min_val !== null && c.max_val !== null) ? `${c.min_val} &rarr; ${c.max_val}` : '-';
 
             const topPills = (c.top_values || []).map(tv => `
@@ -481,7 +500,7 @@ const App = {
                             ${c.missing_count} (${c.missing_percentage}%)
                         </div>
                     </td>
-                    <td>${c.unique_count.toLocaleString()}</td>
+                    <td>${safeFormatNum(c.unique_count)}</td>
                     <td>${meanStr}</td>
                     <td>${medianStr}</td>
                     <td>${rangeStr}</td>
@@ -496,42 +515,50 @@ const App = {
         if (!q) return;
 
         // Dial score
-        document.getElementById('qualityStudioScore').textContent = `${q.overall_score}`;
-        document.getElementById('qualityStudioGrade').textContent = q.grade;
+        document.getElementById('qualityStudioScore').textContent = `${q.overall_score ?? 0}`;
+        document.getElementById('qualityStudioGrade').textContent = q.grade || 'Good';
 
-        // Dimension table
-        const dimTbody = document.getElementById('qualityDimensionsTableBody');
-        if (dimTbody) {
-            dimTbody.innerHTML = q.dimensions.map(d => {
-                const badgeClass = d.score >= 90 ? 'badge-success' : (d.score >= 75 ? 'badge-warning' : 'badge-danger');
+        // 6 Dimension Cards
+        const grid = document.getElementById('qualityDimensionsGrid');
+        if (grid) {
+            grid.innerHTML = q.dimensions.map(d => {
+                const color = d.status === 'excellent' ? '#10B981' : (d.status === 'good' ? '#3B82F6' : '#F59E0B');
                 return `
-                    <tr>
-                        <td><strong>${d.name}</strong></td>
-                        <td><div style="font-weight:700; color:#fff;">${d.score.toFixed(1)}%</div></td>
-                        <td>${(d.weight * 100).toFixed(0)}%</td>
-                        <td>${d.impact_factor}</td>
-                        <td><span class="badge ${badgeClass}">${d.status.toUpperCase()}</span></td>
-                    </tr>
+                    <div class="dimension-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span class="dimension-name">${d.name}</span>
+                            <span class="badge badge-${d.status === 'excellent' ? 'success' : (d.status === 'good' ? 'info' : 'warning')}">${d.status.toUpperCase()}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;">
+                            <span class="dimension-score" style="color:${color};">${d.score}%</span>
+                            <span style="font-size:11.5px; color:var(--text-muted);">Weight: ${(d.weight * 100).toFixed(0)}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:${d.score}%; background:${color};"></div>
+                        </div>
+                        <div style="font-size:11.5px; color:var(--text-secondary); margin-top:8px;">${d.description}</div>
+                    </div>
                 `;
             }).join('');
         }
 
-        // Issues table
-        const issuesTbody = document.getElementById('qualityIssuesTableBody');
-        if (issuesTbody) {
-            issuesTbody.innerHTML = q.issues.map(iss => {
-                const sevBadge = iss.severity === 'critical' ? 'badge-danger' : (iss.severity === 'warning' ? 'badge-warning' : 'badge-info');
-                return `
-                    <tr>
-                        <td><code>${iss.id}</code></td>
-                        <td>${iss.dimension}</td>
-                        <td><code>${iss.column || 'Dataset'}</code></td>
-                        <td><span class="badge ${sevBadge}">${iss.severity.toUpperCase()}</span></td>
-                        <td>${iss.message}</td>
-                        <td style="font-size:12px; color:#94a3b8;">${iss.suggested_action}</td>
-                    </tr>
-                `;
-            }).join('');
+        // Issues List
+        const issuesContainer = document.getElementById('qualityIssuesList');
+        if (issuesContainer) {
+            if (!q.issues || q.issues.length === 0) {
+                issuesContainer.innerHTML = `<div style="color:#10B981; padding:16px; text-align:center; font-weight:600;">✓ Excellent dataset health! Zero critical defects found.</div>`;
+            } else {
+                issuesContainer.innerHTML = q.issues.map(iss => `
+                    <div class="issue-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <strong>${iss.column ? `<code>${iss.column}</code> &bull; ` : ''}${iss.issue_type}</strong>
+                            <span class="badge badge-${iss.severity === 'high' ? 'danger' : (iss.severity === 'medium' ? 'warning' : 'info')}">${iss.severity.toUpperCase()}</span>
+                        </div>
+                        <div style="color:var(--text-secondary); font-size:13px;">${iss.description}</div>
+                        <div style="color:var(--accent-bright); font-size:12px; margin-top:4px;">💡 Recommendation: ${iss.recommendation}</div>
+                    </div>
+                `).join('');
+            }
         }
     },
 
@@ -542,10 +569,11 @@ const App = {
 
     renderValidation() {
         const v = AppState.validationReport;
+        const statusEl = document.getElementById('validationOverallStatus');
         const tbody = document.getElementById('validationTableBody');
-        if (!v || !tbody) return;
+        if (!v || !statusEl || !tbody) return;
 
-        document.getElementById('validationStatusHeader').innerHTML = v.is_valid ? `
+        statusEl.innerHTML = v.is_valid ? `
             <span class="badge badge-success" style="font-size:13px; padding:6px 12px;">✓ Schema Valid — All Constraints Satisfied</span>
         ` : `
             <span class="badge badge-danger" style="font-size:13px; padding:6px 12px;">✕ Schema Violations Detected</span>
@@ -559,7 +587,7 @@ const App = {
                     <td><code>${r.expected_type}</code></td>
                     <td><span class="badge badge-type">${r.actual_type || 'missing'}</span></td>
                     <td><span class="badge ${badgeClass}">${r.status.toUpperCase()}</span></td>
-                    <td>${r.violation_count > 0 ? r.violation_count.toLocaleString() : '0'}</td>
+                    <td>${r.violation_count > 0 ? safeFormatNum(r.violation_count) : '0'}</td>
                     <td>${r.message}</td>
                 </tr>
             `;
@@ -573,7 +601,7 @@ const App = {
         // Before After Cards
         const grid = document.getElementById('cleaningMetricsGrid');
         if (grid) {
-            grid.innerHTML = cr.metrics_comparison.map(m => `
+            grid.innerHTML = (cr.metrics_comparison || []).map(m => `
                 <div class="kpi-card">
                     <div class="kpi-label">${m.metric_name}</div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end;">
@@ -590,13 +618,13 @@ const App = {
         // Audit Log Table
         const logTbody = document.getElementById('cleaningAuditLogTableBody');
         if (logTbody) {
-            logTbody.innerHTML = cr.audit_logs.map(log => `
+            logTbody.innerHTML = (cr.audit_logs || []).map(log => `
                 <tr>
                     <td><code>${log.timestamp}</code></td>
                     <td><strong>${log.step_name}</strong></td>
                     <td><code>${log.column || '-'}</code></td>
                     <td><span class="badge badge-purple">${log.action_applied}</span></td>
-                    <td><strong>${log.records_affected.toLocaleString()}</strong></td>
+                    <td><strong>${safeFormatNum(log.records_affected)}</strong></td>
                     <td style="color:#cbd5e1;">${log.details}</td>
                 </tr>
             `).join('');
@@ -638,8 +666,8 @@ const App = {
 
         document.getElementById('outlierOverviewSummary').innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div style="color:#cbd5e1; font-size:14px;">
-                    Detected <strong>${report.total_outliers_detected} outliers</strong> across <strong>${report.columns_with_outliers_count} numeric features</strong> using ${report.method_used} method.
+                <div style="color:var(--text-secondary); font-size:14px;">
+                    Detected <strong>${safeFormatNum(report.total_outliers_detected)} outliers</strong> across <strong>${report.columns_with_outliers_count || 0} numeric features</strong> using ${report.method_used} method.
                 </div>
                 <div style="display:flex; gap:8px;">
                     <button class="btn btn-sm ${report.method_used === 'IQR' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('iqr')">IQR (1.5x)</button>
@@ -650,20 +678,23 @@ const App = {
 
         const tbody = document.getElementById('outlierTableBody');
         if (tbody) {
-            tbody.innerHTML = report.details.map(d => `
+            tbody.innerHTML = (report.details || []).map(d => `
                 <tr>
                     <td><strong>${d.column_name}</strong></td>
-                    <td>${d.total_count.toLocaleString()}</td>
+                    <td>${safeFormatNum(d.total_count)}</td>
                     <td>
                         <span class="badge ${d.outlier_count > 0 ? 'badge-warning' : 'badge-success'}">
                             ${d.outlier_count} (${d.outlier_percentage}%)
                         </span>
                     </td>
-                    <td>[${d.lower_bound.toFixed(2)}, ${d.upper_bound.toFixed(2)}]</td>
-                    <td>${d.min_outlier !== null ? d.min_outlier : '-'} &rarr; ${d.max_outlier !== null ? d.max_outlier : '-'}</td>
+                    <td>[${d.lower_bound?.toFixed(2) ?? '-'}, ${d.upper_bound?.toFixed(2) ?? '-'}]</td>
+                    <td>${d.min_outlier !== null && d.min_outlier !== undefined ? d.min_outlier : '-'} &rarr; ${d.max_outlier !== null && d.max_outlier !== undefined ? d.max_outlier : '-'}</td>
                     <td>
-                        <button class="btn btn-secondary btn-sm" onclick="App.remediateOutlier('${d.column_name}', 'winsorize')">Winsorize / Cap</button>
-                        <button class="btn btn-secondary btn-sm" onclick="App.remediateOutlier('${d.column_name}', 'flag')">Flag</button>
+                        <div style="display:flex; gap:4px;">
+                            <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px;" onclick="App.remediateOutliers('${d.column_name}', 'winsorize')">Cap (Winsorize)</button>
+                            <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px;" onclick="App.remediateOutliers('${d.column_name}', 'nullify')">Set Null</button>
+                            <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px; color:#f87171;" onclick="App.remediateOutliers('${d.column_name}', 'drop')">Drop Rows</button>
+                        </div>
                     </td>
                 </tr>
             `).join('');
@@ -850,18 +881,18 @@ const App = {
                 kpiContainer.innerHTML = `
                     <div class="kpi-card">
                         <div class="kpi-label">Gross Revenue</div>
-                        <div class="kpi-val" style="color:#34d399;">$${(k.total_revenue || 0).toLocaleString(undefined, {maximumFractionDigits: 2})}</div>
-                        <div class="kpi-meta">AOV: $${(k.average_order_value || 0).toFixed(2)}</div>
+                        <div class="kpi-val" style="color:#10B981;">${safeFormatCurrency(k.total_revenue || 0)}</div>
+                        <div class="kpi-meta">AOV: ${safeFormatCurrency(k.average_order_value || 0)}</div>
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-label">Total Profit</div>
-                        <div class="kpi-val" style="color:#38bdf8;">$${(k.total_profit || 0).toLocaleString(undefined, {maximumFractionDigits: 2})}</div>
+                        <div class="kpi-val" style="color:#0EA5E9;">${safeFormatCurrency(k.total_profit || 0)}</div>
                         <div class="kpi-meta">Net Margin: ${(k.profit_margin_pct || 0).toFixed(1)}%</div>
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-label">Total Volume</div>
-                        <div class="kpi-val">${(k.total_orders || k.total_records || 0).toLocaleString()}</div>
-                        <div class="kpi-meta">Units Sold: ${(k.total_units_sold || 0).toLocaleString()}</div>
+                        <div class="kpi-val">${safeFormatNum(k.total_orders || k.total_records || 0)}</div>
+                        <div class="kpi-meta">Units Sold: ${safeFormatNum(k.total_units_sold || 0)}</div>
                     </div>
                 `;
             }
@@ -870,14 +901,14 @@ const App = {
         // Render Insight Cards
         const insContainer = document.getElementById('insightsListContainer');
         if (insContainer) {
-            insContainer.innerHTML = ins.map(item => `
-                <div class="insight-box ${item.impact_level.toLowerCase()}">
+            insContainer.innerHTML = (ins || []).map(item => `
+                <div class="insight-box ${(item.impact_level || 'medium').toLowerCase()}">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span class="insight-cat">${item.category} &bull; Impact: ${item.impact_level}</span>
-                        <span class="badge badge-purple">${item.supporting_metric}</span>
+                        <span class="insight-cat">${item.category || 'General'} &bull; Impact: ${item.impact_level || 'Medium'}</span>
+                        <span class="badge badge-purple">${item.supporting_metric || 'Insight'}</span>
                     </div>
-                    <div class="insight-headline">${item.headline}</div>
-                    <div class="insight-detail">${item.detail}</div>
+                    <div class="insight-headline">${item.headline || 'Trend Identified'}</div>
+                    <div class="insight-detail">${item.detail || ''}</div>
                     <div class="insight-rec"><strong>Recommendation:</strong> ${item.recommendation || 'Maintain standard operational procedures.'}</div>
                 </div>
             `).join('');
@@ -900,21 +931,21 @@ const App = {
             const tbody = document.getElementById('explorerTableBody');
             if (!thead || !tbody) return;
 
-            thead.innerHTML = `<tr>${preview.columns.map(c => `<th>${c} <span class="badge badge-type">${preview.column_types[c] || 'text'}</span></th>`).join('')}</tr>`;
+            thead.innerHTML = `<tr>${(preview.columns || []).map(c => `<th>${c} <span class="badge badge-type">${preview.column_types?.[c] || 'text'}</span></th>`).join('')}</tr>`;
 
             if (!preview.data || preview.data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${preview.columns.length}" style="text-align:center; color:#94a3b8; padding:30px;">No records match the current filter.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${(preview.columns || []).length}" style="text-align:center; color:#94a3b8; padding:30px;">No records match the current filter.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = preview.data.map(row => `
-                <tr>${preview.columns.map(c => `<td>${row[c] !== null && row[c] !== undefined ? row[c] : '<span style="color:#64748b; font-style:italic;">null</span>'}</td>`).join('')}</tr>
+                <tr>${(preview.columns || []).map(c => `<td>${row[c] !== null && row[c] !== undefined ? row[c] : '<span style="color:#64748b; font-style:italic;">null</span>'}</td>`).join('')}</tr>
             `).join('');
 
             // Pagination text
-            const totalPages = Math.ceil(preview.total_rows / preview.page_size) || 1;
+            const totalPages = Math.ceil((preview.total_rows || 0) / (preview.page_size || 50)) || 1;
             document.getElementById('explorerPaginationInfo').innerHTML = `
-                <span>Page <strong>${preview.page}</strong> of <strong>${totalPages}</strong> (${preview.total_rows.toLocaleString()} records)</span>
+                <span>Page <strong>${preview.page}</strong> of <strong>${totalPages}</strong> (${safeFormatNum(preview.total_rows)} records)</span>
                 <button class="btn btn-secondary btn-sm" style="margin-left:12px;" onclick="App.changePage(-1)" ${preview.page <= 1 ? 'disabled' : ''}>&larr; Prev</button>
                 <button class="btn btn-secondary btn-sm" onclick="App.changePage(1)" ${preview.page >= totalPages ? 'disabled' : ''}>Next &rarr;</button>
             `;

@@ -47,8 +47,17 @@ def get_analytics_bundle(
 
         logger.info(f"Analytics bundle processed in single pass for dataset '{dataset_id}'")
 
+        metadata = {
+            "dataset_id": dataset_id,
+            "original_filename": f"{dataset_id}.csv",
+            "row_count": int(len(raw_df)),
+            "column_count": int(len(raw_df.columns)),
+            "has_cleaned_version": True
+        }
+
         return {
             "dataset_id": dataset_id,
+            "metadata": metadata,
             "profile_raw": profile_raw,
             "profile_cleaned": profile_cleaned,
             "quality_report": quality_report,

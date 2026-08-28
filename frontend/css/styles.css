@@ -132,31 +132,30 @@ a:hover {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-@keyframes logoBreathe {
+@keyframes logoImageBreathe {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.22), 0 0 0 0 rgba(59, 130, 246, 0.20);
+    transform: scale(1.10);
+    filter: drop-shadow(0 3px 10px rgba(37, 99, 235, 0.35));
   }
   50% {
-    transform: scale(1.05);
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38), 0 0 20px 6px rgba(59, 130, 246, 0.32);
+    transform: scale(1.18);
+    filter: drop-shadow(0 6px 20px rgba(37, 99, 235, 0.65)) drop-shadow(0 0 12px rgba(14, 165, 233, 0.45));
   }
 }
 
 .brand-logo-container {
-  width: 44px;
-  height: 44px;
-  background: #FFFFFF;
-  border-radius: 13px;
+  width: 46px;
+  height: 46px;
+  background: transparent;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3px;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
-  animation: logoBreathe 3.2s ease-in-out infinite;
-  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  padding: 0;
+  box-shadow: none;
+  border: none;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   flex-shrink: 0;
 }
 
@@ -164,7 +163,8 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 2px 5px rgba(37, 99, 235, 0.25));
+  animation: logoImageBreathe 3.2s ease-in-out infinite;
+  display: block;
 }
 
 .brand-text h2 {
