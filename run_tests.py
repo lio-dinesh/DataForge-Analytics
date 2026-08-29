@@ -34,6 +34,10 @@ def run_all_tests():
         test_duckdb_sql_service,
         test_eda_and_insights
     )
+    from backend.tests.test_reports import (
+        test_report_generation_and_download,
+        test_missing_dataset_serverless_fallback
+    )
 
     tests = [
         ("File Extension Validation", test_file_extension_validation),
@@ -45,6 +49,8 @@ def run_all_tests():
         ("Outlier Detection & Remediation", test_outlier_service),
         ("DuckDB Analytical SQL Service", test_duckdb_sql_service),
         ("EDA Distributions & Insights", test_eda_and_insights),
+        ("Report Generation & Downloads", test_report_generation_and_download),
+        ("Missing Dataset Serverless Fallback", test_missing_dataset_serverless_fallback),
     ]
 
     passed = 0

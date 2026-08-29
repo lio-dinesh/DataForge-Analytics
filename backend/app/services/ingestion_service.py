@@ -50,10 +50,31 @@ class IngestionService:
                 from backend.app.utils.generate_demo import generate_demo_dataset
                 generate_demo_dataset(demo_path)
 
-        with open(demo_path, "rb") as f:
-            content = f.read()
+        dataset_id = "demo"
+        target_path = RAW_DATA_DIR / f"{dataset_id}_demo_sales.csv"
+        if not target_path.exists():
+            try:
+                import shutil
+                shutil.copyfile(demo_path, target_path)
+            except Exception:
+                target_path = demo_path
 
-        return IngestionService.ingest_uploaded_file(content, "demo_sales.csv")
+        df = load_dataframe_safely(target_path)
+        file_size_kb = round(target_path.stat().st_size / 1024, 2) if target_path.exists() else 170.0
+        uploaded_at = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        metadata = DatasetMetadata(
+            dataset_id=dataset_id,
+            filename=target_path.name,
+            original_filename="demo_sales.csv",
+            file_size_kb=file_size_kb,
+            uploaded_at=uploaded_at,
+            has_cleaned_version=False,
+            row_count=len(df),
+            column_count=len(df.columns)
+        )
+        logger.info(f"Ingested demo dataset 'demo_sales.csv' (ID: {dataset_id}, {len(df)} rows, {len(df.columns)} cols)")
+        return metadata
 
     @staticmethod
     def get_dataset_df(dataset_id: str, dataset_type: str = "raw") -> pd.DataFrame:

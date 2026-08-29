@@ -70,15 +70,61 @@ def save_processed_dataframe(df: pd.DataFrame, dataset_id: str, suffix: str = "c
     return target_path
 
 def get_raw_filepath(dataset_id: str) -> Optional[Path]:
-    """Finds raw file path for a dataset_id."""
+    """Finds raw file path for a dataset_id with serverless fallback to demo dataset."""
+    if not RAW_DATA_DIR.exists():
+        try:
+            RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        except Exception:
+            pass
+
     for f in RAW_DATA_DIR.iterdir():
         if f.name.startswith(f"{dataset_id}_"):
             return f
+
+    # Serverless fallback: If dataset file is missing in ephemeral /tmp or dataset_id is demo
+    demo_bundled = Path(__file__).resolve().parent.parent.parent / "data" / "raw" / "demo_sales.csv"
+    demo_target = RAW_DATA_DIR / f"{dataset_id}_demo_sales.csv"
+
+    if demo_bundled.exists():
+        if not demo_target.exists():
+            try:
+                shutil.copyfile(demo_bundled, demo_target)
+            except Exception:
+                return demo_bundled
+        return demo_target
+    else:
+        try:
+            from backend.app.utils.generate_demo import generate_demo_dataset
+            generate_demo_dataset(demo_target)
+            return demo_target
+        except Exception:
+            pass
+
     return None
 
 def get_processed_filepath(dataset_id: str, suffix: str = "cleaned") -> Optional[Path]:
-    """Finds processed file path for a dataset_id."""
+    """Finds processed file path for a dataset_id, auto-generating cleaned dataset if missing."""
+    if not PROCESSED_DATA_DIR.exists():
+        try:
+            PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        except Exception:
+            pass
+
     p = PROCESSED_DATA_DIR / f"{dataset_id}_{suffix}.csv"
     if p.exists():
         return p
+
+    # Auto-generate cleaned version if raw file is available
+    raw_path = get_raw_filepath(dataset_id)
+    if raw_path and raw_path.exists():
+        try:
+            from backend.app.services.cleaning_service import CleaningService
+            from backend.app.schemas.cleaning import CleaningConfig
+            CleaningService.clean_dataset(dataset_id, CleaningConfig())
+            if p.exists():
+                return p
+        except Exception as e:
+            logger.error(f"Auto-cleaning fallback failed for dataset '{dataset_id}': {e}")
+
     return None
+

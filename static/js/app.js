@@ -263,7 +263,8 @@ const App = {
 
         const quickReport = document.getElementById('quickReportLink');
         if (quickReport) {
-            quickReport.href = getApiUrl(`/api/reports/download/${AppState.datasetId}/html`);
+            const datasetId = AppState.datasetId || 'demo';
+            quickReport.href = getApiUrl(`/api/reports/download/${datasetId}/html`);
         }
 
         try {
@@ -282,7 +283,8 @@ const App = {
             AppState.cleaningResult = bundle.cleaning_result;
             AppState.edaSummary = bundle.eda_summary;
             AppState.insights = bundle.insights;
-            const outlierReport = bundle.outliers;
+            AppState.outlierReport = bundle.outliers;
+            const outlierReport = AppState.outlierReport;
             const sqlExamples = bundle.sql_examples;
 
             // Update sidebar dataset badge safely
@@ -514,50 +516,95 @@ const App = {
         const q = AppState.qualityReport;
         if (!q) return;
 
-        // Dial score
-        document.getElementById('qualityStudioScore').textContent = `${q.overall_score ?? 0}`;
-        document.getElementById('qualityStudioGrade').textContent = q.grade || 'Good';
+        // Score & Grade
+        const scoreEl = document.getElementById('qualityStudioScore');
+        if (scoreEl) scoreEl.textContent = `${q.overall_score ?? 0}`;
 
-        // 6 Dimension Cards
-        const grid = document.getElementById('qualityDimensionsGrid');
-        if (grid) {
-            grid.innerHTML = q.dimensions.map(d => {
-                const color = d.status === 'excellent' ? '#10B981' : (d.status === 'good' ? '#3B82F6' : '#F59E0B');
+        const gradeEl = document.getElementById('qualityStudioGrade');
+        if (gradeEl) {
+            gradeEl.textContent = q.grade || 'Good';
+            const gradeLower = (q.grade || '').toLowerCase();
+            if (gradeLower.startsWith('a')) {
+                gradeEl.className = 'badge badge-success';
+            } else if (gradeLower.startsWith('b') || gradeLower.startsWith('c')) {
+                gradeEl.className = 'badge badge-warning';
+            } else {
+                gradeEl.className = 'badge badge-danger';
+            }
+        }
+
+        // 1. Dimensions Table Body (qualityDimensionsTableBody)
+        const dimTbody = document.getElementById('qualityDimensionsTableBody');
+        if (dimTbody && q.dimensions) {
+            dimTbody.innerHTML = q.dimensions.map(d => {
+                const scoreNum = Number(d.score || 0);
+                const statusLower = (d.status || '').toLowerCase();
+                let badgeClass = 'badge-info';
+                if (statusLower.includes('optimal') || statusLower.includes('excellent') || statusLower.includes('good') || statusLower.includes('pass')) {
+                    badgeClass = 'badge-success';
+                } else if (statusLower.includes('acceptable') || statusLower.includes('warning') || statusLower.includes('needs_attention') || statusLower.includes('fair')) {
+                    badgeClass = 'badge-warning';
+                } else if (statusLower.includes('critical') || statusLower.includes('poor') || statusLower.includes('fail')) {
+                    badgeClass = 'badge-danger';
+                }
+
+                const scoreColor = scoreNum >= 85 ? '#10B981' : (scoreNum >= 70 ? '#3B82F6' : '#F59E0B');
+
                 return `
-                    <div class="dimension-card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <span class="dimension-name">${d.name}</span>
-                            <span class="badge badge-${d.status === 'excellent' ? 'success' : (d.status === 'good' ? 'info' : 'warning')}">${d.status.toUpperCase()}</span>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;">
-                            <span class="dimension-score" style="color:${color};">${d.score}%</span>
-                            <span style="font-size:11.5px; color:var(--text-muted);">Weight: ${(d.weight * 100).toFixed(0)}%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width:${d.score}%; background:${color};"></div>
-                        </div>
-                        <div style="font-size:11.5px; color:var(--text-secondary); margin-top:8px;">${d.description}</div>
-                    </div>
+                    <tr>
+                        <td>
+                            <strong>${d.name}</strong>
+                            <div style="font-size: 11.5px; color: var(--text-dim); margin-top: 2px;">${d.description || ''}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 700; color: ${scoreColor}; margin-bottom: 4px;">${scoreNum.toFixed(1)}%</div>
+                            <div class="progress-bar" style="height: 6px; width: 110px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+                                <div class="progress-fill" style="width: ${Math.min(100, Math.max(0, scoreNum))}%; height: 100%; background: ${scoreColor};"></div>
+                            </div>
+                        </td>
+                        <td>${(Number(d.weight || 0) * 100).toFixed(0)}%</td>
+                        <td style="font-size: 12.5px; color: var(--text-secondary);">${d.impact_factor || 'No significant impact.'}</td>
+                        <td><span class="badge ${badgeClass}">${(d.status || 'OK').toUpperCase()}</span></td>
+                    </tr>
                 `;
             }).join('');
         }
 
-        // Issues List
-        const issuesContainer = document.getElementById('qualityIssuesList');
-        if (issuesContainer) {
+        // 2. Data Defects & Anomalies Table Body (qualityIssuesTableBody)
+        const issuesTbody = document.getElementById('qualityIssuesTableBody');
+        if (issuesTbody) {
             if (!q.issues || q.issues.length === 0) {
-                issuesContainer.innerHTML = `<div style="color:#10B981; padding:16px; text-align:center; font-weight:600;">✓ Excellent dataset health! Zero critical defects found.</div>`;
+                issuesTbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="color: #10B981; padding: 24px; text-align: center; font-weight: 600;">
+                            ✓ Outstanding dataset health! Zero defects or quality anomalies detected.
+                        </td>
+                    </tr>
+                `;
             } else {
-                issuesContainer.innerHTML = q.issues.map(iss => `
-                    <div class="issue-item">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                            <strong>${iss.column ? `<code>${iss.column}</code> &bull; ` : ''}${iss.issue_type}</strong>
-                            <span class="badge badge-${iss.severity === 'high' ? 'danger' : (iss.severity === 'medium' ? 'warning' : 'info')}">${iss.severity.toUpperCase()}</span>
-                        </div>
-                        <div style="color:var(--text-secondary); font-size:13px;">${iss.description}</div>
-                        <div style="color:var(--accent-bright); font-size:12px; margin-top:4px;">💡 Recommendation: ${iss.recommendation}</div>
-                    </div>
-                `).join('');
+                issuesTbody.innerHTML = q.issues.map(iss => {
+                    const sevLower = (iss.severity || '').toLowerCase();
+                    let sevBadge = 'badge-info';
+                    if (sevLower === 'critical' || sevLower === 'high') {
+                        sevBadge = 'badge-danger';
+                    } else if (sevLower === 'warning' || sevLower === 'medium') {
+                        sevBadge = 'badge-warning';
+                    }
+
+                    const targetCol = iss.column ? `<code>${iss.column}</code>` : '<span style="color:var(--text-dim);">Dataset-level</span>';
+                    const affected = (iss.affected_rows !== undefined && iss.affected_rows !== null) ? `<small style="color:var(--text-dim);"> (${iss.affected_rows} rows / ${iss.affected_percentage}%)</small>` : '';
+
+                    return `
+                        <tr>
+                            <td><code>${iss.id || 'ISSUE'}</code></td>
+                            <td><strong>${iss.dimension || 'Quality'}</strong></td>
+                            <td>${targetCol}</td>
+                            <td><span class="badge ${sevBadge}">${(iss.severity || 'INFO').toUpperCase()}</span></td>
+                            <td style="font-size: 12.5px;">${iss.message || iss.description || ''}${affected}</td>
+                            <td style="font-size: 12.5px; color: var(--accent-bright);">💡 ${iss.suggested_action || iss.recommendation || 'No action needed.'}</td>
+                        </tr>
+                    `;
+                }).join('');
             }
         }
     },
@@ -662,42 +709,56 @@ const App = {
     },
 
     renderOutlierStudio(report) {
-        if (!report) return;
+        const rep = report || AppState.outlierReport;
+        if (!rep) return;
 
-        document.getElementById('outlierOverviewSummary').innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div style="color:var(--text-secondary); font-size:14px;">
-                    Detected <strong>${safeFormatNum(report.total_outliers_detected)} outliers</strong> across <strong>${report.columns_with_outliers_count || 0} numeric features</strong> using ${report.method_used} method.
+        const summaryEl = document.getElementById('outlierOverviewSummary');
+        if (summaryEl) {
+            summaryEl.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="color:var(--text-secondary); font-size:14px;">
+                        Detected <strong>${safeFormatNum(rep.total_outliers_detected)} outliers</strong> across <strong>${rep.columns_with_outliers_count || 0} numeric features</strong> using ${rep.method_used} method.
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-sm ${rep.method_used === 'IQR' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('iqr')">IQR (1.5x)</button>
+                        <button class="btn btn-sm ${rep.method_used === 'ZSCORE' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('zscore')">Z-Score (3.0)</button>
+                    </div>
                 </div>
-                <div style="display:flex; gap:8px;">
-                    <button class="btn btn-sm ${report.method_used === 'IQR' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('iqr')">IQR (1.5x)</button>
-                    <button class="btn btn-sm ${report.method_used === 'ZSCORE' ? 'btn-primary' : 'btn-secondary'}" onclick="App.setOutlierMethod('zscore')">Z-Score (3.0)</button>
-                </div>
-            </div>
-        `;
+            `;
+        }
 
         const tbody = document.getElementById('outlierTableBody');
         if (tbody) {
-            tbody.innerHTML = (report.details || []).map(d => `
-                <tr>
-                    <td><strong>${d.column_name}</strong></td>
-                    <td>${safeFormatNum(d.total_count)}</td>
-                    <td>
-                        <span class="badge ${d.outlier_count > 0 ? 'badge-warning' : 'badge-success'}">
-                            ${d.outlier_count} (${d.outlier_percentage}%)
-                        </span>
-                    </td>
-                    <td>[${d.lower_bound?.toFixed(2) ?? '-'}, ${d.upper_bound?.toFixed(2) ?? '-'}]</td>
-                    <td>${d.min_outlier !== null && d.min_outlier !== undefined ? d.min_outlier : '-'} &rarr; ${d.max_outlier !== null && d.max_outlier !== undefined ? d.max_outlier : '-'}</td>
-                    <td>
-                        <div style="display:flex; gap:4px;">
-                            <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px;" onclick="App.remediateOutliers('${d.column_name}', 'winsorize')">Cap (Winsorize)</button>
-                            <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px;" onclick="App.remediateOutliers('${d.column_name}', 'nullify')">Set Null</button>
-                            <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px; color:#f87171;" onclick="App.remediateOutliers('${d.column_name}', 'drop')">Drop Rows</button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
+            if (!rep.details || rep.details.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">
+                            No numeric features or outlier records detected.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = rep.details.map(d => `
+                    <tr>
+                        <td><strong>${d.column_name}</strong></td>
+                        <td>${safeFormatNum(d.total_count)}</td>
+                        <td>
+                            <span class="badge ${d.outlier_count > 0 ? 'badge-warning' : 'badge-success'}">
+                                ${d.outlier_count} (${d.outlier_percentage}%)
+                            </span>
+                        </td>
+                        <td>[${d.lower_bound !== undefined && d.lower_bound !== null ? d.lower_bound.toFixed(2) : '-'}, ${d.upper_bound !== undefined && d.upper_bound !== null ? d.upper_bound.toFixed(2) : '-'}]</td>
+                        <td>${d.min_outlier !== null && d.min_outlier !== undefined ? d.min_outlier : '-'} &rarr; ${d.max_outlier !== null && d.max_outlier !== undefined ? d.max_outlier : '-'}</td>
+                        <td>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px;" onclick="App.remediateOutliers('${d.column_name}', 'winsorize')">Cap (Winsorize)</button>
+                                <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px;" onclick="App.remediateOutliers('${d.column_name}', 'flag')">Flag Column</button>
+                                <button class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:11px; color:#f87171;" onclick="App.remediateOutliers('${d.column_name}', 'remove_rows')">Drop Rows</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
         }
     },
 
@@ -711,6 +772,7 @@ const App = {
                 body: JSON.stringify({ method: method })
             });
             const data = await res.json();
+            AppState.outlierReport = data;
             this.renderOutlierStudio(data);
         } catch (err) {
             this.showToast(`Outlier error: ${err.message}`, 'danger');
@@ -720,14 +782,18 @@ const App = {
     async remediateOutlier(columnName, strategy) {
         if (!AppState.datasetId) return;
 
-        this.showToast(`Applying '${strategy}' on column '${columnName}'...`, 'info');
+        let targetStrategy = strategy;
+        if (strategy === 'drop') targetStrategy = 'remove_rows';
+        if (strategy === 'nullify') targetStrategy = 'flag';
+
+        this.showToast(`Applying '${targetStrategy}' on column '${columnName}'...`, 'info');
         try {
             const res = await fetch(getApiUrl(`/api/outlier/${AppState.datasetId}/remediate`), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     column_name: columnName,
-                    strategy: strategy,
+                    strategy: targetStrategy,
                     method: AppState.outlierMethod,
                     threshold: AppState.outlierMethod === 'iqr' ? 1.5 : 3.0
                 })
@@ -738,6 +804,10 @@ const App = {
         } catch (err) {
             this.showToast(`Outlier remediation error: ${err.message}`, 'danger');
         }
+    },
+
+    remediateOutliers(columnName, strategy) {
+        return this.remediateOutlier(columnName, strategy);
     },
 
     renderSQLExamples(examples) {
@@ -915,6 +985,12 @@ const App = {
         }
     },
 
+    setDatasetView(viewType) {
+        AppState.activeDatasetView = viewType;
+        AppState.currentPage = 1;
+        this.renderDatasetExplorer();
+    },
+
     async renderDatasetExplorer() {
         if (!AppState.datasetId) return;
 
@@ -922,6 +998,19 @@ const App = {
         const page = AppState.currentPage;
         const pageSize = AppState.pageSize;
         const search = document.getElementById('explorerSearchInput')?.value || '';
+
+        // Update button visual toggle states
+        const btnCleaned = document.getElementById('btnViewCleaned');
+        const btnRaw = document.getElementById('btnViewRaw');
+        if (btnCleaned && btnRaw) {
+            if (type === 'cleaned') {
+                btnCleaned.className = 'btn btn-primary btn-sm';
+                btnRaw.className = 'btn btn-secondary btn-sm';
+            } else {
+                btnCleaned.className = 'btn btn-secondary btn-sm';
+                btnRaw.className = 'btn btn-primary btn-sm';
+            }
+        }
 
         try {
             const res = await fetch(getApiUrl(`/api/upload/preview/${AppState.datasetId}?dataset_type=${type}&page=${page}&page_size=${pageSize}&search=${encodeURIComponent(search)}`));
@@ -945,7 +1034,7 @@ const App = {
             // Pagination text
             const totalPages = Math.ceil((preview.total_rows || 0) / (preview.page_size || 50)) || 1;
             document.getElementById('explorerPaginationInfo').innerHTML = `
-                <span>Page <strong>${preview.page}</strong> of <strong>${totalPages}</strong> (${safeFormatNum(preview.total_rows)} records)</span>
+                <span>Page <strong>${preview.page}</strong> of <strong>${totalPages}</strong> (${safeFormatNum(preview.total_rows)} records &bull; ${type.toUpperCase()})</span>
                 <button class="btn btn-secondary btn-sm" style="margin-left:12px;" onclick="App.changePage(-1)" ${preview.page <= 1 ? 'disabled' : ''}>&larr; Prev</button>
                 <button class="btn btn-secondary btn-sm" onclick="App.changePage(1)" ${preview.page >= totalPages ? 'disabled' : ''}>Next &rarr;</button>
             `;
@@ -963,24 +1052,129 @@ const App = {
         if (!AppState.datasetId) return;
 
         const container = document.getElementById('reportsDownloadLinks');
-        if (container) {
-            container.innerHTML = `
-                <div class="grid-2">
-                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/html`)}" target="_blank" class="btn btn-primary">
-                        📥 Download / View Executive HTML Report
-                    </a>
-                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/cleaned`)}" class="btn btn-secondary">
-                        📊 Download Cleaned Dataset (.CSV)
-                    </a>
-                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/quality_csv`)}" class="btn btn-secondary">
-                        ⚠️ Download Data Quality Issues (.CSV)
-                    </a>
-                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/raw`)}" class="btn btn-secondary">
-                        📦 Download Raw Upload Dataset (.CSV)
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="grid-2" style="gap:24px;">
+                
+                <!-- CARD 1: EXECUTIVE HTML REPORT -->
+                <div class="card report-export-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top: 4px solid #2563EB; background: #ffffff; padding:24px;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:44px; height:44px; border-radius:12px; background:rgba(37,99,235,0.1); color:#2563EB; display:flex; align-items:center; justify-content:center; font-size:22px;">
+                                    📑
+                                </div>
+                                <div>
+                                    <h4 style="font-size:16px; font-weight:700; color:var(--text-primary); margin:0;">Executive HTML Report</h4>
+                                    <span style="font-size:11px; color:var(--text-muted);">Interactive Executive Summary</span>
+                                </div>
+                            </div>
+                            <span class="badge badge-purple" style="font-size:11px; padding:4px 8px;">Interactive HTML</span>
+                        </div>
+                        <p style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-bottom:16px;">
+                            Comprehensive self-contained analytical report featuring executive summaries, radar quality metrics, missing value heatmaps, EDA distributions, and DuckDB SQL query results.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;">
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Format: .HTML</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Stand-alone Web Report</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Full Visual Analytics</span>
+                        </div>
+                    </div>
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/html`)}" target="_blank" class="btn btn-primary" style="width:100%; justify-content:center; padding:10px 16px; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:8px;">
+                        <span>📥 Download / View Executive HTML Report</span>
                     </a>
                 </div>
-            `;
-        }
+
+                <!-- CARD 2: CLEANED DATASET CSV -->
+                <div class="card report-export-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top: 4px solid #10B981; background: #ffffff; padding:24px;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:44px; height:44px; border-radius:12px; background:rgba(16,185,129,0.1); color:#10B981; display:flex; align-items:center; justify-content:center; font-size:22px;">
+                                    ✨
+                                </div>
+                                <div>
+                                    <h4 style="font-size:16px; font-weight:700; color:var(--text-primary); margin:0;">Cleaned & Cleansed Dataset</h4>
+                                    <span style="font-size:11px; color:var(--text-muted);">Production-Ready Data</span>
+                                </div>
+                            </div>
+                            <span class="badge badge-success" style="font-size:11px; padding:4px 8px;">Production Ready</span>
+                        </div>
+                        <p style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-bottom:16px;">
+                            Fully transformed dataset with imputed missing values, capped outliers, deduplicated records, and standardized schema formatting. Ready for BI dashboards & ML model pipelines.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;">
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Format: .CSV</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Imputed & Standardized</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">BI & ML Pipeline Ready</span>
+                        </div>
+                    </div>
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/cleaned`)}" class="btn btn-secondary" style="width:100%; justify-content:center; padding:10px 16px; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:8px; border-color:#10B981; color:#065f46;">
+                        <span>📊 Download Cleaned Dataset (.CSV)</span>
+                    </a>
+                </div>
+
+                <!-- CARD 3: QUALITY DEFECT LOG CSV -->
+                <div class="card report-export-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top: 4px solid #F59E0B; background: #ffffff; padding:24px;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:44px; height:44px; border-radius:12px; background:rgba(245,158,11,0.1); color:#D97706; display:flex; align-items:center; justify-content:center; font-size:22px;">
+                                    ⚠️
+                                </div>
+                                <div>
+                                    <h4 style="font-size:16px; font-weight:700; color:var(--text-primary); margin:0;">Data Quality Defect Inventory</h4>
+                                    <span style="font-size:11px; color:var(--text-muted);">Compliance & Governance Log</span>
+                                </div>
+                            </div>
+                            <span class="badge badge-warning" style="font-size:11px; padding:4px 8px;">Audit Defect Log</span>
+                        </div>
+                        <p style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-bottom:16px;">
+                            Structured audit spreadsheet cataloging all detected data defects, missing field occurrences, boundary outlier records, type anomalies, and remediation recommendations.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;">
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Format: .CSV</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Defect Breakdown</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Governance Audit</span>
+                        </div>
+                    </div>
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/quality_csv`)}" class="btn btn-secondary" style="width:100%; justify-content:center; padding:10px 16px; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:8px; border-color:#F59E0B; color:#92400e;">
+                        <span>⚠️ Download Data Quality Defect Log (.CSV)</span>
+                    </a>
+                </div>
+
+                <!-- CARD 4: RAW DATASET CSV -->
+                <div class="card report-export-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top: 4px solid #64748B; background: #ffffff; padding:24px;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:44px; height:44px; border-radius:12px; background:rgba(100,116,139,0.1); color:#475569; display:flex; align-items:center; justify-content:center; font-size:22px;">
+                                    📦
+                                </div>
+                                <div>
+                                    <h4 style="font-size:16px; font-weight:700; color:var(--text-primary); margin:0;">Raw Ingestion Source File</h4>
+                                    <span style="font-size:11px; color:var(--text-muted);">Unmodified Source Backup</span>
+                                </div>
+                            </div>
+                            <span class="badge" style="background:#e2e8f0; color:#475569; font-size:11px; padding:4px 8px;">Original Backup</span>
+                        </div>
+                        <p style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-bottom:16px;">
+                            Original raw dataset snapshot exactly as uploaded during initial ingestion. Preserves original uncleaned column names, raw cell values, and historical source data.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;">
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Format: .CSV</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Unprocessed Backup</span>
+                            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:10px;">Historical Source</span>
+                        </div>
+                    </div>
+                    <a href="${getApiUrl(`/api/reports/download/${AppState.datasetId}/raw`)}" class="btn btn-secondary" style="width:100%; justify-content:center; padding:10px 16px; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:8px; border-color:#94a3b8; color:#334155;">
+                        <span>📦 Download Raw Upload Dataset (.CSV)</span>
+                    </a>
+                </div>
+
+            </div>
+        `;
     },
 
     showToast(message, type = 'info') {

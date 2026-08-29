@@ -28,46 +28,64 @@ async def generate_report(
 
 @router.get("/download/{dataset_id}/html")
 async def download_html_report(dataset_id: str):
-    report_file = REPORTS_DIR / f"{dataset_id}_report.html"
-    if not report_file.exists():
-        # Auto-generate if not yet present
-        ReportService.generate_html_report(dataset_id)
-        
-    if not report_file.exists():
-        raise HTTPException(status_code=404, detail="Report not found")
-        
-    return FileResponse(
-        path=report_file,
-        filename=f"DataForge_Report_{dataset_id}.html",
-        media_type="text/html"
-    )
+    try:
+        report_file = REPORTS_DIR / f"{dataset_id}_report.html"
+        if not report_file.exists():
+            # Auto-generate if not yet present
+            ReportService.generate_html_report(dataset_id)
+            
+        if not report_file.exists():
+            raise HTTPException(status_code=404, detail="Report not found")
+            
+        return FileResponse(
+            path=report_file,
+            filename=f"DataForge_Report_{dataset_id}.html",
+            media_type="text/html"
+        )
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error generating/downloading HTML report for '{dataset_id}': {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to generate report: {str(e)}")
 
 @router.get("/download/{dataset_id}/cleaned")
 async def download_cleaned_csv(dataset_id: str):
-    path = get_processed_filepath(dataset_id, "cleaned")
-    if not path or not path.exists():
-        # Fallback to raw if not cleaned
-        path = get_raw_filepath(dataset_id)
-    if not path or not path.exists():
-        raise HTTPException(status_code=404, detail="Dataset file not found")
-        
-    return FileResponse(
-        path=path,
-        filename=f"cleaned_dataset_{dataset_id}.csv",
-        media_type="text/csv"
-    )
+    try:
+        path = get_processed_filepath(dataset_id, "cleaned")
+        if not path or not path.exists():
+            # Fallback to raw if not cleaned
+            path = get_raw_filepath(dataset_id)
+        if not path or not path.exists():
+            raise HTTPException(status_code=404, detail="Dataset file not found")
+            
+        return FileResponse(
+            path=path,
+            filename=f"cleaned_dataset_{dataset_id}.csv",
+            media_type="text/csv"
+        )
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error downloading cleaned CSV for '{dataset_id}': {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.get("/download/{dataset_id}/raw")
 async def download_raw_csv(dataset_id: str):
-    path = get_raw_filepath(dataset_id)
-    if not path or not path.exists():
-        raise HTTPException(status_code=404, detail="Raw dataset not found")
-        
-    return FileResponse(
-        path=path,
-        filename=f"raw_dataset_{dataset_id}.csv",
-        media_type="text/csv"
-    )
+    try:
+        path = get_raw_filepath(dataset_id)
+        if not path or not path.exists():
+            raise HTTPException(status_code=404, detail="Raw dataset not found")
+            
+        return FileResponse(
+            path=path,
+            filename=f"raw_dataset_{dataset_id}.csv",
+            media_type="text/csv"
+        )
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error downloading raw CSV for '{dataset_id}': {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.get("/download/{dataset_id}/quality_csv")
 async def download_quality_issues_csv(dataset_id: str):
