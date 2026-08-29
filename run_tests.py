@@ -38,6 +38,12 @@ def run_all_tests():
         test_report_generation_and_download,
         test_missing_dataset_serverless_fallback
     )
+    from backend.tests.test_copilot import (
+        test_sql_validator_security,
+        test_intent_detector,
+        test_copilot_chat_api,
+        test_copilot_quick_prompts_api
+    )
 
     tests = [
         ("File Extension Validation", test_file_extension_validation),
@@ -51,6 +57,10 @@ def run_all_tests():
         ("EDA Distributions & Insights", test_eda_and_insights),
         ("Report Generation & Downloads", test_report_generation_and_download),
         ("Missing Dataset Serverless Fallback", test_missing_dataset_serverless_fallback),
+        ("Copilot Read-Only SQL Security", test_sql_validator_security),
+        ("Copilot Intent Classifier", test_intent_detector),
+        ("Copilot Chat Analytics Engine API", test_copilot_chat_api),
+        ("Copilot Quick Prompts API", test_copilot_quick_prompts_api),
     ]
 
     passed = 0
