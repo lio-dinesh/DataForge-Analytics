@@ -124,7 +124,7 @@
             <!-- Body Container -->
             <div class="content-body">
                 <!-- Dropzone / Empty State when no dataset loaded -->
-                <div id="emptyUploadState" class="card" style="margin-bottom: 24px; display: none;">
+                <div id="emptyUploadState" class="card" style="margin-bottom: 24px;">
                     <div class="dropzone" id="uploadDropzone">
                         <div class="dropzone-icon">📁</div>
                         <h3 style="font-size: 18px; margin-bottom: 8px;">Upload Dataset for Automated Quality & Analytics</h3>
@@ -213,7 +213,7 @@
                             </div>
                             <div class="health-banner-text">
                                 <h3>Data Quality Health Assessment</h3>
-                                <p id="overviewHealthSummaryText">Overall dataset quality is Good. Active monitoring initialized across all dimensions.</p>
+                                <p id="overviewHealthSummaryText">Upload a CSV or Excel dataset to begin automated quality analysis and exploratory visualizations.</p>
                             </div>
                         </div>
                         <button class="btn btn-secondary btn-sm" onclick="App.switchTab('quality')">
@@ -243,7 +243,7 @@
                                     <canvas id="overviewCleaningImpactRing"></canvas>
                                     <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">
                                         <div style="font-size: 10px; font-weight: 700; color: var(--text-dim); text-transform: uppercase;">Total Records</div>
-                                        <div style="font-size: 18px; font-weight: 800; color: var(--text-primary);" id="overviewRingRecords">1,200</div>
+                                        <div style="font-size: 18px; font-weight: 800; color: var(--text-primary);" id="overviewRingRecords">—</div>
                                     </div>
                                 </div>
                                 <div style="flex: 1.1; display: flex; flex-direction: column; gap: 10px;" id="overviewCleaningMetricsList">
@@ -647,10 +647,5 @@
     <script src="/static/js/sql_editor.js?v=1.0.3"></script>
     <script src="/static/js/app.js?v=1.0.3"></script>
     <script src="/static/js/copilot.js?v=1.0.4"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            App.init();
-        });
-    </script>
 </body>
 </html>

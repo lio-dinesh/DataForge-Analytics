@@ -76,6 +76,10 @@ const App = {
     showEmptyState() {
         const emptyEl = document.getElementById('emptyUploadState');
         if (emptyEl) emptyEl.style.display = 'block';
+
+        const badgeEl = document.getElementById('sidebarDatasetInfo');
+        if (badgeEl) badgeEl.style.display = 'none';
+
         const kpiRows = document.getElementById('kpiRows');
         if (kpiRows) kpiRows.textContent = '—';
         const kpiCols = document.getElementById('kpiCols');
@@ -85,9 +89,47 @@ const App = {
         const kpiQualityScore = document.getElementById('kpiQualityScore');
         if (kpiQualityScore) kpiQualityScore.textContent = '—';
         const kpiQualityGrade = document.getElementById('kpiQualityGrade');
-        if (kpiQualityGrade) kpiQualityGrade.textContent = 'Awaiting Upload';
+        if (kpiQualityGrade) {
+            kpiQualityGrade.textContent = 'Awaiting Upload';
+            kpiQualityGrade.style.color = 'var(--text-muted)';
+        }
+
         const healthText = document.getElementById('overviewHealthSummaryText');
         if (healthText) healthText.textContent = 'Upload a CSV or Excel dataset to begin automated quality analysis and exploratory visualizations.';
+
+        const ringRecords = document.getElementById('overviewRingRecords');
+        if (ringRecords) ringRecords.textContent = '—';
+
+        const metricsList = document.getElementById('overviewCleaningMetricsList');
+        if (metricsList) {
+            metricsList.innerHTML = `<div style="text-align:center; padding:20px 10px; color:var(--text-muted); font-size:12.5px;">Awaiting dataset upload to measure cleaning impact...</div>`;
+        }
+
+        const quickInsContainer = document.getElementById('overviewQuickInsightsContainer');
+        if (quickInsContainer) {
+            quickInsContainer.innerHTML = `<div style="text-align:center; padding:40px 10px; color:var(--text-muted); font-size:13px;">Upload a dataset to generate automated AI insights.</div>`;
+        }
+
+        const heatmapContainer = document.getElementById('overviewMissingHeatmapContainer');
+        if (heatmapContainer) {
+            heatmapContainer.innerHTML = `<div style="text-align:center; padding:15px; color:var(--text-muted); font-size:12px;">No active dataset</div>`;
+        }
+
+        const issuesContainer = document.getElementById('overviewTopIssuesContainer');
+        if (issuesContainer) {
+            issuesContainer.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:12.5px;">No active dataset to diagnose.</div>`;
+        }
+
+        const tbody = document.getElementById('profilerTableBody');
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">Please upload a dataset to view statistical profiling.</td></tr>`;
+        }
+
+        if (typeof ChartManager !== 'undefined' && ChartManager.destroyChart) {
+            ['sparklineRecords', 'sparklineColumns', 'sparklineMissing', 'sparklineQuality', 'overviewQualityChart', 'overviewCleaningImpactRing', 'overviewQualityTrendChart'].forEach(id => {
+                ChartManager.destroyChart(id);
+            });
+        }
     },
 
     async checkBackendConnection() {
